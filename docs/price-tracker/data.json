@@ -5,7 +5,7 @@
  "updated_zh": "2026年12月1日",
  "next": "2026-12-02",
  "next_zh": "12月2日",
- "generated_zh": "2026-12-01 11:15",
+ "generated_zh": "2026-12-01 11:17",
  "location": "鹿特丹",
  "products": [
   {
@@ -6628,6 +6628,30 @@
      "carried": false
     },
     {
+     "shop": "Kaufland.nl",
+     "seller": "NetworkTechnologies",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-01",
+     "url": "https://www.kaufland.nl/product/515643659/",
+     "price": 523.5,
+     "shipping": "3.99",
+     "shipping_label": "運費 €3.99",
+     "net": 527.49,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "大漲：昨日 Arboremedia €452.20 免運已無此價；今日最低價 NetworkTechnologies €523.50＋運€3.99＝€527.49，預計 12/12–12/14 送達；其他賣家自 €533.99 起；14 天免費退貨（昨日核實）",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "運費 €3.99"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
      "variant": "AC4221/11 金屬黑",
@@ -6649,30 +6673,6 @@
      "purchasable": false,
      "blocked_reason": "不計入最佳價",
      "status_text": "不計入最佳價",
-     "carried": false
-    },
-    {
-     "shop": "Kaufland.nl",
-     "seller": "NetworkTechnologies",
-     "variant": "AC4221/11 金屬黑",
-     "date": "2026-12-01",
-     "url": "https://www.kaufland.nl/product/515643659/",
-     "price": 523.5,
-     "shipping": "3.99",
-     "shipping_label": "運費 €3.99",
-     "net": 527.49,
-     "verified": true,
-     "verified_text": "yes",
-     "note": "大漲：昨日 Arboremedia €452.20 免運已下架；今日最低價 NetworkTechnologies €523.50＋運€3.99＝€527.49，預計 12/12–12/14 送達；其他賣家自 €533.99 起；14 天免費退貨（昨日核實）",
-     "tags": [
-      {
-       "k": "ship",
-       "t": "運費 €3.99"
-      }
-     ],
-     "purchasable": false,
-     "blocked_reason": "",
-     "status_text": "缺貨／不可訂",
      "carried": false
     },
     {
@@ -6970,16 +6970,16 @@
      "net": 527.49,
      "verified": true,
      "verified_text": "yes",
-     "note": "大漲：昨日 Arboremedia €452.20 免運已下架；今日最低價 NetworkTechnologies €523.50＋運€3.99＝€527.49，預計 12/12–12/14 送達；其他賣家自 €533.99 起；14 天免費退貨（昨日核實）",
+     "note": "大漲：昨日 Arboremedia €452.20 免運已無此價；今日最低價 NetworkTechnologies €523.50＋運€3.99＝€527.49，預計 12/12–12/14 送達；其他賣家自 €533.99 起；14 天免費退貨（昨日核實）",
      "tags": [
       {
        "k": "ship",
        "t": "運費 €3.99"
       }
      ],
-     "purchasable": false,
+     "purchasable": true,
      "blocked_reason": "",
-     "status_text": "缺貨／不可訂",
+     "status_text": "",
      "carried": false
     },
     {
@@ -9052,8 +9052,8 @@
     }
    ],
    "record_count": 92,
-   "shop_count": 1,
-   "main_count": 1
+   "shop_count": 2,
+   "main_count": 2
   },
   {
    "id": "iqair-healthpro-250",
@@ -11923,6 +11923,30 @@
      "carried": false
     },
     {
+     "shop": "Kaufland.nl",
+     "seller": "Dealsupply",
+     "variant": "Core 600S 米白 LAP-C601S-WEU（EAN 0810123679584）",
+     "date": "2026-12-01",
+     "url": "https://www.kaufland.nl/product/577466135/",
+     "price": 433.99,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 433.99,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "大漲：昨日 NetworkTechnologies €359.45＋運€3.99＝€363.44 已無此價；今日最低價 Dealsupply €433.99 免運，此價僅剩 1 件；預計送達 2027-01-30–02-02（頁面所示，異常久遠）；14 天免費退貨（昨日核實）",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
      "shop": "Levoit 官網 DE",
      "seller": "Levoit (levoit.de)",
      "variant": "Core 600S 歐規 220-240V",
@@ -11944,30 +11968,6 @@
      "purchasable": false,
      "blocked_reason": "不寄德國以外 EU",
      "status_text": "不寄德國以外 EU",
-     "carried": false
-    },
-    {
-     "shop": "Kaufland.nl",
-     "seller": "Dealsupply",
-     "variant": "Core 600S 米白 LAP-C601S-WEU（EAN 0810123679584）",
-     "date": "2026-12-01",
-     "url": "https://www.kaufland.nl/product/577466135/",
-     "price": 433.99,
-     "shipping": "0",
-     "shipping_label": "免運",
-     "net": 433.99,
-     "verified": true,
-     "verified_text": "yes",
-     "note": "大漲：昨日 NetworkTechnologies €359.45＋運€3.99＝€363.44 已下架；今日最低價 Dealsupply €433.99 免運，此價僅剩 1 件；預計送達 2027-01-30–02-02（頁面所示，異常久遠）；14 天免費退貨（昨日核實）",
-     "tags": [
-      {
-       "k": "ship",
-       "t": "免運"
-      }
-     ],
-     "purchasable": false,
-     "blocked_reason": "",
-     "status_text": "缺貨／不可訂",
      "carried": false
     },
     {
@@ -12218,16 +12218,16 @@
      "net": 433.99,
      "verified": true,
      "verified_text": "yes",
-     "note": "大漲：昨日 NetworkTechnologies €359.45＋運€3.99＝€363.44 已下架；今日最低價 Dealsupply €433.99 免運，此價僅剩 1 件；預計送達 2027-01-30–02-02（頁面所示，異常久遠）；14 天免費退貨（昨日核實）",
+     "note": "大漲：昨日 NetworkTechnologies €359.45＋運€3.99＝€363.44 已無此價；今日最低價 Dealsupply €433.99 免運，此價僅剩 1 件；預計送達 2027-01-30–02-02（頁面所示，異常久遠）；14 天免費退貨（昨日核實）",
      "tags": [
       {
        "k": "ship",
        "t": "免運"
       }
      ],
-     "purchasable": false,
+     "purchasable": true,
      "blocked_reason": "",
-     "status_text": "缺貨／不可訂",
+     "status_text": "",
      "carried": false
     },
     {
@@ -14432,8 +14432,8 @@
     }
    ],
    "record_count": 98,
-   "shop_count": 2,
-   "main_count": 2
+   "shop_count": 3,
+   "main_count": 3
   }
  ],
  "cashback_invites": [],
