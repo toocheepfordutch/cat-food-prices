@@ -5,7 +5,7 @@
  "updated_zh": "2026年12月1日",
  "next": "2026-12-02",
  "next_zh": "12月2日",
- "generated_zh": "2026-12-01 11:13",
+ "generated_zh": "2026-12-01 11:15",
  "location": "鹿特丹",
  "products": [
   {
@@ -6514,13 +6514,13 @@
     "variant": "AC4221/11 金屬黑",
     "date": "2026-12-01",
     "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
-    "price": 384.34,
+    "price": 400.81,
     "shipping": "0",
     "shipping_label": "免運",
-    "net": 384.34,
+    "net": 400.81,
     "verified": true,
     "verified_text": "yes",
-    "note": "不變：仍€384.34（原價€469）；供應商現貨 >10 件，到貨 12/17–12/19（昨 12/14–12/16，延後）；今日唯一已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €365.28",
+    "note": "中午複查漲價：€384.34→€400.81（+€16.47）；到貨 12/17–12/19、供應商現貨 10 件以上不變；仍為今日已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €380.94",
     "tags": [
      {
       "k": "ship",
@@ -6533,20 +6533,21 @@
     "carried": false
    },
    "badge": {
-    "kind": "at_low",
-    "text": "持平歷史低價"
+    "kind": "above",
+    "text": "比歷史低價高 4%",
+    "prev": 384.34
    },
    "level": {
     "status": "ok",
     "n": 13,
-    "level": "low",
-    "cur": 384.34,
+    "level": "typical",
+    "cur": 400.81,
     "min": 384.34,
     "p25": 384.34,
     "p75": 452.2,
     "max": 513.06
    },
-   "drop": 25.1,
+   "drop": 21.9,
    "history": [
     {
      "date": "2026-11-18",
@@ -6598,34 +6599,10 @@
     },
     {
      "date": "2026-12-01",
-     "net": 384.34
+     "net": 400.81
     }
    ],
    "offers": [
-    {
-     "shop": "Galaxus.nl",
-     "seller": "Galaxus",
-     "variant": "AC4221/11 金屬黑",
-     "date": "2026-12-01",
-     "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
-     "price": 384.34,
-     "shipping": "0",
-     "shipping_label": "免運",
-     "net": 384.34,
-     "verified": true,
-     "verified_text": "yes",
-     "note": "不變：仍€384.34（原價€469）；供應商現貨 >10 件，到貨 12/17–12/19（昨 12/14–12/16，延後）；今日唯一已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €365.28",
-     "tags": [
-      {
-       "k": "ship",
-       "t": "免運"
-      }
-     ],
-     "purchasable": true,
-     "blocked_reason": "",
-     "status_text": "",
-     "carried": false
-    },
     {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
@@ -6648,6 +6625,30 @@
      "purchasable": true,
      "blocked_reason": "",
      "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Galaxus.nl",
+     "seller": "Galaxus",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-01",
+     "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
+     "price": 384.34,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 384.34,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€384.34（原價€469）；供應商現貨 >10 件，到貨 12/17–12/19（昨 12/14–12/16，延後）；今日唯一已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €365.28；中午複查已漲至 €400.81，此價不計入最佳價。",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "不計入最佳價",
+     "status_text": "不計入最佳價",
      "carried": false
     },
     {
@@ -6993,16 +6994,16 @@
      "net": 384.34,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€384.34（原價€469）；供應商現貨 >10 件，到貨 12/17–12/19（昨 12/14–12/16，延後）；今日唯一已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €365.28",
+     "note": "不變：仍€384.34（原價€469）；供應商現貨 >10 件，到貨 12/17–12/19（昨 12/14–12/16，延後）；今日唯一已核實可寄荷蘭的全新黑機最低價；Woolsocks 6% 返現後實付約 €365.28；中午複查已漲至 €400.81，此價不計入最佳價。",
      "tags": [
       {
        "k": "ship",
        "t": "免運"
       }
      ],
-     "purchasable": true,
-     "blocked_reason": "",
-     "status_text": "",
+     "purchasable": false,
+     "blocked_reason": "不計入最佳價",
+     "status_text": "不計入最佳價",
      "carried": false
     },
     {
@@ -9052,7 +9053,7 @@
    ],
    "record_count": 92,
    "shop_count": 1,
-   "main_count": 2
+   "main_count": 1
   },
   {
    "id": "iqair-healthpro-250",
