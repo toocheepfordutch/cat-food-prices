@@ -5,6 +5,7 @@
 """
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -85,12 +86,48 @@ def aff_url(url):
         return url
 
 
+_TRANSLATOR = None
+_SHIP_UNCONFIRMED = re.compile(r"運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳")
+
+
+def translator():
+    global _TRANSLATOR
+    if _TRANSLATOR is None:
+        from build import Translator
+        cfg = json.loads((ROOT / "web" / "i18n.json").read_text(encoding="utf-8"))
+        _TRANSLATOR = Translator(cfg)
+    return _TRANSLATOR
+
+
 def tr(site, lang, text):
     if text is None:
         return ""
     if lang == "zh":
         return str(text)
-    return (site.get("i18n") or {}).get(lang, {}).get(text, str(text))
+    mapped = (site.get("i18n") or {}).get(lang, {}).get(text)
+    if mapped:
+        return mapped
+    return translator().translate(str(text), lang)
+
+
+def nl_confirmed(offer):
+    if not offer or not offer.get("in_stock") or offer.get("carried"):
+        return False
+    if offer.get("status") != "verified" or not offer.get("verified"):
+        return False
+    blob = " ".join((offer.get("conditions") or []) + [tag.get("t") or "" for tag in (offer.get("tags") or [])])
+    return _SHIP_UNCONFIRMED.search(blob) is None
+
+
+def choose_best(product):
+    offers = product.get("offers") or []
+    confirmed = [offer for offer in offers if nl_confirmed(offer) and offer.get("pb") is not None]
+    if confirmed:
+        return min(confirmed, key=lambda offer: offer["pb"])
+    fresh = [offer for offer in offers if offer.get("in_stock") and not offer.get("carried") and offer.get("pb") is not None]
+    if fresh:
+        return min(fresh, key=lambda offer: offer["pb"])
+    return product.get("best") or {}
 
 
 def tri_attrs(site, text):
@@ -132,20 +169,18 @@ def unit_phrase(base):
 
 
 def ranked(offer):
-    return bool(offer and offer.get("in_stock") and offer.get("verified") and not offer.get("carried"))
+    return nl_confirmed(offer)
 
 
 def status_phrase(offer):
     status = offer.get("status") or ""
     if not offer.get("in_stock"):
         return ("缺貨", "Out of stock", "Uitverkocht")
-    if status == "verified":
-        return ("可寄荷蘭，這筆已核實", "Ships to the Netherlands; this price is verified", "Verzending naar Nederland; deze prijs is geverifieerd")
-    if status == "partly_verified":
-        return ("部分核實，不列入荷蘭最低價", "Partly verified, not used as the Netherlands low", "Deels geverifieerd, telt niet als laagste prijs voor Nederland")
     if "not_nl" in status:
-        return ("不寄荷蘭，不列入最低價", "Does not ship to the Netherlands, not ranked", "Geen verzending naar Nederland, telt niet mee")
-    return ("荷蘭運費或價格尚未核實，不列入最低價", "Netherlands shipping or price is not verified, not ranked", "Verzending of prijs voor Nederland is niet geverifieerd, telt niet mee")
+        return ("不寄荷蘭", "Does not ship to the Netherlands", "Geen verzending naar Nederland")
+    if nl_confirmed(offer):
+        return ("可寄荷蘭，運費已核實", "Shipping to the Netherlands is verified", "Verzending naar Nederland is geverifieerd")
+    return ("寄往荷蘭尚未核實", "Shipping to the Netherlands is not confirmed", "Verzending naar Nederland is niet bevestigd")
 
 
 def category_phrase(category):
@@ -160,8 +195,43 @@ def category_phrase(category):
 def sort_offers(offers):
     def key(offer):
         price = offer.get("pb")
-        return (0 if ranked(offer) else 1, price if price is not None else 9e9)
+        return (0 if nl_confirmed(offer) else 1, price if price is not None else 9e9)
     return sorted(offers or [], key=key)
+
+
+def one_time_next_to(product, best):
+    if not best or not best.get("autoship"):
+        return None
+    chosen = None
+
+    def consider(shop, url, price):
+        nonlocal chosen
+        if price is None or price <= (best.get("pb") or 0) + 1e-9:
+            return
+        if chosen is None or price < chosen["pb"]:
+            chosen = {"shop": shop, "url": url, "pb": price}
+
+    consider(best.get("shop"), best.get("url"), best.get("one_time_pb"))
+    for offer in product.get("offers") or []:
+        if not nl_confirmed(offer):
+            continue
+        consider(offer.get("shop"), offer.get("url"), offer.get("one_time_pb") if offer.get("autoship") else offer.get("pb"))
+    return chosen
+
+
+def fresh_low_note(product, best):
+    """Winner changed, so the stored badge belongs to the old shop."""
+    stored = product.get("best") or {}
+    if stored.get("shop") == best.get("shop") and stored.get("pb") is not None and abs(stored["pb"] - best.get("pb", 0)) < 1e-4:
+        return None
+    prev = [row["pb"] for row in product.get("history") or [] if row.get("pb") is not None and row.get("date", "") < (product.get("date") or "9999")]
+    if not prev or best.get("pb") is None:
+        return None
+    low = min(prev)
+    pct = round((best["pb"] / low - 1) * 100)
+    if pct <= 0:
+        return ("持平或低於歷史低價", "At or below the record low", "Op of onder de laagste prijs")
+    return (f"比歷史低價高 {pct}%", f"{pct}% above the record low", f"{pct}% boven de laagste prijs")
 
 
 def sparkline(history, base):
@@ -249,7 +319,7 @@ def offer_rows(site, product):
 
 def page_html(site, product, previous, nxt):
     base = product.get("base")
-    best = product.get("best") or {}
+    best = choose_best(product) or {}
     title_zh = f"{product.get('brand', '')} {product.get('name', '')}".strip()
     site_title = site.get("title") or "幼貓飼料比價"
     price_text = ""
@@ -258,14 +328,15 @@ def page_html(site, product, previous, nxt):
         price_text = f" €{best['pb']:.{digits}f}/{ {'100g':'100g','g':'g','kg':'kg','L':'L','capsule':'粒'}.get(base, base) }"
     page_title = f"{title_zh}{price_text}｜{site_title}"
     cat = category_phrase(product.get("category"))
-    badge = (product.get("badge") or {}).get("text") or ""
+    changed_note = fresh_low_note(product, best)
+    badge = "" if changed_note else ((product.get("badge") or {}).get("text") or "")
     level = product.get("level") or {}
     level_word = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
     image = product.get("image") or ""
     image_url = f"../../{image}" if image else ""
     canonical = f"{SITE}/product/{product['id']}/"
     offers = product.get("offers") or []
-    ranked_offers = [offer for offer in offers if ranked(offer)]
+    ranked_offers = [offer for offer in offers if nl_confirmed(offer)]
     low_pack = best.get("price")
     high_pack = max((offer.get("price") or 0) for offer in ranked_offers) if ranked_offers else low_pack
     ld = {
@@ -295,14 +366,16 @@ def page_html(site, product, previous, nxt):
         )
         if best.get("autoship"):
             hero += "<p class='tag'>" + fixed("這是定期配送價，不是單次買斷價。", "This is a subscription price, not a one-time price.", "Dit is een abonnementsprijs, geen eenmalige prijs.") + "</p>"
-        once = product.get("one_time_best")
+        once = one_time_next_to(product, best)
         if once:
             hero += (
                 "<p>" + fixed("單次買斷最低", "Lowest one-time price", "Laagste eenmalige prijs") + " "
                 + money(once.get("pb"), base) + "/" + suffix(base) + " · <a href='" + esc(aff_url(once.get("url")))
                 + "' target='_blank' rel='noopener nofollow'>" + esc(once.get("shop")) + "</a></p>"
             )
-        if badge:
+        if changed_note:
+            hero += "<p class='tag'>" + fixed(*changed_note) + "</p>"
+        elif badge:
             hero += "<p class='tag'>" + phrase(site, badge) + "</p>"
         if level.get("status") == "ok" and level_word:
             hero += "<p>" + fixed("近 90 天價格水準", "90-day price level", "Prijsniveau over 90 dagen") + "：" + fixed(*level_word)

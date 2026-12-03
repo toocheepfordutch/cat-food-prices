@@ -2232,6 +2232,16 @@
     "gratis verzending vanaf $1"
    ],
    [
+    "(€[\\d.,]+) 已逾門檻，免運",
+    "$1 is over the free-shipping threshold",
+    "$1 zit boven de drempel voor gratis verzending"
+   ],
+   [
+    "經 ([^€；;]+) 返現 (€[\\d.,]+)",
+    "$1 cashback $2",
+    "$1-cashback $2"
+   ],
+   [
     "免運 (€[\\d.,]+) 起",
     "free shipping from $1",
     "gratis verzending vanaf $1"
@@ -2398,6 +2408,34 @@
    ]
   ],
   "phrases": {
+   "需訂閱定期配送": [
+    "Subscription required",
+    "Abonnement vereist"
+   ],
+   "運費未核實": [
+    "Shipping not verified",
+    "Verzending niet geverifieerd"
+   ],
+   "本品免運": [
+    "Free shipping on this item",
+    "Gratis verzending voor dit product"
+   ],
+   "礦物結團貓砂": [
+    "mineral clumping litter",
+    "minerale klontvormende kattenbakvulling"
+   ],
+   "吸味": [
+    "odour control",
+    "geurcontrole"
+   ],
+   "貓用蒸乾糧": [
+    "steam-dried cat food",
+    "stoomgedroogd kattenvoer"
+   ],
+   "雞／牛／魚": [
+    "chicken / beef / fish",
+    "kip / rund / vis"
+   ],
    "幼貓主食罐": [
     "Complete kitten food",
     "Volledig kittenvoer"

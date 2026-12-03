@@ -9,9 +9,12 @@ import {
   assetUrl,
   categoryUnit,
   dayMonth,
+  displayOffer,
   eur,
+  lowNote,
   makeT,
   makeTr,
+  oneTimeBeside,
   productUrl,
   readLang,
   readSort,
@@ -130,7 +133,8 @@ function Menu({ label, value, options, onChange }) {
 }
 
 function ProductCard({ product, lowest, t, tr, lang }) {
-  const best = product.best;
+  const best = displayOffer(product);
+  const oneTime = oneTimeBeside(product, best);
   const suffix = unitSuffix(product.base, t);
   const price = best ? eur(best.pb, product.base, lang) : "—";
   const ship = shipLabel(best, t);
@@ -181,16 +185,17 @@ function ProductCard({ product, lowest, t, tr, lang }) {
           <div className="min-w-0 text-[13px] text-bark">
             <p>{variantText(tr(best.variant))}{product.pack ? ` · ${tr(product.pack)}` : ""}</p>
             {best.autoship ? <p className="mt-1 font-semibold text-coral">{t("autoship_badge")}</p> : null}
-            {product.one_time_best ? (
+            {oneTime ? (
               <p className="mt-1">
                 {t("alt_once")}{" "}
-                <a className="font-semibold text-ink underline decoration-coral/40 underline-offset-2" href={affUrl(product.one_time_best.url)} target="_blank" rel={shopRel()}>
-                  {tr(product.one_time_best.shop)}
+                <a className="font-semibold text-ink underline decoration-coral/40 underline-offset-2" href={affUrl(oneTime.url)} target="_blank" rel={shopRel()}>
+                  {tr(oneTime.shop)}
                 </a>{" "}
-                {eur(product.one_time_best.pb, product.base, lang)}/{suffix}
+                {eur(oneTime.pb, product.base, lang)}/{suffix}
               </p>
             ) : null}
-            {product.badge?.text ? <p className="mt-1">{tr(product.badge.text)}</p> : null}
+            {lowNote(product, best, lang) ? <p className="mt-1">{lowNote(product, best, lang)}</p> : null}
+            {!lowNote(product, best, lang) && product.badge?.text && best?.shop === product.best?.shop ? <p className="mt-1">{tr(product.badge.text)}</p> : null}
           </div>
           <div className="flex items-center gap-2">
             <a className="text-xs font-semibold text-bark underline-offset-2 hover:text-ink hover:underline" href={href}>
@@ -250,9 +255,9 @@ export default function Home() {
   const active = sections.find((section) => section.id === category) || sections[0];
   const products = useMemo(() => sortProducts(active?.items || [], sort), [active, sort]);
   const lowestId = useMemo(() => {
-    const ranked = (active?.items || []).filter((product) => product.best?.pb != null);
+    const ranked = (active?.items || []).map((product) => ({ product, offer: displayOffer(product) })).filter((item) => item.offer?.pb != null);
     if (!ranked.length) return null;
-    return ranked.reduce((best, product) => (product.best.pb < best.best.pb ? product : best)).id;
+    return ranked.reduce((best, item) => (item.offer.pb < best.offer.pb ? item : best)).product.id;
   }, [active]);
 
   useEffect(() => {

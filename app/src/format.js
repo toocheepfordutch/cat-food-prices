@@ -45,7 +45,21 @@ const EXTRA = {
     "Belgium, Luxembourg and Germany do not have verified shipping yet, so they are not for sale here.",
     "België, Luxemburg en Duitsland hebben nog geen geverifieerde verzending en zijn hier niet te koop.",
   ],
-  ship_ok: ["可寄荷蘭", "Ships to NL", "Naar NL"],
+  ship_ok: [
+    "可寄荷蘭，運費已核實",
+    "Shipping to the Netherlands is verified",
+    "Verzending naar Nederland is geverifieerd",
+  ],
+  ship_unconfirmed: [
+    "寄往荷蘭尚未核實",
+    "Shipping to the Netherlands is not confirmed",
+    "Verzending naar Nederland is niet bevestigd",
+  ],
+  ship_not_nl: [
+    "不寄荷蘭",
+    "Does not ship to the Netherlands",
+    "Geen verzending naar Nederland",
+  ],
   unit_mixed_care: ["每克或每粒", "per gram or capsule", "per gram of capsule"],
   autoship_badge: ["定期配送價", "Subscription price", "Abonnementsprijs"],
   open_product: ["各店與走勢", "Shops and history", "Winkels en verloop"],
@@ -85,6 +99,7 @@ const BASE_SUFFIX = { "100g": "100g", g: "g", kg: "kg", L: "L" };
 
 export const TIP_URL = "https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00";
 
+// amazon.it / amazon.fr / amazon.es stay untagged. Do not invent tags for them.
 const AMAZON_TAGS = {
   "amazon.nl": "toocheepfor01-21",
   "amazon.de": "toocheepfordu-21",
@@ -171,13 +186,46 @@ export function makeT(ui, lang) {
   };
 }
 
+const SPEC = {
+  "礦物結團貓砂・吸味": ["Mineral clumping litter · odour control", "Minerale klontvormende kattenbakvulling · geurcontrole"],
+  "貓用蒸乾糧・雞／牛／魚": ["Steam-dried cat food · chicken / beef / fish", "Stoomgedroogd kattenvoer · kip / rund / vis"],
+  "本品免運": ["Free shipping on this item", "Gratis verzending voor dit product"],
+  "運費未核實": ["Shipping not verified", "Verzending niet geverifieerd"],
+  "需訂閱定期配送": ["Subscription required", "Abonnement vereist"],
+  "需定期配送": ["Autoship required", "Abonnement vereist"],
+};
+
+function dutchMoney(text) {
+  return text.replace(/€\s?\d[\d.]*(?:[–-]\d[\d.]*)?/g, (amount) => amount.replaceAll(".", ","));
+}
+
 export function makeTr(i18n, lang) {
   const map = lang === "zh" ? null : i18n?.[lang] || {};
-  return (value) => {
+  const lookup = (value) => {
     if (value == null || value === "") return "";
-    if (!map) return String(value);
-    return Object.prototype.hasOwnProperty.call(map, value) ? map[value] : String(value);
+    const text = String(value);
+    if (!map) return text;
+    if (Object.prototype.hasOwnProperty.call(map, text)) return map[text];
+    if (SPEC[text]) return lang === "nl" ? SPEC[text][1] : SPEC[text][0];
+    const parts = text.split(/\s*[；;]\s*|\s*・\s*|\s*／\s*/).filter(Boolean);
+    if (parts.length > 1) {
+      const joined = parts.map((part) => lookup(part)).join(" · ");
+      return lang === "nl" ? dutchMoney(joined) : joined;
+    }
+    const over = text.match(/^€([\d.,]+) 已逾門檻，免運$/);
+    if (over) {
+      return lang === "nl"
+        ? `€${over[1].replaceAll(".", ",")} zit boven de drempel voor gratis verzending`
+        : `€${over[1]} is over the free-shipping threshold`;
+    }
+    const cashback = text.match(/^經 (.+) 返現 €([\d.,]+)$/);
+    if (cashback) {
+      const amount = lang === "nl" ? cashback[2].replaceAll(".", ",") : cashback[2];
+      return lang === "nl" ? `${cashback[1]}-cashback €${amount}` : `${cashback[1]} cashback €${amount}`;
+    }
+    return text;
   };
+  return lookup;
 }
 
 export function decimals(base) {
@@ -234,20 +282,65 @@ export function shopRel() {
   return "noopener nofollow";
 }
 
-export function isRanked(offer) {
-  return !!(offer && offer.in_stock && offer.verified && !offer.carried);
+const SHIP_UNCONFIRMED = /運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳/;
+
+export function nlShipConfirmed(offer) {
+  if (!offer || !offer.in_stock || offer.carried || offer.status !== "verified" || !offer.verified) return false;
+  const text = [...(offer.conditions || []), ...(offer.tags || []).map((tag) => tag.t || "")].join(" ");
+  return !SHIP_UNCONFIRMED.test(text);
+}
+
+export function displayOffer(product) {
+  const offers = product?.offers || [];
+  const confirmed = offers.filter((offer) => nlShipConfirmed(offer) && offer.pb != null);
+  if (confirmed.length) return confirmed.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
+  const fresh = offers.filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
+  if (fresh.length) return fresh.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
+  return product?.best || null;
+}
+
+export function oneTimeBeside(product, best) {
+  if (!best?.autoship) return null;
+  let chosen = null;
+  const consider = (shop, url, price) => {
+    if (price == null || price <= best.pb + 1e-9) return;
+    if (!chosen || price < chosen.pb) chosen = { shop, url, pb: price };
+  };
+  consider(best.shop, best.url, best.one_time_pb);
+  for (const offer of product?.offers || []) {
+    if (!nlShipConfirmed(offer)) continue;
+    consider(offer.shop, offer.url, offer.autoship ? offer.one_time_pb : offer.pb);
+  }
+  return chosen;
+}
+
+export function lowNote(product, offer, lang) {
+  if (!offer || offer.pb == null) return "";
+  const stored = product?.best;
+  const same = stored && stored.shop === offer.shop && stored.pb != null && Math.abs(stored.pb - offer.pb) < 1e-4;
+  if (same) return "";
+  const prev = (product.history || []).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
+  if (!prev.length) return "";
+  const low = Math.min(...prev);
+  const pct = Math.round((offer.pb / low - 1) * 100);
+  if (pct <= 0) {
+    return lang === "nl" ? "Op of onder de laagste prijs" : lang === "en" ? "At or below the record low" : "持平或低於歷史低價";
+  }
+  if (lang === "nl") return `${pct}% boven de laagste prijs`;
+  if (lang === "en") return `${pct}% above the record low`;
+  return `比歷史低價高 ${pct}%`;
 }
 
 export function shipLabel(offer, t) {
   if (!offer) return "";
   if (!offer.in_stock) return t("st_oos");
-  if (offer.status === "verified") return t("ship_ok");
-  if (offer.status === "partly_verified") return t("st_partly");
-  return t("st_unver");
+  if (String(offer.status || "").includes("not_nl")) return t("ship_not_nl");
+  if (nlShipConfirmed(offer)) return t("ship_ok");
+  return t("ship_unconfirmed");
 }
 
 export function shipConfirmed(offer) {
-  return offer?.status === "verified";
+  return nlShipConfirmed(offer);
 }
 
 export function variantText(value) {
@@ -263,7 +356,7 @@ export function sectionsOf(products) {
 
 export function sortProducts(items, sort) {
   const price = (product) => {
-    const value = product.best?.pb;
+    const value = displayOffer(product)?.pb;
     return value == null ? Infinity : value;
   };
   return [...items].sort((a, b) => {

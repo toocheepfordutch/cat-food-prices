@@ -17,6 +17,23 @@ function esc(value) {
   }[char]));
 }
 
+const SHIP_UNCONFIRMED = /運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳/;
+
+function nlShipConfirmed(offer) {
+  if (!offer || !offer.in_stock || offer.carried || offer.status !== "verified" || !offer.verified) return false;
+  const text = [...(offer.conditions || []), ...(offer.tags || []).map((tag) => tag.t || "")].join(" ");
+  return !SHIP_UNCONFIRMED.test(text);
+}
+
+function displayOffer(product) {
+  const offers = product.offers || [];
+  const confirmed = offers.filter((offer) => nlShipConfirmed(offer) && offer.pb != null);
+  if (confirmed.length) return confirmed.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
+  const fresh = offers.filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
+  if (fresh.length) return fresh.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
+  return product.best || null;
+}
+
 function money(value, base) {
   if (value == null || Number.isNaN(Number(value))) return "—";
   const digits = base === "g" ? 3 : 2;
@@ -31,7 +48,7 @@ function fallbackHtml() {
   const data = JSON.parse(fs.readFileSync(path.join(docs, "data.json"), "utf8"));
   const items = data.products
     .map((product) => {
-      const best = product.best;
+      const best = displayOffer(product);
       const price = best ? `${money(best.pb, product.base)}${unit(product.base)}` : "—";
       const shop = best ? ` · ${esc(best.shop)}` : "";
       return `<li><a href="product/${esc(product.id)}/">${esc(product.brand)} ${esc(product.name)}</a> <b>${esc(price)}</b>${shop}</li>`;
