@@ -99,15 +99,82 @@ def translator():
     return _TRANSLATOR
 
 
+_HAN = re.compile(r"[\u3400-\u9fff]")
+_BEST_CLAIM = re.compile(r"[，,]?\s*(?:仍為|為目前|為新的|皆為新的|皆仍為)[^；;。]*最佳價[^；;。]*")
+_SPEC = {
+    "NL 包裹 €6.99，€89 起免運（官方 shipping 頁）": (
+        "NL parcel €6.99, free shipping from €89 (official shipping page)",
+        "NL-pakket €6,99, gratis verzending vanaf €89 (officiële verzendpagina)",
+    ),
+    "依賣家而定": ("Depends on the seller", "Afhankelijk van de verkoper"),
+    "bol.com（Plaza 賣家）": ("bol.com (Plaza seller)", "bol.com (Plaza-verkoper)"),
+    "Plaza 賣家": ("Plaza seller", "Plaza-verkoper"),
+}
+
+
 def tr(site, lang, text):
     if text is None:
         return ""
+    text = str(text)
     if lang == "zh":
-        return str(text)
+        return text
+    spec = _SPEC.get(text)
+    if spec:
+        return spec[0] if lang == "en" else spec[1]
     mapped = (site.get("i18n") or {}).get(lang, {}).get(text)
-    if mapped:
+    if mapped and not _HAN.search(mapped):
         return mapped
-    return translator().translate(str(text), lang)
+    translated = translator().translate(text, lang)
+    if translated and not _HAN.search(translated):
+        return translated
+    return mapped or text
+
+
+def scrub_detail(detail, keep_claim):
+    if not detail:
+        return ""
+    if keep_claim:
+        return detail
+    return _BEST_CLAIM.sub("", detail).strip("；; ")
+
+
+def adjusted_history(product):
+    """Drop daily lows that are only an unverified-shipping price, and set today to the displayed winner."""
+    offers = [offer for offer in (product.get("offers") or []) if offer.get("in_stock") and not offer.get("carried") and offer.get("pb") is not None]
+    confirmed = [offer for offer in offers if nl_confirmed(offer)]
+    blocked = set()
+    if confirmed:
+        floor = min(offer["pb"] for offer in confirmed)
+        groups = {}
+        for offer in offers:
+            groups.setdefault(round(offer["pb"], 4), []).append(offer)
+        for price, group in groups.items():
+            if price < floor - 1e-6 and all(not nl_confirmed(offer) for offer in group):
+                blocked.add(price)
+    rows = []
+    for row in product.get("history") or []:
+        if row.get("pb") is None:
+            continue
+        if confirmed and round(row["pb"], 4) in blocked:
+            continue
+        rows.append(dict(row))
+    winner = choose_best(product) or {}
+    if winner.get("pb") is not None and product.get("date"):
+        point = {
+            "date": product.get("date"),
+            "pb": winner.get("pb"),
+            "unit": winner.get("unit"),
+            "per100g": winner.get("per100g"),
+            "one_time_unit": winner.get("one_time_unit") if winner.get("autoship") else winner.get("unit"),
+        }
+        for index, row in enumerate(rows):
+            if row.get("date") == product.get("date"):
+                rows[index] = {**row, **point}
+                break
+        else:
+            rows.append(point)
+        rows.sort(key=lambda row: row.get("date") or "")
+    return rows
 
 
 def nl_confirmed(offer):
@@ -219,18 +286,14 @@ def one_time_next_to(product, best):
     return chosen
 
 
-def fresh_low_note(product, best):
-    """Winner changed, so the stored badge belongs to the old shop."""
-    stored = product.get("best") or {}
-    if stored.get("shop") == best.get("shop") and stored.get("pb") is not None and abs(stored["pb"] - best.get("pb", 0)) < 1e-4:
-        return None
-    prev = [row["pb"] for row in product.get("history") or [] if row.get("pb") is not None and row.get("date", "") < (product.get("date") or "9999")]
-    if not prev or best.get("pb") is None:
+def price_vs_low(product, best):
+    prev = [row["pb"] for row in adjusted_history(product) if row.get("pb") is not None and row.get("date", "") < (product.get("date") or "9999")]
+    if not prev or not best or best.get("pb") is None:
         return None
     low = min(prev)
     pct = round((best["pb"] / low - 1) * 100)
     if pct <= 0:
-        return ("持平或低於歷史低價", "At or below the record low", "Op of onder de laagste prijs")
+        return ("持平歷史低價", "Matches record low", "Gelijk aan laagste prijs ooit")
     return (f"比歷史低價高 {pct}%", f"{pct}% above the record low", f"{pct}% boven de laagste prijs")
 
 
@@ -260,7 +323,7 @@ def sparkline(history, base):
 
 def history_table(site, product):
     rows = []
-    for item in product.get("history") or []:
+    for item in adjusted_history(product):
         if item.get("pb") is None:
             continue
         rows.append(
@@ -297,7 +360,9 @@ def offer_rows(site, product):
             bits.append(
                 fixed("單次購買", "One-time", "Eenmalig") + " " + money(offer.get("one_time_pb"), base) + "/" + suffix(base)
             )
-        detail = offer.get("detail") or ""
+        winner = choose_best(product) or {}
+        keep_claim = offer.get("shop") == winner.get("shop") and offer.get("pb") == winner.get("pb")
+        detail = scrub_detail(offer.get("detail") or "", keep_claim)
         note = ""
         if detail:
             note = "<details><summary>" + fixed("查價備註", "Price note", "Prijsnotitie") + "</summary><p>" + phrase(site, detail) + "</p></details>"
@@ -305,7 +370,7 @@ def offer_rows(site, product):
         rows.append(
             "<tr class='" + ("win" if ok and rank == 1 else "ok" if ok else "dim") + "'>"
             "<td>" + mark + "</td>"
-            "<td><b>" + esc(offer.get("shop")) + "</b><div class='sub'>" + status + "</div></td>"
+            "<td><b>" + phrase(site, offer.get("shop")) + "</b><div class='sub'>" + status + "</div></td>"
             "<td>" + phrase(site, offer.get("variant")) + "</td>"
             "<td>" + phrase(site, offer.get("basis")) + "</td>"
             "<td>" + money(offer.get("price"), "kg") + "</td>"
@@ -328,7 +393,7 @@ def page_html(site, product, previous, nxt):
         price_text = f" €{best['pb']:.{digits}f}/{ {'100g':'100g','g':'g','kg':'kg','L':'L','capsule':'粒'}.get(base, base) }"
     page_title = f"{title_zh}{price_text}｜{site_title}"
     cat = category_phrase(product.get("category"))
-    changed_note = fresh_low_note(product, best)
+    changed_note = price_vs_low(product, best)
     badge = "" if changed_note else ((product.get("badge") or {}).get("text") or "")
     level = product.get("level") or {}
     level_word = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
@@ -465,7 +530,8 @@ tr.win td:first-child {{ font-weight: 800; }}
 </article>
 <section class="card">
   <h2>{fixed("價格歷史", "Price history", "Prijsverloop")}</h2>
-  {sparkline(product.get("history"), base)}
+  <p class="sub">{fixed("走勢只計已核實可寄荷蘭的每日最低價。若這項完全沒有這種報價，才會改列尚未核實的價格。", "The trend counts only the daily low among offers with verified Netherlands shipping. Unverified prices are used only when a product has none.", "Het verloop telt alleen de dagelijkse laagste prijs met geverifieerde verzending naar Nederland. Niet-geverifieerde prijzen alleen als er geen andere zijn.")}</p>
+  {sparkline(adjusted_history(product), base)}
   {history_table(site, product)}
 </section>
 <section class="card" style="padding:0">

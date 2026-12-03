@@ -193,6 +193,13 @@ const SPEC = {
   "運費未核實": ["Shipping not verified", "Verzending niet geverifieerd"],
   "需訂閱定期配送": ["Subscription required", "Abonnement vereist"],
   "需定期配送": ["Autoship required", "Abonnement vereist"],
+  "NL 包裹 €6.99，€89 起免運（官方 shipping 頁）": [
+    "NL parcel €6.99, free shipping from €89 (official shipping page)",
+    "NL-pakket €6,99, gratis verzending vanaf €89 (officiële verzendpagina)",
+  ],
+  "依賣家而定": ["Depends on the seller", "Afhankelijk van de verkoper"],
+  "bol.com（Plaza 賣家）": ["bol.com (Plaza seller)", "bol.com (Plaza-verkoper)"],
+  "Plaza 賣家": ["Plaza seller", "Plaza-verkoper"],
 };
 
 function dutchMoney(text) {
@@ -205,8 +212,8 @@ export function makeTr(i18n, lang) {
     if (value == null || value === "") return "";
     const text = String(value);
     if (!map) return text;
-    if (Object.prototype.hasOwnProperty.call(map, text)) return map[text];
     if (SPEC[text]) return lang === "nl" ? SPEC[text][1] : SPEC[text][0];
+    if (Object.prototype.hasOwnProperty.call(map, text) && !/[\u3400-\u9fff]/.test(map[text])) return map[text];
     const parts = text.split(/\s*[；;]\s*|\s*・\s*|\s*／\s*/).filter(Boolean);
     if (parts.length > 1) {
       const joined = parts.map((part) => lookup(part)).join(" · ");
@@ -314,17 +321,54 @@ export function oneTimeBeside(product, best) {
   return chosen;
 }
 
+function priceKey(value) {
+  return Math.round(Number(value) * 10000);
+}
+
+export function displayHistory(product) {
+  const offers = (product?.offers || []).filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
+  const confirmed = offers.filter((offer) => nlShipConfirmed(offer));
+  const blocked = new Set();
+  if (confirmed.length) {
+    const floor = Math.min(...confirmed.map((offer) => offer.pb));
+    const groups = new Map();
+    for (const offer of offers) {
+      const key = priceKey(offer.pb);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(offer);
+    }
+    for (const [key, list] of groups) {
+      if (list.every((offer) => !nlShipConfirmed(offer)) && list[0].pb < floor - 1e-6) blocked.add(key);
+    }
+  }
+  const rows = (product?.history || [])
+    .filter((row) => row?.pb != null && !(confirmed.length && blocked.has(priceKey(row.pb))))
+    .map((row) => ({ ...row }));
+  const winner = displayOffer(product);
+  if (winner?.pb != null && product?.date) {
+    const point = {
+      date: product.date,
+      pb: winner.pb,
+      unit: winner.unit,
+      per100g: winner.per100g ?? null,
+      one_time_unit: winner.autoship ? winner.one_time_unit : winner.unit,
+    };
+    const index = rows.findIndex((row) => row.date === product.date);
+    if (index >= 0) rows[index] = { ...rows[index], ...point };
+    else rows.push(point);
+    rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  }
+  return rows;
+}
+
 export function lowNote(product, offer, lang) {
   if (!offer || offer.pb == null) return "";
-  const stored = product?.best;
-  const same = stored && stored.shop === offer.shop && stored.pb != null && Math.abs(stored.pb - offer.pb) < 1e-4;
-  if (same) return "";
-  const prev = (product.history || []).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
+  const prev = displayHistory(product).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
   if (!prev.length) return "";
   const low = Math.min(...prev);
   const pct = Math.round((offer.pb / low - 1) * 100);
   if (pct <= 0) {
-    return lang === "nl" ? "Op of onder de laagste prijs" : lang === "en" ? "At or below the record low" : "持平或低於歷史低價";
+    return lang === "nl" ? "Gelijk aan laagste prijs ooit" : lang === "en" ? "Matches record low" : "持平歷史低價";
   }
   if (lang === "nl") return `${pct}% boven de laagste prijs`;
   if (lang === "en") return `${pct}% above the record low`;

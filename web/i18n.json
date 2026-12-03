@@ -2237,6 +2237,11 @@
     "$1 zit boven de drempel voor gratis verzending"
    ],
    [
+    "NL 包裹 (€[\\d.,]+)，(€[\\d.,]+) 起免運（官方 shipping 頁）",
+    "NL parcel $1, free shipping from $2 (official shipping page)",
+    "NL-pakket $1, gratis verzending vanaf $2 (officiële verzendpagina)"
+   ],
+   [
     "經 ([^€；;]+) 返現 (€[\\d.,]+)",
     "$1 cashback $2",
     "$1-cashback $2"

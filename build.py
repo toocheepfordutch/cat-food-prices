@@ -273,9 +273,23 @@ def one_time_unit(o):
 
 
 def is_main(o):
-    # verified_item_price_*：商品價已核實（例如運費未知），仍可排名；*_pending／policy 類不算
+    # verified_item_price_*：商品價已核實（例如運費未知），仍可進入候選；*_pending／policy 類不算。
+    # 能不能當荷蘭最低價，還要再過 nl_rankable()：運費寫明未知或未核實的不能當第一名。
     st = o.get("status") or ""
     return o.get("stock") == "in_stock" and (st == "verified" or st.startswith("verified_item_price_nl_shipping") or st == "verified_nl_policy_and_item_price")
+
+
+_SHIP_UNCONFIRMED = re.compile(r"運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳")
+
+
+def nl_rankable(view):
+    """已核實、有庫存，而且運費文字沒有說荷蘭運費尚未核實。"""
+    if not view or not view.get("in_stock") or view.get("carried"):
+        return False
+    if view.get("status") != "verified" or not view.get("verified"):
+        return False
+    blob = " ".join((view.get("conditions") or []) + [tag.get("t") or "" for tag in (view.get("tags") or [])])
+    return _SHIP_UNCONFIRMED.search(blob) is None
 
 
 def unit_size(o, base):
@@ -614,20 +628,35 @@ def build(src: Path):
             v["carried"] = True
             cur.append(v)
         cur = [c for c in cur if c["unit"] is not None]
-        cur.sort(key=lambda c: (bool(c.get("carried")), not (c["in_stock"] and c["verified"]), c["pb"] if c["pb"] is not None else 9e9))
-        main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
-        best = main[0] if main else None
+        cur.sort(key=lambda c: (bool(c.get("carried")), not nl_rankable(c), c["pb"] if c["pb"] is not None else 9e9))
+        confirmed_now = [c for c in cur if nl_rankable(c)]
+        if confirmed_now:
+            best = confirmed_now[0]
+        else:
+            main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
+            best = main[0] if main else None
 
-        # 價格歷史：每日 in_stock+verified 最低有效單價
-        hist = []
+        # 價格歷史：只計已核實可寄荷蘭的每日最低價。整項都沒有這種報價時，才退回未核實的價格。
+        daily = []
+        any_confirmed = False
         for d in pdates:
             day = [o for o in pobs if o["date"] == d and is_main(o)]
-            vals = [offer_view(o, unit_word, base) for o in day]
-            vals = [v for v in vals if v["unit"] is not None]
-            if not vals:
+            vals = [v for v in (offer_view(o, unit_word, base) for o in day) if v["unit"] is not None]
+            confirmed = [v for v in vals if nl_rankable(v)]
+            if confirmed:
+                any_confirmed = True
+            daily.append((d, confirmed, vals, day))
+        hist = []
+        for d, confirmed, vals, day in daily:
+            use = confirmed if any_confirmed else vals
+            if not use:
                 continue
-            bv = min(vals, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
-            ot = [one_time_unit(o) for o in day]
+            bv = min(use, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
+            used_raw = [o for o in day if is_main(o)]
+            if any_confirmed:
+                ot = [one_time_unit(o) for o in used_raw if nl_rankable(offer_view(o, unit_word, base))]
+            else:
+                ot = [one_time_unit(o) for o in used_raw]
             ot = [x for x in ot if x is not None]
             hist.append({"date": d, "unit": round(bv["unit"], 3),
                          "per100g": round(bv["per100g"], 3) if bv["per100g"] else None,
