@@ -1,43 +1,43 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CatLayer from "./CatLayer.jsx";
+import {
+  COUNTRIES,
+  HTML_LANG,
+  LANGS,
+  TIP_URL,
+  affUrl,
+  assetUrl,
+  categoryUnit,
+  dayMonth,
+  eur,
+  makeT,
+  makeTr,
+  productUrl,
+  readLang,
+  readSort,
+  readTab,
+  sectionsOf,
+  shipConfirmed,
+  shipLabel,
+  shopRel,
+  sortProducts,
+  unitSuffix,
+  variantText,
+  writeLang,
+  writeSort,
+  writeTab,
+} from "./format.js";
 
-const countries = ["Netherlands", "Belgium", "Luxembourg", "Germany"];
-const languages = ["English", "Nederlands", "Deutsch", "Français"];
-
-const categories = [
-  { id: "wet", label: "Wet Food", unit: "Price per 100g" },
-  { id: "dry", label: "Dry Kibble", unit: "Price per kg", count: "24" },
-  { id: "litter", label: "Mineral Litter", unit: "Price per L", count: "12" },
-  { id: "health", label: "Health & Care", unit: "Price per g", count: "8" },
-];
-
-const offers = [
-  {
-    name: "MAC's Kitten",
-    shop: "CutieCat",
-    price: "€0.57",
-    pack: "6 × 400g multipack",
-    tone: "solid",
-    ribbon: true,
-    tin: ["#cf442e", "#1d2b44", "#fffdf9"],
-  },
-  {
-    name: "MjAMjAM",
-    shop: "Zooplus",
-    price: "€1.04",
-    pack: "Pure Meaty Delight 800g",
-    tone: "quiet",
-    tin: ["#515f7a", "#1d2b44", "#d7e2ff"],
-  },
-  {
-    name: "Royal Canin",
-    shop: "Bitiba",
-    price: "€1.17",
-    pack: "Instinctive Gravy 85g",
-    tone: "quiet",
-    tin: ["#1d2b44", "#cf442e", "#f2e39f"],
-  },
-];
+function MoneyLine({ text }) {
+  const parts = String(text || "").split(/(€[\d.,]+(?:[–-][\d.,]+)?)/);
+  return parts.map((part, index) =>
+    part.startsWith("€") ? (
+      <span key={index} className="whitespace-nowrap">{part}</span>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
+}
 
 function Chevron() {
   return (
@@ -51,15 +51,6 @@ function Arrow() {
   return (
     <svg viewBox="0 0 10 10" className="h-2.5 w-2.5" aria-hidden="true">
       <path d="M2 8L8 2M4 2h4v4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Check() {
-  return (
-    <svg viewBox="0 0 13 13" className="h-[13px] w-[13px]" aria-hidden="true">
-      <circle cx="6.5" cy="6.5" r="5.2" fill="none" stroke="#695f28" strokeWidth="1.2" />
-      <path d="M3.8 6.6l1.8 1.8 3.6-3.6" fill="none" stroke="#695f28" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -97,36 +88,38 @@ function CategoryIcon({ id }) {
   );
 }
 
-function Menu({ label, options, value, onChange }) {
+function Menu({ label, value, options, onChange }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
       <button
         type="button"
-        className="inline-flex h-7 items-center gap-1.5 rounded-full bg-cream px-3 text-xs font-medium tracking-wide text-ink"
+        className="inline-flex h-8 max-w-[9.5rem] items-center gap-1.5 rounded-full bg-cream px-3 text-xs font-medium text-ink"
         aria-expanded={open}
         aria-haspopup="listbox"
+        aria-label={label}
         onClick={() => setOpen((current) => !current)}
       >
-        {label === "country" ? <span className="h-2 w-2 rounded-full bg-coral" /> : null}
-        {value}
+        <span className="truncate">{value}</span>
         <Chevron />
       </button>
       {open ? (
-        <ul role="listbox" className="absolute right-0 z-10 mt-1.5 min-w-[148px] rounded-xl bg-paper p-1.5 shadow-card">
+        <ul role="listbox" className="absolute right-0 z-20 mt-1.5 min-w-[168px] rounded-xl bg-paper p-1.5 shadow-card">
           {options.map((option) => (
-            <li key={option}>
+            <li key={option.id}>
               <button
                 type="button"
                 role="option"
-                aria-selected={option === value}
-                className="w-full rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-ink hover:bg-cream aria-selected:bg-cream"
+                aria-selected={option.selected}
+                aria-disabled={option.disabled || undefined}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-ink hover:bg-cream aria-selected:bg-cream disabled:text-bark"
                 onClick={() => {
                   onChange(option);
                   setOpen(false);
                 }}
               >
-                {option}
+                <span>{option.label}</span>
+                {option.hint ? <span className="text-[11px] font-semibold text-bark">{option.hint}</span> : null}
               </button>
             </li>
           ))}
@@ -136,148 +129,271 @@ function Menu({ label, options, value, onChange }) {
   );
 }
 
+function ProductCard({ product, lowest, t, tr, lang }) {
+  const best = product.best;
+  const suffix = unitSuffix(product.base, t);
+  const price = best ? eur(best.pb, product.base, lang) : "—";
+  const ship = shipLabel(best, t);
+  const confirmed = shipConfirmed(best);
+  const shipTag = (best?.tags || []).find((tag) => tag.k === "ship");
+  const href = productUrl(product.id);
+  const name = tr(product.name);
+
+  return (
+    <article className="relative rounded-xl bg-paper px-4 py-4 shadow-card sm:px-5">
+      {lowest ? (
+        <span className="absolute -top-2.5 left-4 inline-flex h-5 items-center rounded-full bg-ribbon px-2.5 text-[11px] font-bold tracking-wide text-[#211b00]">
+          {t("lowest_here")}
+        </span>
+      ) : null}
+      <div className="flex items-start gap-3">
+        <a href={href} className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-cream sm:h-16 sm:w-16">
+          {product.image ? (
+            <img src={assetUrl(product.image)} alt="" className="h-full w-full object-contain" width="64" height="64" />
+          ) : (
+            <span aria-hidden="true">🐱</span>
+          )}
+        </a>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold text-bark">{product.brand}</p>
+          <h2 className="font-display text-lg font-bold leading-tight sm:text-2xl">
+            <a href={href} className="hover:text-coral">{name}</a>
+          </h2>
+          <p className="mt-0.5 text-sm text-slate">
+            {best ? <span className="font-semibold">{tr(best.shop)}</span> : t("no_offer")}
+            {best ? <span className="text-bark"> · {tr(best.basis)}</span> : null}
+          </p>
+          {best ? (
+            <p className={`mt-0.5 text-[13px] font-medium leading-snug ${confirmed ? "text-olive" : "text-bark"}`}>
+              <span className="block">{ship}</span>
+              {shipTag ? <span className="block text-bark"><MoneyLine text={tr(shipTag.t)} /></span> : null}
+            </p>
+          ) : null}
+        </div>
+        <div className="w-[5.6rem] shrink-0 text-right sm:w-auto">
+          <p className="font-display text-[26px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-[32px]">{price}</p>
+          {best ? <p className="mt-1 text-xs text-bark">/{suffix}</p> : null}
+          {best ? <p className="mt-0.5 text-[11px] font-semibold leading-tight text-bark">{t("total", eur(best.price, "kg", lang))}</p> : null}
+        </div>
+      </div>
+      {best ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0 text-[13px] text-bark">
+            <p>{variantText(tr(best.variant))}{product.pack ? ` · ${tr(product.pack)}` : ""}</p>
+            {best.autoship ? <p className="mt-1 font-semibold text-coral">{t("autoship_badge")}</p> : null}
+            {product.one_time_best ? (
+              <p className="mt-1">
+                {t("alt_once")}{" "}
+                <a className="font-semibold text-ink underline decoration-coral/40 underline-offset-2" href={affUrl(product.one_time_best.url)} target="_blank" rel={shopRel()}>
+                  {tr(product.one_time_best.shop)}
+                </a>{" "}
+                {eur(product.one_time_best.pb, product.base, lang)}/{suffix}
+              </p>
+            ) : null}
+            {product.badge?.text ? <p className="mt-1">{tr(product.badge.text)}</p> : null}
+          </div>
+          <div className="flex items-center gap-2">
+            <a className="text-xs font-semibold text-bark underline-offset-2 hover:text-ink hover:underline" href={href}>
+              {t("open_product")}
+            </a>
+            <a
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-coral px-4 text-sm font-semibold text-white hover:bg-[#b23826]"
+              href={affUrl(best.url)}
+              target="_blank"
+              rel={shopRel()}
+            >
+              {t("go_to", tr(best.shop))} <Arrow />
+            </a>
+          </div>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
 export default function Home() {
-  const [country, setCountry] = useState("Netherlands");
-  const [language, setLanguage] = useState("English");
+  const [lang, setLang] = useState(readLang);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
   const [category, setCategory] = useState("wet");
-  const active = categories.find((item) => item.id === category);
+  const [sort, setSort] = useState(readSort);
+  const [countryNote, setCountryNote] = useState(false);
+
+  useEffect(() => {
+    writeLang(lang);
+  }, [lang]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}data.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      })
+      .then((json) => {
+        if (cancelled) return;
+        setData(json);
+        const sections = sectionsOf(json.products || []);
+        setCategory(readTab(sections.map((section) => section.id)));
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const t = useMemo(() => makeT(data?.ui, lang), [data, lang]);
+  const tr = useMemo(() => makeTr(data?.i18n, lang), [data, lang]);
+  const sections = useMemo(() => sectionsOf(data?.products || []), [data]);
+  const active = sections.find((section) => section.id === category) || sections[0];
+  const products = useMemo(() => sortProducts(active?.items || [], sort), [active, sort]);
+  const lowestId = useMemo(() => {
+    const ranked = (active?.items || []).filter((product) => product.best?.pb != null);
+    if (!ranked.length) return null;
+    return ranked.reduce((best, product) => (product.best.pb < best.best.pb ? product : best)).id;
+  }, [active]);
+
+  useEffect(() => {
+    if (!data) return;
+    const title = tr(data.title) || t("brand");
+    document.title = `${title}${t("title_suffix")}`;
+    document.documentElement.lang = HTML_LANG[lang];
+  }, [data, lang, t, tr]);
+
+  const updated = data ? (lang === "zh" && data.updated_zh ? data.updated_zh : dayMonth(data.updated, lang)) : "";
+  const next = data ? (lang === "zh" && data.next_zh ? data.next_zh : dayMonth(data.next, lang)) : "";
+  const country = COUNTRIES[0];
+
+  function chooseCategory(id) {
+    setCategory(id);
+    writeTab(id);
+  }
+
+  function chooseSort(id) {
+    setSort(id);
+    writeSort(id);
+  }
 
   return (
     <div className="min-h-screen bg-[#EAEAEA] text-ink">
-      <div className="relative flex min-h-screen w-full flex-col overflow-hidden rounded-bl-[140px] rounded-br-none rounded-tl-none rounded-tr-[140px] bg-[#282828] pb-16 pt-6 sm:pb-20 sm:pt-7">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-10 md:px-16">
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-paper px-6 py-3.5 shadow-card">
-          <div className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded bg-ink font-display text-sm font-bold text-paper">C</span>
-            <p className="font-display text-xl font-bold tracking-[-0.03em]">Cat Prices</p>
-            <span className="rounded-full bg-[#f0eded] px-2 py-0.5 text-[11px] font-semibold tracking-[0.05em] text-bark">
-              LINOCUT REGISTRY
-            </span>
-          </div>
-          <div className="flex gap-2">
-            <Menu label="country" options={countries} value={country} onChange={setCountry} />
-            <Menu label="language" options={languages} value={language} onChange={setLanguage} />
-          </div>
-        </header>
-
-        <section className="relative mt-4 flex flex-wrap items-end justify-between gap-6 overflow-hidden rounded-xl bg-paper px-6 py-6 shadow-card">
-          <div className="pl-14 md:pl-16">
-            <h1 className="flex items-baseline gap-1.5 font-display text-2xl font-semibold tracking-[-0.03em]">
-              About <span className="text-[54px] font-bold leading-none tracking-[-0.04em] text-coral tabular-nums">€500</span> a year
-            </h1>
-            <p className="mt-2 max-w-[62ch] text-sm text-bark">
-              Estimated savings from typical wet-food price gaps across vetted European pet apothecaries.
-            </p>
-          </div>
-          <div className="relative z-[1] flex items-center gap-2 pb-0.5">
-            <span className="rounded-full bg-index px-2.5 py-1 text-xs font-medium tracking-wide text-[#0c1b34]">Daily Fresh Index</span>
-            <span className="font-mono text-xs font-semibold tracking-wide text-bark">UPDATED TODAY</span>
-          </div>
-          <span className="absolute -right-4 -top-8 h-24 w-24 rounded-full bg-ribbon/40" />
-        </section>
-
-        <div className="mt-4 grid items-start gap-4 lg:grid-cols-[246px_minmax(0,1fr)]">
-          <aside className="rounded-xl bg-paper p-4 shadow-card">
-            <p className="mb-2 flex items-center justify-between text-xs font-bold tracking-[0.05em] text-bark">
-              RATION CATEGORY
-              <span className="h-2 w-2 rounded-full bg-coral" />
-            </p>
-            <ul className="flex flex-col gap-1.5">
-              {categories.map((item) => {
-                const selected = item.id === category;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setCategory(item.id)}
-                      className={`flex w-full items-center justify-between rounded-full px-4 ${
-                        selected ? "h-[46px] bg-coral text-lg font-semibold text-white" : "h-10 bg-cream text-base font-medium text-ink hover:bg-[#f3ecdf]"
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <CategoryIcon id={item.id} />
-                        {item.label}
-                      </span>
-                      {selected ? <span className="h-2 w-2 rounded-full bg-[#fcf9f8]" /> : <span className="font-mono text-xs font-semibold text-bark">{item.count}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-4 rounded-lg bg-cream px-3 py-2.5 text-center">
-              <p className="text-xs font-semibold tracking-wide text-bark">Standardized Units</p>
-              <p className="mt-0.5 font-display text-sm font-bold">{active.unit}</p>
-            </div>
-          </aside>
-
-          <section aria-label="Wet food prices" className="flex flex-col gap-3.5 pt-2.5">
-            {offers.map((offer) => (
-                  <article key={offer.name} className="relative grid items-center gap-4 rounded-xl bg-paper px-6 py-6 shadow-card sm:grid-cols-[minmax(0,1fr)_auto]">
-                    {offer.ribbon ? (
-                      <span className="absolute -top-2.5 left-6 inline-flex h-5 items-center gap-1.5 rounded-full bg-ribbon px-3 text-[11px] font-bold tracking-[0.05em] text-[#211b00]">
-                        <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
-                          <circle cx="6" cy="6" r="4.2" fill="none" stroke="#211b00" strokeWidth="1.2" />
-                          <path d="M6 3.4v2.8l1.6 1" fill="none" stroke="#211b00" strokeWidth="1.2" strokeLinecap="round" />
-                        </svg>
-                        LOWEST INDEX PRICE
-                      </span>
-                    ) : null}
-                    <div className="flex items-center gap-4">
-                      <span className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-cream">
-                        <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
-                          <rect x="12" y="8" width="16" height="24" rx="3" fill={offer.tin[0]} />
-                          <rect x="12" y="8" width="16" height="5" rx="2" fill={offer.tin[1]} />
-                          <rect x="15" y="17" width="10" height="8" rx="1" fill={offer.tin[2]} />
-                        </svg>
-                      </span>
-                      <div>
-                        <h2 className="font-display text-2xl font-bold leading-tight">{offer.name}</h2>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-slate">
-                          {offer.shop}
-                          <span className="font-normal text-bark">·</span>
-                          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-olive">
-                            <Check />
-                            Shipping verified
-                          </span>
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between gap-5 sm:justify-end">
-                      <div className="text-right">
-                        <p>
-                          <strong className="font-display text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums">{offer.price}</strong>
-                          <span className="text-sm text-bark">/100g</span>
-                        </p>
-                        <p className="mt-1.5 font-mono text-xs font-semibold tracking-wide text-bark">{offer.pack}</p>
-                      </div>
-                      <a
-                        className={`inline-flex h-10 min-w-[138px] items-center justify-center gap-1.5 rounded-full px-5 text-sm font-semibold ${
-                          offer.tone === "solid" ? "bg-coral text-white hover:bg-[#b23826]" : "bg-cream text-ink hover:bg-[#f3ecdf]"
-                        }`}
-                        href={`#${offer.shop}`}
-                      >
-                        Go to shop <Arrow />
-                      </a>
-                    </div>
-                  </article>
-            ))}
-          </section>
-        </div>
-
-        <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 px-1 pt-8 text-xs font-semibold tracking-wide text-white">
-          <p className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-white" />
-            Prices audited daily from official distributor feeds
-          </p>
-          <p className="flex gap-3 font-medium">
-            <a className="underline-offset-[3px] hover:text-ribbon" href="#sponsor">Sponsor a tin</a>
-            <span aria-hidden="true">·</span>
-            <a className="underline-offset-[3px] hover:text-ribbon" href="#feedback">Feedback</a>
-          </p>
-        </footer>
-        </div>
+      <div className="relative min-h-screen bg-[#282828] px-3 pb-8 pt-3 sm:rounded-[40px] sm:px-6 sm:pt-5 lg:px-8">
         <CatLayer />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col">
+          <header className="flex items-center justify-between gap-3 rounded-xl bg-paper px-3 py-2.5 shadow-card sm:px-5 sm:py-3.5">
+            <a href={import.meta.env.BASE_URL} className="flex min-w-0 items-center gap-2">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-ink font-display text-sm font-bold text-paper">C</span>
+              <p className="truncate font-display text-lg font-bold tracking-[-0.03em] sm:text-xl">{t("brand")}</p>
+            </a>
+            <div className="flex shrink-0 gap-1.5 sm:gap-2">
+              <Menu
+                label={t("country_label")}
+                value={t(country.label)}
+                options={COUNTRIES.map((item) => ({
+                  id: item.id,
+                  label: t(item.label),
+                  hint: item.open ? "" : t("country_soon"),
+                  disabled: !item.open,
+                  selected: item.id === "nl",
+                }))}
+                onChange={(option) => {
+                  if (option.id !== "nl") setCountryNote(true);
+                }}
+              />
+              <Menu
+                label={t("lang_label")}
+                value={lang === "zh" ? "中文" : lang === "nl" ? "Nederlands" : "English"}
+                options={LANGS.map((id) => ({
+                  id,
+                  label: id === "zh" ? "中文" : id === "nl" ? "Nederlands" : "English",
+                  selected: id === lang,
+                }))}
+                onChange={(option) => setLang(option.id)}
+              />
+            </div>
+          </header>
+
+          {countryNote ? <p className="mt-2 rounded-xl bg-ribbon px-3 py-2 text-xs font-medium text-[#211b00]">{t("country_note")}</p> : null}
+
+          <section className="mt-3 rounded-xl bg-paper px-4 py-3 shadow-card sm:px-5 sm:py-4">
+            <h1 className="font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl">{data ? tr(data.title) : t("brand")}</h1>
+            <p className="mt-1 max-w-[68ch] text-sm text-bark">{t("hero_line")}</p>
+            <p className="mt-2 font-mono text-[11px] font-semibold tracking-wide text-bark sm:text-xs">
+              {data ? `${t("updated_on", updated)} · ${t("next_on", next)}` : t("loading")}
+            </p>
+          </section>
+
+          <div className="mt-3 grid items-start gap-3 lg:grid-cols-[240px_minmax(0,1fr)]">
+            <aside className="rounded-xl bg-paper p-3 shadow-card sm:p-4">
+              <p className="mb-2 text-xs font-bold tracking-[0.05em] text-bark">{t("nav_aria")}</p>
+              <ul className="grid grid-cols-2 gap-1.5 lg:flex lg:flex-col" role="tablist" aria-label={t("nav_aria")}>
+                {sections.map((section) => {
+                  const selected = section.id === active?.id;
+                  return (
+                    <li key={section.id}>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => chooseCategory(section.id)}
+                        className={`flex w-full items-center justify-between gap-2 rounded-full px-3 ${
+                          selected ? "h-10 bg-coral text-sm font-semibold text-white sm:h-[46px] sm:text-base" : "h-9 bg-cream text-sm font-medium text-ink hover:bg-[#f3ecdf] sm:h-10"
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          <CategoryIcon id={section.id} />
+                          {t(`nav_${section.id}`)}
+                        </span>
+                        <span className={`font-mono text-xs font-semibold ${selected ? "text-white" : "text-bark"}`}>{section.items.length}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="mt-3 rounded-lg bg-cream px-3 py-2 text-center">
+                <p className="text-[11px] font-semibold tracking-wide text-bark">{t("std_units")}</p>
+                <p className="font-display text-sm font-bold">{active ? categoryUnit(active.items, t) : ""}</p>
+              </div>
+              <label className="mt-3 block text-[11px] font-semibold text-bark">
+                {t("sort_label")}
+                <select
+                  className="mt-1 h-9 w-full rounded-full bg-cream px-3 text-sm font-medium text-ink"
+                  value={sort}
+                  onChange={(event) => chooseSort(event.target.value)}
+                >
+                  <option value="cheap">{t("sort_cheap")}</option>
+                  <option value="drop">{t("sort_drop")}</option>
+                  <option value="recent">{t("sort_recent")}</option>
+                </select>
+              </label>
+            </aside>
+
+            <section aria-label={active ? t(`nav_${active.id}`) : ""} className="flex flex-col gap-3 pt-1">
+              {error ? <p className="rounded-xl bg-paper px-4 py-6 text-sm shadow-card">{t("load_error")}</p> : null}
+              {!data && !error ? <p className="rounded-xl bg-paper px-4 py-6 text-sm shadow-card">{t("loading")}</p> : null}
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} lowest={product.id === lowestId} t={t} tr={tr} lang={lang} />
+              ))}
+            </section>
+          </div>
+
+          <footer className="relative z-10 mt-8 rounded-xl bg-[#282828] px-1 pb-4 pt-2 text-xs font-medium leading-relaxed text-white">
+            <p>{t("foot_honest")}</p>
+            {data ? <p className="mt-1 text-white/80">{t("foot1")}</p> : null}
+            {data ? <p className="mt-1 font-mono text-[11px] text-white/70">{t("generated", data.generated_zh || data.updated || "")}</p> : null}
+            <p className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
+              <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}privacy.html`}>{t("privacy")}</a>
+              <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}affiliate-disclosure.html`}>{t("affiliate")}</a>
+              <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}over-ons.html`}>{t("about")}</a>
+              <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={TIP_URL} target="_blank" rel="noopener">{t("tip_link")}</a>
+              {data?.feedback_url ? (
+                <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={data.feedback_url} target="_blank" rel="noopener">{t("feedback")}</a>
+              ) : null}
+              <a className="underline decoration-white/40 underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}price-tracker/`}>{t("sister")}</a>
+            </p>
+          </footer>
+        </div>
       </div>
     </div>
   );

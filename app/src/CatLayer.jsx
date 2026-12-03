@@ -157,15 +157,16 @@ export default function CatLayer() {
     };
   }, []);
 
+  const base = import.meta.env.BASE_URL;
   return (
-    <div className="pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
       <div
         ref={headRef}
-        className="absolute left-0 top-0 w-[30vw] min-w-[180px]"
-        style={{ transformOrigin: "0% 0%" }}
+        className="absolute left-0 top-16 w-14 sm:top-20 sm:w-24 lg:w-[140px]"
+        style={{ transformOrigin: "30% 20%" }}
       >
         <svg viewBox="0 0 388 378" className="block h-auto w-full overflow-visible">
-          <image href="/cat-head.png" width="388" height="378" />
+          <image href={`${base}cat-head.png`} width="388" height="378" />
           <path d="M164 164c5-3 14 4 17 13c-7 5-18 6-25 1c2-6 4-12 8-14z" fill="#d7a396" />
           <Eye
             socketRef={upperSocket}
@@ -173,7 +174,7 @@ export default function CatLayer() {
             upperLidRef={upperLid}
             lowerLidRef={upperLidBottom}
             clipId="cat-eye-upper"
-            src="/cat-pupil-upper.png"
+            src={`${base}cat-pupil-upper.png`}
             cx="179"
             cy="54.5"
           />
@@ -183,7 +184,7 @@ export default function CatLayer() {
             upperLidRef={lowerLid}
             lowerLidRef={lowerLidBottom}
             clipId="cat-eye-lower"
-            src="/cat-pupil-lower.png"
+            src={`${base}cat-pupil-lower.png`}
             cx="51"
             cy="172.5"
           />
@@ -191,9 +192,9 @@ export default function CatLayer() {
       </div>
       <img
         ref={tailRef}
-        src="/cat-tail.png"
+        src={`${base}cat-tail.png`}
         alt=""
-        className="absolute bottom-4 right-0 h-auto w-[60%] min-w-[400px] max-w-[840px]"
+        className="absolute bottom-16 right-0 hidden h-auto w-[42%] max-w-[560px] sm:block"
         style={{ aspectRatio: "890 / 189", transformOrigin: "100% 100%" }}
       />
     </div>

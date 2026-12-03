@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """幼貓飼料比價網站產生器。
 
-讀取價格追蹤資料 (prices.json)，產生 docs/ 靜態網站：
-  docs/index.html  （內嵌資料，首屏無需額外請求）
-  docs/data.json   （同一份資料，方便除錯或其他用途）
-  docs/assets/...  （商品圖片、CSS、JS）
+讀取價格追蹤資料 (prices.json)，產生：
+  docs/data.json          （整理後的價格，給新版頁面讀）
+  docs/product/<id>/      （商品內頁，沒有 JavaScript 也能讀）
+  docs/sitemap.xml
 
-用法： python3 build.py [--source <prices.json 所在資料夾>]
+不再寫 docs/index.html，也不再把舊版 web/app.js、web/style.css 複製到 docs/assets/。
+首頁由 app/ 的 Vite 建置寫入 docs/。
+
+用法：
+  python3 build.py --source data
+    讀倉庫 data/prices.json。若那份檔還沒交進來，就用現有 docs/data.json
+    只重做商品內頁與網站地圖。
 只讀取來源資料，不會修改它。
 """
 import argparse, datetime as dt, json, re, shutil, sys
@@ -722,18 +728,16 @@ def build(src: Path):
     # 返現網站邀請連結：只列出今日資料實際用到的（見 cashback_invites()；比對改名後的顯示名稱）
     site["cashback_invites"] = cashback_invites(cfg, site["products"])
     site["ui"], site["i18n"] = build_i18n(site)
-    js = json.dumps(site, ensure_ascii=False, separators=(",", ":"))
     (OUT / "data.json").write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
-    for f in ("style.css", "app.js"):
-        shutil.copy2(ROOT / "web" / f, OUT / "assets" / f)
-    for f in (ROOT / "web" / "icons").iterdir():
-        shutil.copy2(f, OUT / f.name)
-    ver = now.strftime("%Y%m%d%H%M")
-    html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js.replace("</", "<\\/")).replace("__VER__", ver)
-    html = html.replace("__TITLE__", site["title"]).replace("__UPDATED__", site["updated_zh"])
-    (OUT / "index.html").write_text(html, encoding="utf-8")
+    # 舊版 web/app.js、web/style.css 不再複製，避免蓋掉新版頁面的檔案。
+    icons = ROOT / "web" / "icons"
+    if icons.is_dir():
+        for f in icons.iterdir():
+            if f.is_file():
+                shutil.copy2(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")
+    from product_pages import emit_site
+    emit_site(site)
     cats = {c: sum(p["category"] == c for p in products) for c in CATEGORIES}
     unknown_age = [p["id"] for p in products if p["category"] in ("wet", "dry") and not p["age"]]
     if unknown_age:
@@ -741,9 +745,27 @@ def build(src: Path):
     print(f"完成：{len(products)} 項商品（" + "、".join(f"{c} {n}" for c, n in cats.items() if n) + f"），資料日期 {latest}，輸出 {OUT}")
 
 
+def resolve_source(arg, cfg):
+    if not arg:
+        return Path(cfg["source_dir"])
+    if arg == "data":
+        return ROOT / "data"
+    return Path(arg)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", help="prices.json 所在資料夾")
+    ap.add_argument("--source", help="prices.json 所在資料夾。寫 data 代表倉庫裡的 data/")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
-    build(Path(a.source or cfg["source_dir"]))
+    src = resolve_source(a.source, cfg)
+    prices = src / "prices.json"
+    if prices.is_file():
+        build(src)
+    else:
+        fallback = OUT / "data.json"
+        print(f"找不到 {prices}。改用現有 {fallback} 產生商品內頁與網站地圖，不重寫 data.json、不寫首頁。")
+        if not fallback.is_file():
+            raise SystemExit("docs/data.json 也不在，無法產生頁面。")
+        from product_pages import emit_from_data_json
+        emit_from_data_json(fallback)

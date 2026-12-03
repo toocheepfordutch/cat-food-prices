@@ -1,0 +1,482 @@
+#!/usr/bin/env python3
+"""由整理後的 data.json 產生商品內頁、網站地圖，以及內頁用的語言切換腳本。
+
+不寫 docs/index.html，也不清掉 docs/price-tracker、法律頁或商品圖。
+"""
+import html
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "docs"
+SITE = "https://toocheepfordutch.github.io/cat-food-prices"
+TIP_URL = "https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00"
+AMAZON_TAGS = {
+    "amazon.nl": "toocheepfor01-21",
+    "amazon.de": "toocheepfordu-21",
+    "amazon.com": "tcfd0b-20",
+}
+LANG_JS = r"""
+(function () {
+  var KEY = "catfood.lang.v1";
+  var HTML = { zh: "zh-Hant-TW", en: "en", nl: "nl" };
+  function device() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i] || "").toLowerCase();
+      if (code.indexOf("zh") === 0) return "zh";
+      if (code.indexOf("nl") === 0) return "nl";
+      if (code.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+  function current() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "zh" || saved === "en" || saved === "nl") return saved;
+    } catch (e) {}
+    return device();
+  }
+  function apply(lang) {
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    document.documentElement.lang = HTML[lang] || "en";
+    document.querySelectorAll("[data-zh]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-" + lang) || el.getAttribute("data-zh") || "";
+    });
+    document.querySelectorAll("[data-eur]").forEach(function (el) {
+      var digits = +(el.getAttribute("data-dec") || 2);
+      var text = Number(el.getAttribute("data-eur")).toFixed(digits);
+      if (lang === "nl") text = text.replace(".", ",");
+      el.textContent = "€" + text;
+    });
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      var on = btn.getAttribute("data-lang-btn") === lang;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-lang-btn]");
+    if (btn) apply(btn.getAttribute("data-lang-btn"));
+  });
+  apply(current());
+})();
+"""
+
+
+def esc(value):
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def aff_url(url):
+    if not url:
+        return ""
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower().removeprefix("www.")
+        tag = AMAZON_TAGS.get(host)
+        if not tag:
+            return url
+        query = dict(parse_qsl(parts.query, keep_blank_values=True))
+        query["tag"] = tag
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    except Exception:
+        return url
+
+
+def tr(site, lang, text):
+    if text is None:
+        return ""
+    if lang == "zh":
+        return str(text)
+    return (site.get("i18n") or {}).get(lang, {}).get(text, str(text))
+
+
+def tri_attrs(site, text):
+    zh = "" if text is None else str(text)
+    return f'data-zh="{esc(zh)}" data-en="{esc(tr(site, "en", zh))}" data-nl="{esc(tr(site, "nl", zh))}"'
+
+
+def phrase(site, text):
+    return f"<span {tri_attrs(site, text)}>{esc(text)}</span>"
+
+
+def fixed(zh, en, nl):
+    return f'<span data-zh="{esc(zh)}" data-en="{esc(en)}" data-nl="{esc(nl)}">{esc(zh)}</span>'
+
+
+def money(value, base):
+    if value is None:
+        return "—"
+    digits = 3 if base == "g" else 2
+    text = f"{float(value):.{digits}f}"
+    return f'<span data-eur="{text}" data-dec="{digits}">€{text}</span>'
+
+
+def suffix(base):
+    if base == "capsule":
+        return fixed("粒", "capsule", "capsule")
+    label = {"100g": "100g", "g": "g", "kg": "kg", "L": "L"}.get(base, base)
+    return esc(label)
+
+
+def unit_phrase(base):
+    return {
+        "100g": ("每 100 克", "per 100g", "per 100g"),
+        "g": ("每克", "per gram", "per gram"),
+        "kg": ("每公斤", "per kg", "per kg"),
+        "L": ("每公升", "per litre", "per liter"),
+        "capsule": ("每粒", "per capsule", "per capsule"),
+    }.get(base, (base, base, base))
+
+
+def ranked(offer):
+    return bool(offer and offer.get("in_stock") and offer.get("verified") and not offer.get("carried"))
+
+
+def status_phrase(offer):
+    status = offer.get("status") or ""
+    if not offer.get("in_stock"):
+        return ("缺貨", "Out of stock", "Uitverkocht")
+    if status == "verified":
+        return ("可寄荷蘭，這筆已核實", "Ships to the Netherlands; this price is verified", "Verzending naar Nederland; deze prijs is geverifieerd")
+    if status == "partly_verified":
+        return ("部分核實，不列入荷蘭最低價", "Partly verified, not used as the Netherlands low", "Deels geverifieerd, telt niet als laagste prijs voor Nederland")
+    if "not_nl" in status:
+        return ("不寄荷蘭，不列入最低價", "Does not ship to the Netherlands, not ranked", "Geen verzending naar Nederland, telt niet mee")
+    return ("荷蘭運費或價格尚未核實，不列入最低價", "Netherlands shipping or price is not verified, not ranked", "Verzending of prijs voor Nederland is niet geverifieerd, telt niet mee")
+
+
+def category_phrase(category):
+    return {
+        "wet": ("濕食", "Wet food", "Natvoer"),
+        "dry": ("乾飼料", "Dry food", "Droogvoer"),
+        "litter": ("貓砂", "Cat litter", "Kattenbakvulling"),
+        "care": ("保健", "Health care", "Verzorging"),
+    }.get(category, (category, category, category))
+
+
+def sort_offers(offers):
+    def key(offer):
+        price = offer.get("pb")
+        return (0 if ranked(offer) else 1, price if price is not None else 9e9)
+    return sorted(offers or [], key=key)
+
+
+def sparkline(history, base):
+    points = [(item.get("date"), item.get("pb")) for item in history or [] if item.get("pb") is not None]
+    if len(points) < 2:
+        return ""
+    values = [value for _, value in points]
+    low, high = min(values), max(values)
+    span = high - low or 1
+    width, height = 640, 160
+    coords = []
+    for index, value in enumerate(values):
+        x = 16 + (width - 32) * (index / (len(values) - 1))
+        y = 16 + (height - 36) * (1 - (value - low) / span)
+        coords.append(f"{x:.1f},{y:.1f}")
+    last = points[-1][0]
+    first = points[0][0]
+    return (
+        f'<svg viewBox="0 0 {width} {height}" role="img" class="spark">'
+        f'<polyline fill="none" stroke="#cf442e" stroke-width="3" points="{" ".join(coords)}" />'
+        f'<text x="16" y="{height - 8}" font-size="12" fill="#59413c">{esc(first)}</text>'
+        f'<text x="{width - 16}" y="{height - 8}" font-size="12" fill="#59413c" text-anchor="end">{esc(last)}</text>'
+        "</svg>"
+    )
+
+
+def history_table(site, product):
+    rows = []
+    for item in product.get("history") or []:
+        if item.get("pb") is None:
+            continue
+        rows.append(
+            "<tr><td>" + esc(item.get("date")) + "</td><td>" + money(item.get("pb"), product.get("base")) + "</td></tr>"
+        )
+    if not rows:
+        return ""
+    head = fixed("日期", "Date", "Datum") + "</th><th>" + fixed(*unit_phrase(product.get("base")))
+    return (
+        "<table><thead><tr><th>" + head + "</th></tr></thead><tbody>"
+        + "".join(rows) + "</tbody></table>"
+    )
+
+
+def offer_rows(site, product):
+    base = product.get("base")
+    rows = []
+    rank = 0
+    for offer in sort_offers(product.get("offers")):
+        ok = ranked(offer)
+        if ok:
+            rank += 1
+        mark = str(rank) if ok else "–"
+        status = fixed(*status_phrase(offer))
+        if offer.get("carried") and offer.get("date"):
+            status += " · " + esc(offer.get("date"))
+        bits = []
+        for tag in offer.get("tags") or []:
+            if tag.get("t"):
+                bits.append(phrase(site, tag["t"]))
+        if offer.get("autoship"):
+            bits.insert(0, fixed("定期配送價", "Subscription price", "Abonnementsprijs"))
+        if offer.get("one_time_pb") is not None:
+            bits.append(
+                fixed("單次購買", "One-time", "Eenmalig") + " " + money(offer.get("one_time_pb"), base) + "/" + suffix(base)
+            )
+        detail = offer.get("detail") or ""
+        note = ""
+        if detail:
+            note = "<details><summary>" + fixed("查價備註", "Price note", "Prijsnotitie") + "</summary><p>" + phrase(site, detail) + "</p></details>"
+        href = aff_url(offer.get("url"))
+        rows.append(
+            "<tr class='" + ("win" if ok and rank == 1 else "ok" if ok else "dim") + "'>"
+            "<td>" + mark + "</td>"
+            "<td><b>" + esc(offer.get("shop")) + "</b><div class='sub'>" + status + "</div></td>"
+            "<td>" + phrase(site, offer.get("variant")) + "</td>"
+            "<td>" + phrase(site, offer.get("basis")) + "</td>"
+            "<td>" + money(offer.get("price"), "kg") + "</td>"
+            "<td><b>" + money(offer.get("pb"), base) + "</b>/" + suffix(base) + "</td>"
+            "<td>" + "<br>".join(bits) + note + "</td>"
+            "<td><a class='go' href='" + esc(href) + "' target='_blank' rel='noopener nofollow'>"
+            + fixed("前往商店", "Go to shop", "Naar winkel") + "</a></td></tr>"
+        )
+    return "".join(rows)
+
+
+def page_html(site, product, previous, nxt):
+    base = product.get("base")
+    best = product.get("best") or {}
+    title_zh = f"{product.get('brand', '')} {product.get('name', '')}".strip()
+    site_title = site.get("title") or "幼貓飼料比價"
+    price_text = ""
+    if best.get("pb") is not None:
+        digits = 3 if base == "g" else 2
+        price_text = f" €{best['pb']:.{digits}f}/{ {'100g':'100g','g':'g','kg':'kg','L':'L','capsule':'粒'}.get(base, base) }"
+    page_title = f"{title_zh}{price_text}｜{site_title}"
+    cat = category_phrase(product.get("category"))
+    badge = (product.get("badge") or {}).get("text") or ""
+    level = product.get("level") or {}
+    level_word = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
+    image = product.get("image") or ""
+    image_url = f"../../{image}" if image else ""
+    canonical = f"{SITE}/product/{product['id']}/"
+    offers = product.get("offers") or []
+    ranked_offers = [offer for offer in offers if ranked(offer)]
+    low_pack = best.get("price")
+    high_pack = max((offer.get("price") or 0) for offer in ranked_offers) if ranked_offers else low_pack
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": title_zh,
+        "brand": {"@type": "Brand", "name": product.get("brand") or ""},
+        "description": " ".join(x for x in (product.get("desc"), product.get("pack")) if x),
+        "image": f"{SITE}/{image}" if image else None,
+        "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "EUR",
+            "lowPrice": low_pack,
+            "highPrice": high_pack,
+            "offerCount": len(ranked_offers),
+        },
+    }
+    ld = {key: value for key, value in ld.items() if value is not None}
+    hero = ""
+    if best:
+        hero = (
+            "<p class='lbl'>" + fixed(*unit_phrase(base)) + " · " + fixed("荷蘭最低價", "Lowest price for the Netherlands", "Laagste prijs voor Nederland") + "</p>"
+            "<p class='val'>" + money(best.get("pb"), base) + "<small>/" + suffix(base) + "</small></p>"
+            "<p>" + esc(best.get("shop")) + " · " + phrase(site, best.get("variant")) + " · " + phrase(site, best.get("basis"))
+            + " · " + fixed("總價", "Total", "Totaal") + " " + money(best.get("price"), "kg") + "</p>"
+            "<p>" + fixed(*status_phrase(best)) + "</p>"
+        )
+        if best.get("autoship"):
+            hero += "<p class='tag'>" + fixed("這是定期配送價，不是單次買斷價。", "This is a subscription price, not a one-time price.", "Dit is een abonnementsprijs, geen eenmalige prijs.") + "</p>"
+        once = product.get("one_time_best")
+        if once:
+            hero += (
+                "<p>" + fixed("單次買斷最低", "Lowest one-time price", "Laagste eenmalige prijs") + " "
+                + money(once.get("pb"), base) + "/" + suffix(base) + " · <a href='" + esc(aff_url(once.get("url")))
+                + "' target='_blank' rel='noopener nofollow'>" + esc(once.get("shop")) + "</a></p>"
+            )
+        if badge:
+            hero += "<p class='tag'>" + phrase(site, badge) + "</p>"
+        if level.get("status") == "ok" and level_word:
+            hero += "<p>" + fixed("近 90 天價格水準", "90-day price level", "Prijsniveau over 90 dagen") + "：" + fixed(*level_word)
+            hero += " · " + fixed("最低", "Low", "Laag") + " " + money(level.get("min"), base)
+            hero += " · " + fixed("最高", "High", "Hoog") + " " + money(level.get("max"), base) + "</p>"
+        ship_bits = [phrase(site, tag["t"]) for tag in (best.get("tags") or []) if tag.get("t")]
+        if ship_bits:
+            hero += "<p>" + " · ".join(ship_bits) + "</p>"
+        hero += (
+            "<p><a class='buy' href='" + esc(aff_url(best.get("url"))) + "' target='_blank' rel='noopener nofollow'>"
+            + fixed("前往商店", "Go to shop", "Naar winkel") + "</a></p>"
+        )
+    else:
+        hero = "<p>" + fixed("目前沒有已核實、可寄荷蘭且有庫存的報價。", "No verified, in-stock offer that can ship to the Netherlands.", "Geen geverifieerde aanbieding op voorraad die naar Nederland kan.") + "</p>"
+
+    prev_link = ""
+    next_link = ""
+    if previous:
+        prev_link = f"<a href='../{esc(previous['id'])}/'>← {esc(previous.get('brand', ''))} {esc(previous.get('name', ''))}</a>"
+    if nxt:
+        next_link = f"<a href='../{esc(nxt['id'])}/'>{esc(nxt.get('brand', ''))} {esc(nxt.get('name', ''))} →</a>"
+    updated = site.get("updated_zh") or site.get("updated") or ""
+    return f"""<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title {tri_attrs(site, page_title)}>{esc(page_title)}</title>
+<meta name="description" content="{esc(title_zh + price_text)}">
+<link rel="canonical" href="{esc(canonical)}">
+<link rel="icon" href="../../favicon-32.png">
+<style>
+@font-face {{ font-family: "Plus Jakarta Sans"; src: url("../../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); font-display: swap; }}
+body {{ margin: 0; background: #eaeaea; color: #1d2b44; font-family: "Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", sans-serif; }}
+.shell {{ background: #282828; color: #fffdf9; padding: 16px 16px 28px; }}
+.wrap {{ max-width: 980px; margin: 0 auto; }}
+.top {{ display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fffdf9; color: #1d2b44; border-radius: 16px; padding: 12px 16px; }}
+.brand {{ font-weight: 700; text-decoration: none; color: inherit; }}
+.langs button {{ border: 0; background: #faf6ee; border-radius: 999px; padding: 6px 10px; margin-left: 4px; }}
+.langs button[aria-pressed="true"] {{ background: #cf442e; color: white; }}
+.card, table {{ background: #fffdf9; color: #1d2b44; border-radius: 16px; }}
+.card {{ margin-top: 12px; padding: 16px; }}
+.head {{ display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }}
+.head img {{ width: 96px; height: 96px; object-fit: contain; background: #faf6ee; border-radius: 12px; }}
+h1 {{ font-size: 1.45rem; margin: 0; }}
+.val {{ font-size: 2rem; font-weight: 800; margin: 4px 0; }}
+.val small {{ font-size: 1rem; font-weight: 600; color: #59413c; }}
+.buy, .go {{ display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }}
+.tag {{ display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }}
+.crumbs, .sub {{ color: #59413c; font-size: .92rem; }}
+.wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; overflow: hidden; }}
+th, td {{ text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #efe7df; font-size: .92rem; }}
+th {{ font-size: .78rem; color: #59413c; }}
+tr.dim {{ color: #515f7a; }}
+tr.win td:first-child {{ font-weight: 800; }}
+.spark {{ width: 100%; height: auto; }}
+.foot {{ margin-top: 18px; color: white; font-size: .85rem; line-height: 1.6; }}
+.foot a {{ color: white; }}
+.nav {{ display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }}
+.nav a {{ color: white; }}
+@media (max-width: 720px) {{ table {{ display: block; overflow-x: auto; }} .head {{ grid-template-columns: 72px 1fr; }} }}
+</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>
+</head>
+<body>
+<div class="shell"><div class="wrap">
+<header class="top">
+  <a class="brand" href="../../">Cat Prices</a>
+  <div class="langs">
+    <button type="button" data-lang-btn="zh">中文</button>
+    <button type="button" data-lang-btn="en">English</button>
+    <button type="button" data-lang-btn="nl">Nederlands</button>
+  </div>
+</header>
+<nav class="crumbs" style="margin-top:12px"><a href="../../" style="color:white">{fixed("首頁", "Home", "Home")}</a> / {fixed(*cat)} / {esc(title_zh)}</nav>
+<article class="card">
+  <div class="head">
+    {"<img src='" + esc(image_url) + "' alt='" + esc(title_zh) + "'>" if image_url else "<div></div>"}
+    <div>
+      <div class="sub">{esc(product.get("brand") or "")}</div>
+      <h1>{esc(product.get("name") or "")}</h1>
+      <p class="sub">{phrase(site, product.get("desc"))} · {phrase(site, product.get("pack"))}</p>
+    </div>
+  </div>
+  <div class="hero">{hero}</div>
+  <p class="sub">{fixed("查價日期", "Checked", "Gecontroleerd")} {esc(product.get("date") or site.get("updated") or "")} · {fixed("資料日期", "Data date", "Datum")} {esc(updated)}</p>
+</article>
+<section class="card">
+  <h2>{fixed("價格歷史", "Price history", "Prijsverloop")}</h2>
+  {sparkline(product.get("history"), base)}
+  {history_table(site, product)}
+</section>
+<section class="card" style="padding:0">
+  <h2 style="padding:16px 16px 0">{fixed("店家（已核實可寄荷蘭的排前面，其餘標明原因）", "Shops (verified Netherlands offers first; others say why they are not)", "Winkels (geverifieerd voor Nederland eerst; de rest zegt waarom niet)")}</h2>
+  <table>
+    <thead><tr>
+      <th>#</th><th>{fixed("店家", "Shop", "Winkel")}</th><th>{fixed("規格", "Pack", "Verpakking")}</th>
+      <th>{fixed("計價", "Basis", "Basis")}</th><th>{fixed("總價", "Total", "Totaal")}</th>
+      <th>{fixed(*unit_phrase(base))}</th><th>{fixed("條件", "Conditions", "Voorwaarden")}</th><th></th>
+    </tr></thead>
+    <tbody>{offer_rows(site, product)}</tbody>
+  </table>
+</section>
+<nav class="nav">{prev_link}{next_link}</nav>
+<footer class="foot">
+  <p>{fixed("最低價只算已核實、可寄荷蘭、而且有庫存的報價。", "The lowest price counts only verified, in-stock offers that can ship to the Netherlands.", "De laagste prijs telt alleen geverifieerde aanbiedingen op voorraad die naar Nederland kunnen.")}</p>
+  <p>
+    <a href="../../privacy.html">Privacy</a> ·
+    <a href="../../affiliate-disclosure.html">Affiliate disclosure</a> ·
+    <a href="../../over-ons.html">{fixed("關於我們", "About", "Over ons")}</a> ·
+    <a href="{TIP_URL}" target="_blank" rel="noopener">{fixed("贊助一個罐罐", "Sponsor a can", "Trakteer op een blikje")}</a>
+  </p>
+</footer>
+</div></div>
+<script src="../../assets/product-lang.js"></script>
+</body>
+</html>
+"""
+
+
+def copy_fonts():
+    source = ROOT / "app" / "assets" / "fonts"
+    if not source.is_dir():
+        return
+    dest = OUT / "assets" / "fonts"
+    dest.mkdir(parents=True, exist_ok=True)
+    for font in source.glob("*.woff2"):
+        shutil.copy2(font, dest / font.name)
+
+
+def write_lang_script():
+    path = OUT / "assets" / "product-lang.js"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(LANG_JS.strip() + "\n", encoding="utf-8")
+
+
+def write_sitemap(site):
+    updated = site.get("updated") or ""
+    urls = [
+        (f"{SITE}/", "daily", "1.0"),
+        (f"{SITE}/price-tracker/", "daily", "0.8"),
+        (f"{SITE}/over-ons.html", "monthly", "0.5"),
+        (f"{SITE}/privacy.html", "monthly", "0.3"),
+        (f"{SITE}/affiliate-disclosure.html", "monthly", "0.3"),
+    ]
+    for product in site.get("products") or []:
+        urls.append((f"{SITE}/product/{product['id']}/", "daily", "0.7"))
+    body = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>", "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"]
+    for loc, freq, priority in urls:
+        body.append("  <url>")
+        body.append(f"    <loc>{esc(loc)}</loc>")
+        if updated:
+            body.append(f"    <lastmod>{esc(updated)}</lastmod>")
+        body.append(f"    <changefreq>{freq}</changefreq>")
+        body.append(f"    <priority>{priority}</priority>")
+        body.append("  </url>")
+    body.append("</urlset>\n")
+    (OUT / "sitemap.xml").write_text("\n".join(body), encoding="utf-8")
+
+
+def emit_site(site):
+    products = list(site.get("products") or [])
+    copy_fonts()
+    write_lang_script()
+    for index, product in enumerate(products):
+        previous = products[index - 1] if index else None
+        nxt = products[index + 1] if index + 1 < len(products) else None
+        folder = OUT / "product" / product["id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(page_html(site, product, previous, nxt), encoding="utf-8")
+    write_sitemap(site)
+    print(f"商品內頁：{len(products)} 頁，網站地圖已更新（未改首頁、未動 price-tracker）")
+
+
+def emit_from_data_json(path: Path):
+    site = json.loads(path.read_text(encoding="utf-8"))
+    emit_site(site)

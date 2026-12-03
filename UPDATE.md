@@ -1,29 +1,47 @@
 # 幼貓飼料比價網站：更新方式
 
-原始碼：`/workspace/cat-food-site`（box）
-資料來源（唯讀，由價格追蹤 bot 每 2 天約 09:00 荷蘭時間更新）：
-`/cursor/stores/store-07c67034-b23d-4a5a-9f26-e791b261bad1/cat-wetfood/prices.json`
+## 慕斯每天只要做這一件事
+
+請只把最新的價格檔提交到倉庫的 `data/prices.json`，**一個 commit 就好**。不要再拆成 22 筆，也不要再提交這些檔：
+
+- `docs/index.html`（新版首頁。你若蓋掉，隔天舊版會回到線上）
+- `docs/assets/**`（新版頁面的程式與樣式）
+- `docs/product/**`（商品內頁改由倉庫裡的程式產生）
+- `docs/sitemap.xml`
+- `app/**`（新版頁面的原始碼）
+- `web/**`（舊版版型，留著對照，不要再改）
+
+`data/prices.json` 就是你現在環境裡那份 `prices.json`（觀測、商品、最後更新日期那些欄位），原樣交進來即可。網站不需要的內部註記不要放進去。交上去之後，GitHub 的免費自動流程會自己跑 `build.py`，整理出 `docs/data.json`、19 個商品內頁和網站地圖，再把新版首頁建出來。你不用自己產生 HTML。
+
+**在每天的推送改成「只提交 `data/prices.json`」之前，新版不能合併進 `main`。** 否則隔天早上約 10 點（阿姆斯特丹時間）舊首頁會把新版蓋掉。
+
+空氣清淨機子站不要碰。它有自己的流程，只寫 `docs/price-tracker/`。
+
+## 在自己電腦上看新版
+
+```bash
+python3 build.py --source data
+cd app && npm ci && npm run build && npm run preview
+```
+
+瀏覽器打開預覽網址後面的 `/cat-food-prices/`。沒有 `data/prices.json` 時，`build.py` 會沿用現有的 `docs/data.json` 只重做商品內頁，不會把首頁改回舊版。
 
 ## 結構
-- `build.py`：讀 prices.json → 產生 `docs/`（index.html 內嵌資料、data.json、assets/）。不會寫入資料來源。
+- `build.py`：讀 `data/prices.json` → 寫 `docs/data.json`、商品內頁、`docs/sitemap.xml`。**不再寫** `docs/index.html`，也不再複製舊的 `web/app.js`、`web/style.css`。不會寫回資料來源。
+- `product_pages.py`：商品內頁（店家排序、歷史、高於低點、訂閱價、運費說明）。沒有 JavaScript 也能讀。
+- `app/`：新版頁面（React、Vite）。建置結果寫進 `docs/`，而且不會清空整個 `docs/`（法律頁、商品圖、空氣清淨機子站會留著）。網址前綴是 `/cat-food-prices/`。
+- `.github/workflows/build-cat-site.yml`：資料或頁面原始碼更新後自動重建貓站。不提交 `docs/price-tracker`。
+- 舊的資料夾路徑（慕斯環境，不再由這個倉庫直接讀）：`/cursor/stores/store-07c67034-b23d-4a5a-9f26-e791b261bad1/cat-wetfood/prices.json`
 - `site.config.json`：商品順序、中文名稱、圖片（`target` 欄位已停用，網站不再顯示比價目標）。新商品若未設定會自動加入（使用貓咪佔位圖）。
-- `web/`：版型（index.html、style.css、app.js）與多語系文字 `i18n.json`。
-- 分類分頁：網站依商品的 `category`（prices.json，`wet`／`dry`／`litter`／`care`）分成濕食、乾飼料、貓砂、保健四個分頁，一次只顯示一類，沒有商品的分類不顯示；目前分頁存在 localStorage（`catfood.tab.v1`）。單價單位依 `unit_basis`／`unit` 自動判斷（濕食 €/100g、乾飼料 €/kg、貓砂 €/L、保健 €/g）；prices.json 沒寫 category 時，可在 config 寫 `"category"`，再不然依單位推斷。config 的 `chip` 是商品勾選清單的短名稱（例如 ORIJEN 各口味只寫 `Kitten`、`Six Fish`），沒寫就用品牌。
-- 版面：寬度 ≥ 900px 時左側有固定側欄（約 220px，分類＋數量、排序、篩選、商品勾選清單），右側只放商品；手機上方一排分類分頁，「篩選」按鈕打開底部面板（排序、篩選、商品勾選清單）。
-- 篩選與排序：品牌、年齡（幼貓／成貓／全齡）、「只看有折扣或返現」，可以疊加；只顯示目前分類用得到、而且有 2 種以上值的篩選。排序：每單位最便宜（預設）、降價最多（比近 30 天高點低多少 %，沒有更早紀錄算 0）、最近更新。設定存在 `catfood.view.v1`（排序全站共用，篩選每個分類各自記住）。
-  - 年齡來源：config 的 `"age"`（`kitten`／`adult`／`all`）優先，其次 prices.json 的 `life_stage`／`age`，再不然從濕食／乾飼料的品名猜；猜不到的商品在篩選時一律顯示，build 會印「提醒」列出來，最好補進 config（ORIJEN 的來源記在 config 的 `_age_sources`）。「全齡」商品在選幼貓或成貓時也會出現。
-  - 「有折扣或返現」＝最低價那一家有返現／促銷標籤、新客優惠，或售價低於原價。
-- 關注篩選：訪客可在商品勾選清單取消勾選不想看的商品，選擇存在 localStorage（`catfood.hidden.v1`，記錄「隱藏」的商品 id），新商品預設顯示、已移除的 id 自動忽略；會跟上面的篩選一起套用。
-- `assets/products/`：商品圖（自行託管，不外連）。新增商品時放一張 480×480 webp 並在 config 指定。
+- `web/`：舊版版型留著對照。多語系翻譯表仍是 `web/i18n.json`，`build.py` 會把它寫進 `docs/data.json`。線上首頁不再用這裡的 `index.html`。
+- 分類：依商品的 `category`（`wet`／`dry`／`litter`／`care`）分成濕食、乾飼料、貓砂、保健。一次只顯示一類，沒有商品的分類不顯示。選擇記在 `catfood.tab.v1`。單位：濕食 €/100g、乾飼料 €/kg、貓砂 €/L、保健依商品（每克或每粒）。prices.json 沒寫 category 時，可在 config 寫 `"category"`，再不然依單位推斷。
+- 新版畫面上還留著排序（每單位最便宜、降價最多、最近更新），記在 `catfood.view.v1`。舊版那套品牌／年齡／勾選篩選沒有整份搬過來。年齡仍會寫進資料（config 的 `age` 優先），只是這一版畫面上沒有年齡篩選。
+- `assets/products/`：商品圖（自行託管，不外連）。新增商品時放一張 480×480 webp 並在 config 指定。線上用的是 `docs/assets/products/`。
 - `shoot.py`：headless Chrome 截圖檢查（390×844、1280×800）。Playwright 互動測試（分頁、篩選、排序、重新整理後保留）見 /workspace/shoot_filters.py（不在 repo 裡，斷言依當天資料寫死）。
 
-## 每次更新（約每 2 天，資料更新後 10:00 以後）
-```bash
-cd /workspace/cat-food-site
-python3 build.py                       # 重新產生 docs/；若輸出有「未翻譯：」請依下方「多語系」補 web/i18n.json
-python3 shoot.py /workspace/screenshots   # 選用：截圖檢查
-git add -A && git commit -m "更新價格 $(date +%F)" && git push   # GitHub Pages（main /docs）會自動部署
-```
+## 舊的整包提交方式已停用
+
+不要再 `git add -A` 後把 `docs/index.html` 和商品內頁一起推進 `main`。那樣會把新版首頁蓋回舊版。價格更新只提交 `data/prices.json`。若 build 輸出有「未翻譯：」，再另補 `web/i18n.json`（那是翻譯表，不是每天的價格）。
 
 ## 第一次發佈到 GitHub Pages
 1. 在 GitHub 建立空的公開 repo：`yeeee0919/cat-food-prices`（不要勾 README）。
