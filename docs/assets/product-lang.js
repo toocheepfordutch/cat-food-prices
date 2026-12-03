@@ -34,6 +34,9 @@
       var on = btn.getAttribute("data-lang-btn") === lang;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    document.querySelectorAll("[data-label-zh]").forEach(function (el) {
+      el.setAttribute("data-label", el.getAttribute("data-label-" + lang) || el.getAttribute("data-label-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");

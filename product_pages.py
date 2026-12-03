@@ -56,6 +56,9 @@ LANG_JS = r"""
       var on = btn.getAttribute("data-lang-btn") === lang;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    document.querySelectorAll("[data-label-zh]").forEach(function (el) {
+      el.setAttribute("data-label", el.getAttribute("data-label-" + lang) || el.getAttribute("data-label-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");
@@ -286,6 +289,25 @@ def one_time_next_to(product, best):
     return chosen
 
 
+def level_stats(product, best):
+    """90 天最低、最高、平均與水準，只用已核實可寄荷蘭的每日低點。"""
+    import datetime as dt
+    from build import price_level
+    hist = adjusted_history(product)
+    cur_date = product.get("date")
+    cur = best.get("pb") if best else None
+    if not cur_date or cur is None:
+        return None
+    level = price_level(hist, cur, cur_date)
+    if not level or level.get("status") != "ok":
+        return level
+    start = (dt.date.fromisoformat(cur_date) - dt.timedelta(days=90)).isoformat()
+    vals = [row["pb"] for row in hist if row.get("pb") is not None and start < row["date"] <= cur_date]
+    level = dict(level)
+    level["avg"] = round(sum(vals) / len(vals), 4) if vals else None
+    return level
+
+
 def price_vs_low(product, best):
     prev = [row["pb"] for row in adjusted_history(product) if row.get("pb") is not None and row.get("date", "") < (product.get("date") or "9999")]
     if not prev or not best or best.get("pb") is None:
@@ -367,17 +389,23 @@ def offer_rows(site, product):
         if detail:
             note = "<details><summary>" + fixed("查價備註", "Price note", "Prijsnotitie") + "</summary><p>" + phrase(site, detail) + "</p></details>"
         href = aff_url(offer.get("url"))
+        def cell(zh, en, nl, inner):
+            return (
+                f'<td data-label="{esc(zh)}" data-label-zh="{esc(zh)}" data-label-en="{esc(en)}" data-label-nl="{esc(nl)}">{inner}</td>'
+            )
+        unit_zh, unit_en, unit_nl = unit_phrase(base)
         rows.append(
             "<tr class='" + ("win" if ok and rank == 1 else "ok" if ok else "dim") + "'>"
-            "<td>" + mark + "</td>"
-            "<td><b>" + phrase(site, offer.get("shop")) + "</b><div class='sub'>" + status + "</div></td>"
-            "<td>" + phrase(site, offer.get("variant")) + "</td>"
-            "<td>" + phrase(site, offer.get("basis")) + "</td>"
-            "<td>" + money(offer.get("price"), "kg") + "</td>"
-            "<td><b>" + money(offer.get("pb"), base) + "</b>/" + suffix(base) + "</td>"
-            "<td>" + "<br>".join(bits) + note + "</td>"
-            "<td><a class='go' href='" + esc(href) + "' target='_blank' rel='noopener nofollow'>"
-            + fixed("前往商店", "Go to shop", "Naar winkel") + "</a></td></tr>"
+            + cell("#", "#", "#", mark)
+            + cell("店家", "Shop", "Winkel", "<b>" + phrase(site, offer.get("shop")) + "</b><div class='sub'>" + status + "</div>")
+            + cell("規格", "Pack", "Verpakking", phrase(site, offer.get("variant")))
+            + cell("計價", "Basis", "Basis", phrase(site, offer.get("basis")))
+            + cell("總價", "Total", "Totaal", money(offer.get("price"), "kg"))
+            + cell(unit_zh, unit_en, unit_nl, "<b>" + money(offer.get("pb"), base) + "</b>/" + suffix(base))
+            + cell("條件", "Conditions", "Voorwaarden", "<br>".join(bits) + note)
+            + cell("購買", "Buy", "Kopen", "<a class='go' href='" + esc(href) + "' target='_blank' rel='noopener nofollow'>"
+            + fixed("前往商店", "Go to shop", "Naar winkel") + "</a>")
+            + "</tr>"
         )
     return "".join(rows)
 
@@ -395,7 +423,7 @@ def page_html(site, product, previous, nxt):
     cat = category_phrase(product.get("category"))
     changed_note = price_vs_low(product, best)
     badge = "" if changed_note else ((product.get("badge") or {}).get("text") or "")
-    level = product.get("level") or {}
+    level = level_stats(product, best) or {}
     level_word = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
     image = product.get("image") or ""
     image_url = f"../../{image}" if image else ""
@@ -445,6 +473,7 @@ def page_html(site, product, previous, nxt):
         if level.get("status") == "ok" and level_word:
             hero += "<p>" + fixed("近 90 天價格水準", "90-day price level", "Prijsniveau over 90 dagen") + "：" + fixed(*level_word)
             hero += " · " + fixed("最低", "Low", "Laag") + " " + money(level.get("min"), base)
+            hero += " · " + fixed("平均", "Average", "Gemiddeld") + " " + money(level.get("avg"), base)
             hero += " · " + fixed("最高", "High", "Hoog") + " " + money(level.get("max"), base) + "</p>"
         ship_bits = [phrase(site, tag["t"]) for tag in (best.get("tags") or []) if tag.get("t")]
         if ship_bits:
@@ -491,7 +520,7 @@ h1 {{ font-size: 1.45rem; margin: 0; }}
 .buy, .go {{ display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }}
 .tag {{ display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }}
 .crumbs, .sub {{ color: #59413c; font-size: .92rem; }}
-.wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; overflow: hidden; }}
+.wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; }}
 th, td {{ text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #efe7df; font-size: .92rem; }}
 th {{ font-size: .78rem; color: #59413c; }}
 tr.dim {{ color: #515f7a; }}
@@ -501,7 +530,16 @@ tr.win td:first-child {{ font-weight: 800; }}
 .foot a {{ color: white; }}
 .nav {{ display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }}
 .nav a {{ color: white; }}
-@media (max-width: 720px) {{ table {{ display: block; overflow-x: auto; }} .head {{ grid-template-columns: 72px 1fr; }} }}
+@media (max-width: 720px) {{
+  .head {{ grid-template-columns: 72px 1fr; }}
+  table.shops {{ display: block; width: 100%; }}
+  table.shops thead {{ display: none; }}
+  table.shops tbody, table.shops tr, table.shops td {{ display: block; width: auto; }}
+  table.shops tr {{ margin: 0 12px 12px; padding: 10px 12px 6px; border: 1px solid #efe7df; border-radius: 12px; }}
+  table.shops td {{ border: 0; padding: 6px 0; }}
+  table.shops td::before {{ content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: #59413c; margin-bottom: 2px; }}
+  table.shops tr.win {{ border-color: #cf442e; }}
+}}
 </style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")}</script>
 </head>
@@ -536,7 +574,7 @@ tr.win td:first-child {{ font-weight: 800; }}
 </section>
 <section class="card" style="padding:0">
   <h2 style="padding:16px 16px 0">{fixed("店家（已核實可寄荷蘭的排前面，其餘標明原因）", "Shops (verified Netherlands offers first; others say why they are not)", "Winkels (geverifieerd voor Nederland eerst; de rest zegt waarom niet)")}</h2>
-  <table>
+  <table class="shops">
     <thead><tr>
       <th>#</th><th>{fixed("店家", "Shop", "Winkel")}</th><th>{fixed("規格", "Pack", "Verpakking")}</th>
       <th>{fixed("計價", "Basis", "Basis")}</th><th>{fixed("總價", "Total", "Totaal")}</th>
@@ -602,7 +640,24 @@ def write_sitemap(site):
     (OUT / "sitemap.xml").write_text("\n".join(body), encoding="utf-8")
 
 
+def refresh_derived(site):
+    """把 data.json 裡的最低價、走勢、90 天水準改成跟頁面同一套已核實運費規則。"""
+    for product in site.get("products") or []:
+        best = choose_best(product)
+        product["history"] = adjusted_history(product)
+        if best:
+            product["best"] = best
+        note = price_vs_low(product, best or {})
+        if note:
+            product["badge"] = {"kind": "above" if str(note[0]).startswith("比歷史") else "at_low", "text": note[0]}
+        level = level_stats(product, best or {})
+        if level:
+            product["level"] = level
+
+
 def emit_site(site):
+    refresh_derived(site)
+    (OUT / "data.json").write_text(json.dumps(site, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     products = list(site.get("products") or [])
     copy_fonts()
     write_lang_script()

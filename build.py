@@ -793,7 +793,7 @@ if __name__ == "__main__":
         build(src)
     else:
         fallback = OUT / "data.json"
-        print(f"找不到 {prices}。改用現有 {fallback} 產生商品內頁與網站地圖，不重寫 data.json、不寫首頁。")
+        print(f"找不到 {prices}。改用現有 {fallback} 重算已核實運費的最低價、走勢與 90 天水準，並產生商品內頁與網站地圖，不寫首頁。")
         if not fallback.is_file():
             raise SystemExit("docs/data.json 也不在，無法產生頁面。")
         from product_pages import emit_from_data_json
