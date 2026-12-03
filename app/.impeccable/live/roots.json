@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "appRoot": "/Users/zhangyi/Projects/cat-prices",
+  "repoRoot": "/Users/zhangyi/Projects/cat-prices",
+  "contextRoot": null,
+  "sessionRoot": "/Users/zhangyi/Projects/cat-prices/.impeccable/live",
+  "productPath": null,
+  "designPath": null,
+  "resolvedFrom": "target:index.html"
+}

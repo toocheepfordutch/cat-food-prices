@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "appRoot": "/Users/zhangyi/Projects/cat-prices",
+  "framework": "static-html",
+  "port": 8400,
+  "pid": 53689,
+  "recordedAt": "2026-12-01T16:06:44.568Z",
+  "artifacts": [
+    {
+      "kind": "patched",
+      "path": "index.html",
+      "patch": "live-tag",
+      "markers": [
+        "impeccable-live-start",
+        "data-impeccable-csp-original"
+      ]
+    }
+  ]
+}
