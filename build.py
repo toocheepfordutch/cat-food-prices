@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """幼貓飼料比價網站產生器。
 
-讀取價格追蹤資料 (prices.json)，產生 docs/ 靜態網站：
-  docs/index.html  （內嵌資料，首屏無需額外請求）
-  docs/data.json   （同一份資料，方便除錯或其他用途）
-  docs/assets/...  （商品圖片、CSS、JS）
+讀取價格追蹤資料 (prices.json)，產生：
+  docs/data.json          （整理後的價格，給新版頁面讀）
+  docs/product/<id>/      （商品內頁，沒有 JavaScript 也能讀）
+  docs/sitemap.xml
 
-用法： python3 build.py [--source <prices.json 所在資料夾>]
+不再寫 docs/index.html，也不再把舊版 web/app.js、web/style.css 複製到 docs/assets/。
+首頁由 app/ 的 Vite 建置寫入 docs/。
+
+用法：
+  python3 build.py --source data
+    讀倉庫 data/prices.json。若那份檔還沒交進來，就用現有 docs/data.json
+    只重做商品內頁與網站地圖。
 只讀取來源資料，不會修改它。
 """
 import argparse, datetime as dt, json, re, shutil, sys
@@ -267,9 +273,23 @@ def one_time_unit(o):
 
 
 def is_main(o):
-    # verified_item_price_*：商品價已核實（例如運費未知），仍可排名；*_pending／policy 類不算
+    # verified_item_price_*：商品價已核實（例如運費未知），仍可進入候選；*_pending／policy 類不算。
+    # 能不能當荷蘭最低價，還要再過 nl_rankable()：運費寫明未知或未核實的不能當第一名。
     st = o.get("status") or ""
     return o.get("stock") == "in_stock" and (st == "verified" or st.startswith("verified_item_price_nl_shipping") or st == "verified_nl_policy_and_item_price")
+
+
+_SHIP_UNCONFIRMED = re.compile(r"運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳")
+
+
+def nl_rankable(view):
+    """已核實、有庫存，而且運費文字沒有說荷蘭運費尚未核實。"""
+    if not view or not view.get("in_stock") or view.get("carried"):
+        return False
+    if view.get("status") != "verified" or not view.get("verified"):
+        return False
+    blob = " ".join((view.get("conditions") or []) + [tag.get("t") or "" for tag in (view.get("tags") or [])])
+    return _SHIP_UNCONFIRMED.search(blob) is None
 
 
 def unit_size(o, base):
@@ -608,20 +628,35 @@ def build(src: Path):
             v["carried"] = True
             cur.append(v)
         cur = [c for c in cur if c["unit"] is not None]
-        cur.sort(key=lambda c: (bool(c.get("carried")), not (c["in_stock"] and c["verified"]), c["pb"] if c["pb"] is not None else 9e9))
-        main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
-        best = main[0] if main else None
+        cur.sort(key=lambda c: (bool(c.get("carried")), not nl_rankable(c), c["pb"] if c["pb"] is not None else 9e9))
+        confirmed_now = [c for c in cur if nl_rankable(c)]
+        if confirmed_now:
+            best = confirmed_now[0]
+        else:
+            main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
+            best = main[0] if main else None
 
-        # 價格歷史：每日 in_stock+verified 最低有效單價
-        hist = []
+        # 價格歷史：只計已核實可寄荷蘭的每日最低價。整項都沒有這種報價時，才退回未核實的價格。
+        daily = []
+        any_confirmed = False
         for d in pdates:
             day = [o for o in pobs if o["date"] == d and is_main(o)]
-            vals = [offer_view(o, unit_word, base) for o in day]
-            vals = [v for v in vals if v["unit"] is not None]
-            if not vals:
+            vals = [v for v in (offer_view(o, unit_word, base) for o in day) if v["unit"] is not None]
+            confirmed = [v for v in vals if nl_rankable(v)]
+            if confirmed:
+                any_confirmed = True
+            daily.append((d, confirmed, vals, day))
+        hist = []
+        for d, confirmed, vals, day in daily:
+            use = confirmed if any_confirmed else vals
+            if not use:
                 continue
-            bv = min(vals, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
-            ot = [one_time_unit(o) for o in day]
+            bv = min(use, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
+            used_raw = [o for o in day if is_main(o)]
+            if any_confirmed:
+                ot = [one_time_unit(o) for o in used_raw if nl_rankable(offer_view(o, unit_word, base))]
+            else:
+                ot = [one_time_unit(o) for o in used_raw]
             ot = [x for x in ot if x is not None]
             hist.append({"date": d, "unit": round(bv["unit"], 3),
                          "per100g": round(bv["per100g"], 3) if bv["per100g"] else None,
@@ -722,18 +757,16 @@ def build(src: Path):
     # 返現網站邀請連結：只列出今日資料實際用到的（見 cashback_invites()；比對改名後的顯示名稱）
     site["cashback_invites"] = cashback_invites(cfg, site["products"])
     site["ui"], site["i18n"] = build_i18n(site)
-    js = json.dumps(site, ensure_ascii=False, separators=(",", ":"))
     (OUT / "data.json").write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
-    for f in ("style.css", "app.js"):
-        shutil.copy2(ROOT / "web" / f, OUT / "assets" / f)
-    for f in (ROOT / "web" / "icons").iterdir():
-        shutil.copy2(f, OUT / f.name)
-    ver = now.strftime("%Y%m%d%H%M")
-    html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
-    html = html.replace("__DATA__", js.replace("</", "<\\/")).replace("__VER__", ver)
-    html = html.replace("__TITLE__", site["title"]).replace("__UPDATED__", site["updated_zh"])
-    (OUT / "index.html").write_text(html, encoding="utf-8")
+    # 舊版 web/app.js、web/style.css 不再複製，避免蓋掉新版頁面的檔案。
+    icons = ROOT / "web" / "icons"
+    if icons.is_dir():
+        for f in icons.iterdir():
+            if f.is_file():
+                shutil.copy2(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")
+    from product_pages import emit_site
+    emit_site(site)
     cats = {c: sum(p["category"] == c for p in products) for c in CATEGORIES}
     unknown_age = [p["id"] for p in products if p["category"] in ("wet", "dry") and not p["age"]]
     if unknown_age:
@@ -741,9 +774,27 @@ def build(src: Path):
     print(f"完成：{len(products)} 項商品（" + "、".join(f"{c} {n}" for c, n in cats.items() if n) + f"），資料日期 {latest}，輸出 {OUT}")
 
 
+def resolve_source(arg, cfg):
+    if not arg:
+        return Path(cfg["source_dir"])
+    if arg == "data":
+        return ROOT / "data"
+    return Path(arg)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", help="prices.json 所在資料夾")
+    ap.add_argument("--source", help="prices.json 所在資料夾。寫 data 代表倉庫裡的 data/")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
-    build(Path(a.source or cfg["source_dir"]))
+    src = resolve_source(a.source, cfg)
+    prices = src / "prices.json"
+    if prices.is_file():
+        build(src)
+    else:
+        fallback = OUT / "data.json"
+        print(f"找不到 {prices}。改用現有 {fallback} 重算已核實運費的最低價、走勢與 90 天水準，並產生商品內頁與網站地圖，不寫首頁。")
+        if not fallback.is_file():
+            raise SystemExit("docs/data.json 也不在，無法產生頁面。")
+        from product_pages import emit_from_data_json
+        emit_from_data_json(fallback)

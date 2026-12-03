@@ -1,3 +1,5 @@
 __pycache__/
 screenshots/
 .ship*
+app/node_modules/
+node_modules/

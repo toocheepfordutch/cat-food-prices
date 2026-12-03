@@ -60,8 +60,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 17%",
-    "prev": 1.159
+    "text": "比歷史低價高 17%"
    },
    "level": {
     "status": "ok",
@@ -72,7 +71,8 @@
     "p25": 1.1667,
     "p75": 1.355,
     "max": 1.8382,
-    "since": "2026-10-25"
+    "since": "2026-10-25",
+    "avg": 1.2671
    },
    "history": [
     {
@@ -273,10 +273,10 @@
     },
     {
      "date": "2026-12-03",
-     "unit": 1.152,
-     "per100g": 1.355,
+     "unit": 1.1519,
+     "per100g": 1.3552,
      "pb": 1.3552,
-     "one_time_unit": 1.152
+     "one_time_unit": 1.1519
     }
    ],
    "offers": [
@@ -1203,8 +1203,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 2%",
-    "prev": 0.558
+    "text": "比歷史低價高 2%"
    },
    "level": {
     "status": "ok",
@@ -1215,7 +1214,8 @@
     "p25": 0.568,
     "p75": 0.5687,
     "max": 0.8767,
-    "since": "2026-10-25"
+    "since": "2026-10-25",
+    "avg": 0.5824
    },
    "history": [
     {
@@ -1410,9 +1410,9 @@
     {
      "date": "2026-12-03",
      "unit": 4.55,
-     "per100g": 0.569,
+     "per100g": 0.5687,
      "pb": 0.5687,
-     "one_time_unit": 1.845
+     "one_time_unit": 4.55
     }
    ],
    "offers": [
@@ -1909,8 +1909,7 @@
    },
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 82%",
-    "prev": 0.573
+    "text": "比歷史低價高 82%"
    },
    "level": {
     "status": "ok",
@@ -1921,7 +1920,8 @@
     "p25": 0.6158,
     "p75": 1.08,
     "max": 1.08,
-    "since": "2026-10-25"
+    "since": "2026-10-25",
+    "avg": 0.9163
    },
    "history": [
     {
@@ -2115,8 +2115,8 @@
     },
     {
      "date": "2026-12-03",
-     "unit": 2.082,
-     "per100g": 1.041,
+     "unit": 2.0817,
+     "per100g": 1.0408,
      "pb": 1.0408,
      "one_time_unit": 2.215
     }
@@ -2920,8 +2920,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 68%",
-    "prev": 1.4143
+    "text": "比歷史低價高 68%"
    },
    "level": {
     "status": "ok",
@@ -2932,7 +2931,8 @@
     "p25": 2.0,
     "p75": 2.3804,
     "max": 2.762,
-    "since": "2026-10-25"
+    "since": "2026-10-25",
+    "avg": 2.1401
    },
    "history": [
     {
@@ -3147,10 +3147,10 @@
     },
     {
      "date": "2026-12-03",
-     "unit": 1.666,
-     "per100g": 2.38,
+     "unit": 1.6663,
+     "per100g": 2.3804,
      "pb": 2.3804,
-     "one_time_unit": 1.666
+     "one_time_unit": 1.6663
     }
    ],
    "offers": [
@@ -3698,53 +3698,59 @@
    "image": "assets/products/orijen_cat_dry_kitten.webp",
    "date": "2026-12-03",
    "best": {
-    "shop": "Tradeinn/Bricoinn",
+    "shop": "Medpets",
     "date": "2026-12-03",
-    "variant": "Kitten1.8kg Netherlands/EUR selected one-time",
+    "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
-    "list_price": 33.99,
-    "price": 33.99,
-    "unit": 33.99,
+    "list_price": 37.9,
+    "price": 35.65,
+    "unit": 35.65,
     "per100g": null,
-    "pb": 18.8833,
+    "pb": 19.8056,
     "size": "1.8kg",
-    "basis": "單次購買",
-    "autoship": false,
-    "one_time_unit": null,
+    "basis": "Medpets 定期訂購 -6%",
+    "autoship": true,
+    "one_time_unit": 36.65,
     "one_time_per100g": null,
-    "one_time_pb": null,
+    "one_time_pb": 20.3611,
     "conditions": [
-     "NL運費未知，未加車；不宣稱含運最低"
+     "最低訂單 €14.95",
+     "需訂閱定期配送"
     ],
     "tags": [
      {
-      "k": "ship",
-      "t": "NL運費未知，未加車；不宣稱含運最低"
+      "k": "sub",
+      "t": "需定期配送"
+     },
+     {
+      "k": "cond",
+      "t": "最低消費 €14.95"
      }
     ],
     "new_customer": null,
     "in_stock": true,
     "verified": true,
     "status": "verified",
-    "url": "https://www.tradeinn.com/bricoinn/nl/orijen-feline-kitten-1.8kg-kattenvoer/140763248/p",
-    "detail": "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14；頁面未顯示運費金額。"
+    "url": "https://www.medpets.nl/orijen-kitten-droogvoer",
+    "detail": "2026-12-03 live browser：ORIJEN Kitten 1.8kg 一次價 €37.90（昨日 €38.70，-€0.80）、Herhaal €35.65（昨日 €36.40，-€0.75），降價，有貨，Nu besteld, morgen in huis。"
    },
    "one_time_best": null,
    "badge": {
-    "kind": "at_low",
-    "text": "持平歷史低價"
+    "kind": "above",
+    "text": "比歷史低價高 3%"
    },
    "level": {
     "status": "ok",
-    "n": 25,
-    "level": "low",
-    "cur": 18.8833,
-    "min": 18.8833,
-    "p25": 18.8833,
-    "p75": 19.1778,
+    "n": 9,
+    "level": "typical",
+    "cur": 19.8056,
+    "min": 19.1778,
+    "p25": 19.2694,
+    "p75": 19.3056,
     "max": 22.4944,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 19.671
    },
    "history": [
     {
@@ -3804,123 +3810,11 @@
      "one_time_unit": 40.49
     },
     {
-     "date": "2026-11-17",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-18",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-19",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-20",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-21",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-22",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-23",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-24",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-25",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-26",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-27",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-28",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-29",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-11-30",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-12-01",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
-     "date": "2026-12-02",
-     "unit": 33.99,
-     "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
-    },
-    {
      "date": "2026-12-03",
-     "unit": 33.99,
+     "pb": 19.8056,
+     "unit": 35.65,
      "per100g": null,
-     "pb": 18.8833,
-     "one_time_unit": 33.99
+     "one_time_unit": 36.65
     }
    ],
    "offers": [
@@ -4518,8 +4412,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 107%",
-    "prev": 8.8259
+    "text": "比歷史低價高 107%"
    },
    "level": {
     "status": "ok",
@@ -4530,7 +4423,8 @@
     "p25": 11.1209,
     "p75": 18.3056,
     "max": 18.75,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 15.2469
    },
    "history": [
     {
@@ -5517,8 +5411,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 53%",
-    "prev": 12.337
+    "text": "比歷史低價高 53%"
    },
    "level": {
     "status": "ok",
@@ -5529,7 +5422,8 @@
     "p25": 12.7759,
     "p75": 18.8611,
     "max": 20.8611,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 16.8826
    },
    "history": [
     {
@@ -6243,8 +6137,7 @@
    },
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 63%",
-    "prev": 13.5796
+    "text": "比歷史低價高 63%"
    },
    "level": {
     "status": "ok",
@@ -6255,7 +6148,8 @@
     "p25": 14.0435,
     "p75": 22.1944,
     "max": 22.1944,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 19.7353
    },
    "history": [
     {
@@ -7028,8 +6922,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 75%",
-    "prev": 13.9259
+    "text": "比歷史低價高 75%"
    },
    "level": {
     "status": "ok",
@@ -7040,7 +6933,8 @@
     "p25": 14.5926,
     "p75": 24.4167,
     "max": 24.4167,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 21.4286
    },
    "history": [
     {
@@ -7826,8 +7720,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 68%",
-    "prev": 11.7074
+    "text": "比歷史低價高 68%"
    },
    "level": {
     "status": "ok",
@@ -7838,7 +7731,8 @@
     "p25": 11.8426,
     "p75": 19.7167,
     "max": 20.2333,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 16.5651
    },
    "history": [
     {
@@ -8623,8 +8517,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 31%",
-    "prev": 15.1889
+    "text": "比歷史低價高 31%"
    },
    "level": {
     "status": "ok",
@@ -8635,7 +8528,8 @@
     "p25": 15.1889,
     "p75": 19.9722,
     "max": 21.9167,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 18.6581
    },
    "history": [
     {
@@ -9427,8 +9321,7 @@
    },
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 26%",
-    "prev": 0.9052
+    "text": "比歷史低價高 26%"
    },
    "level": {
     "status": "ok",
@@ -9439,7 +9332,8 @@
     "p25": 0.9052,
     "p75": 0.9052,
     "max": 1.1424,
-    "since": "2026-10-30"
+    "since": "2026-10-30",
+    "avg": 0.9497
    },
    "history": [
     {
@@ -9619,10 +9513,10 @@
     },
     {
      "date": "2026-12-03",
-     "unit": 12.567,
+     "unit": 12.5667,
      "per100g": null,
      "pb": 1.1424,
-     "one_time_unit": 13.17
+     "one_time_unit": 13.9633
     }
    ],
    "offers": [
@@ -9846,8 +9740,7 @@
    },
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 64%",
-    "prev": 1.9485
+    "text": "比歷史低價高 64%"
    },
    "level": {
     "status": "ok",
@@ -9858,7 +9751,8 @@
     "p25": 2.7176,
     "p75": 3.195,
     "max": 3.289,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 2.8724
    },
    "history": [
     {
@@ -10367,8 +10261,8 @@
     "pb": 0.77
    },
    "badge": {
-    "kind": "at_low",
-    "text": "持平歷史低價"
+    "kind": "above",
+    "text": "比歷史低價高 6%"
    },
    "level": {
     "status": "ok",
@@ -10379,7 +10273,8 @@
     "p25": 0.72,
     "p75": 0.72,
     "max": 0.72,
-    "since": "2026-11-22"
+    "since": "2026-11-22",
+    "avg": 0.7165
    },
    "history": [
     {
@@ -10464,7 +10359,7 @@
      "unit": 12.96,
      "per100g": null,
      "pb": 0.72,
-     "one_time_unit": 10.69
+     "one_time_unit": 15.245
     }
    ],
    "offers": [
@@ -11044,16 +10939,16 @@
    "image": "assets/products/l_mesitran_vet_soft.webp",
    "date": "2026-12-03",
    "best": {
-    "shop": "Agriservicebouwhuis.nl",
+    "shop": "Dierapotheker",
     "date": "2026-12-03",
     "variant": "250g",
     "units": 1,
     "unit_g": 250,
-    "list_price": 42.5,
-    "price": 42.5,
-    "unit": 42.5,
+    "list_price": 50.95,
+    "price": 50.95,
+    "unit": 50.95,
     "per100g": null,
-    "pb": 0.17,
+    "pb": 0.2038,
     "size": "250g",
     "basis": "單次購買",
     "autoship": false,
@@ -11061,36 +10956,37 @@
     "one_time_per100g": null,
     "one_time_pb": null,
     "conditions": [
-     "運費未核實"
+     "滿 €59 免運・運費 €3.95"
     ],
     "tags": [
      {
       "k": "ship",
-      "t": "運費未核實"
+      "t": "滿 €59 免運／運費 €3.95"
      }
     ],
     "new_customer": null,
     "in_stock": true,
     "verified": true,
     "status": "verified",
-    "url": "https://www.agriservicebouwhuis.nl/product/17406683/l-mesitran-vet-soft-wondgel-250-gram",
-    "detail": "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨；運費未核實。"
+    "url": "https://www.dierapotheker.nl/l-mesitran-vet-soft-honinggel/4752.2/",
+    "detail": "2026-12-03 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar；2 件以上 €49.95 數量價）。"
    },
    "one_time_best": null,
    "badge": {
-    "kind": "at_low",
-    "text": "持平歷史低價"
+    "kind": "above",
+    "text": "比歷史低價高 2%"
    },
    "level": {
     "status": "ok",
-    "n": 27,
-    "level": "low",
-    "cur": 0.17,
-    "min": 0.17,
-    "p25": 0.17,
+    "n": 20,
+    "level": "typical",
+    "cur": 0.2038,
+    "min": 0.1998,
+    "p25": 0.2038,
     "p75": 0.2038,
     "max": 0.2078,
-    "since": "2026-10-30"
+    "since": "2026-10-30",
+    "avg": 0.2036
    },
    "history": [
     {
@@ -11227,60 +11123,11 @@
      "one_time_unit": 9.95
     },
     {
-     "date": "2026-11-26",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-11-27",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-11-28",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-11-29",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-11-30",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-12-01",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
-     "date": "2026-12-02",
-     "unit": 42.5,
-     "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
-    },
-    {
      "date": "2026-12-03",
-     "unit": 42.5,
+     "pb": 0.2038,
+     "unit": 50.95,
      "per100g": null,
-     "pb": 0.17,
-     "one_time_unit": 9.95
+     "one_time_unit": 50.95
     }
    ],
    "offers": [
@@ -11923,7 +11770,8 @@
     "p25": 0.3132,
     "p75": 0.3132,
     "max": 0.3317,
-    "since": "2026-11-07"
+    "since": "2026-11-07",
+    "avg": 0.315
    },
    "history": [
     {
@@ -12969,8 +12817,7 @@
    },
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 77%",
-    "prev": 0.428
+    "text": "比歷史低價高 77%"
    },
    "level": {
     "status": "ok",
@@ -12981,7 +12828,8 @@
     "p25": 0.428,
     "p75": 0.759,
     "max": 0.759,
-    "since": "2026-11-07"
+    "since": "2026-11-07",
+    "avg": 0.5697
    },
    "history": [
     {
@@ -13707,7 +13555,8 @@
     "p25": 35.5909,
     "p75": 35.5909,
     "max": 35.5909,
-    "since": "2026-11-22"
+    "since": "2026-11-22",
+    "avg": 35.5909
    },
    "history": [
     {
@@ -13792,7 +13641,7 @@
      "unit": 78.3,
      "per100g": null,
      "pb": 35.5909,
-     "one_time_unit": 29.95
+     "one_time_unit": 83.3
     }
    ],
    "offers": [
@@ -14741,8 +14590,7 @@
    "one_time_best": null,
    "badge": {
     "kind": "above",
-    "text": "比歷史低價高 12%",
-    "prev": 2.049
+    "text": "比歷史低價高 12%"
    },
    "level": {
     "status": "ok",
@@ -14753,7 +14601,8 @@
     "p25": 2.1638,
     "p75": 2.2973,
     "max": 2.2973,
-    "since": "2026-11-02"
+    "since": "2026-11-02",
+    "avg": 2.2334
    },
    "history": [
     {
@@ -14920,7 +14769,7 @@
     {
      "date": "2026-12-03",
      "unit": 4.25,
-     "per100g": 2.297,
+     "per100g": 2.2973,
      "pb": 2.2973,
      "one_time_unit": 4.25
     }

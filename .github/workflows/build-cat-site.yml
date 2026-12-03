@@ -1,0 +1,66 @@
+name: Build cat food site
+
+# 價格資料或新版頁面有變動時，先整理資料與商品內頁，再把新版首頁建出來。
+# 只提交貓站的產出。不碰 docs/price-tracker（那是空氣清淨機子站，由另一個流程負責）。
+# 不會改 build-price-tracker.yml。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/prices.json"
+      - "app/**"
+      - "build.py"
+      - "product_pages.py"
+      - "site.config.json"
+      - "web/i18n.json"
+      - "docs/data.json"
+      - "docs/index.html"
+      - "docs/sitemap.xml"
+      - "docs/product/**"
+      - ".github/workflows/build-cat-site.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cat-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Build data, product pages, and sitemap
+        run: python3 build.py --source data
+
+      - name: Build the new homepage
+        working-directory: app
+        run: npm ci && npm run build
+
+      - name: Commit cat site output
+        run: |
+          git config user.name "cat-site-bot"
+          git config user.email "actions@github.com"
+          git add docs
+          git reset -- docs/price-tracker
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Rebuild cat food site ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase
+            git push
+          fi
