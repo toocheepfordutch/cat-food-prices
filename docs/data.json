@@ -1,10 +1,10 @@
 {
  "title": "幼貓飼料比價",
- "updated": "2026-12-02",
- "updated_zh": "2026年12月2日",
- "next_zh": "12月4日",
- "next": "2026-12-04",
- "generated_zh": "2026-12-02 09:58",
+ "updated": "2026-12-03",
+ "updated_zh": "2026年12月3日",
+ "next_zh": "12月5日",
+ "next": "2026-12-05",
+ "generated_zh": "2026-12-03 09:57",
  "location": "鹿特丹",
  "feedback_url": "",
  "products": [
@@ -23,10 +23,10 @@
    "deal": false,
    "drop": 26.3,
    "image": "assets/products/rc_kitten_sterilised_gravy.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Brekz",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "48x85g",
     "units": 48,
     "unit_g": 85,
@@ -55,7 +55,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.brekz.nl/royal-canin-nat-kattenvoer/royal-canin-kitten-sterilised-in-gravy-natvoer-kat-85-g.html",
-    "detail": "2026-12-02 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。"
+    "detail": "2026-12-03 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。"
    },
    "one_time_best": null,
    "badge": {
@@ -65,12 +65,12 @@
    },
    "level": {
     "status": "ok",
-    "n": 28,
+    "n": 29,
     "level": "high",
     "cur": 1.3552,
     "min": 1.159,
     "p25": 1.1667,
-    "p75": 1.3213,
+    "p75": 1.355,
     "max": 1.8382,
     "since": "2026-10-25"
    },
@@ -270,12 +270,19 @@
      "per100g": 1.355,
      "pb": 1.3552,
      "one_time_unit": 1.152
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 1.152,
+     "per100g": 1.355,
+     "pb": 1.3552,
+     "one_time_unit": 1.152
     }
    ],
    "offers": [
     {
      "shop": "Brekz",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "48x85g",
      "units": 48,
      "unit_g": 85,
@@ -304,11 +311,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.brekz.nl/royal-canin-nat-kattenvoer/royal-canin-kitten-sterilised-in-gravy-natvoer-kat-85-g.html",
-     "detail": "2026-12-02 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。"
+     "detail": "2026-12-03 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。"
     },
     {
      "shop": "Brekz",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x85g",
      "units": 24,
      "unit_g": 85,
@@ -337,11 +344,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.brekz.nl/royal-canin-nat-kattenvoer/royal-canin-kitten-sterilised-in-gravy-natvoer-kat-85-g.html",
-     "detail": "2026-12-02 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。"
+     "detail": "2026-12-03 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。"
     },
     {
      "shop": "Brekz",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "12x85g",
      "units": 12,
      "unit_g": 85,
@@ -370,11 +377,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.brekz.nl/royal-canin-nat-kattenvoer/royal-canin-kitten-sterilised-in-gravy-natvoer-kat-85-g.html",
-     "detail": "Black Friday -30%（原價 €20.69）；2026-12-02 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。"
+     "detail": "Black Friday -30%（原價 €20.69）；2026-12-03 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。"
     },
     {
      "shop": "Diebo",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "12x85g",
      "units": 12,
      "unit_g": 85,
@@ -403,11 +410,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.diebo.nl/royal-canin-kattenvoer-kitten-sterilised-gravy-12-x-85-gr",
-     "detail": "2026-12-02 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）；門市自取免費。"
+     "detail": "2026-12-03 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠仍已結束（頁面無該標示）。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "12x85g",
      "units": 12,
      "unit_g": 85,
@@ -436,77 +443,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/royal_canin/kitten/1200123",
-     "detail": "2026-12-02 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。"
-    },
-    {
-     "shop": "Zooveel",
-     "date": "2026-12-02",
-     "variant": "12x85g",
-     "units": 12,
-     "unit_g": 85,
-     "list_price": 16.95,
-     "price": 16.95,
-     "unit": 1.4125,
-     "per100g": 1.6618,
-     "pb": 1.6618,
-     "size": "85g",
-     "basis": "單次購買",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "荷蘭境內滿 €75 免運，可到店自取"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "荷蘭境內滿 €75 免運，可到店自取"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": true,
-     "verified": true,
-     "status": "verified",
-     "url": "https://www.zooveel.nl/kat/natvoer/royal-canin-kattenvoer-kitten-sterilised-gravy-12-x-85-gr",
-     "detail": "2026-12-02 live browser：RC 12x85g €16.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）。"
-    },
-    {
-     "shop": "Intratuin",
-     "date": "2026-12-02",
-     "variant": "12x85g",
-     "units": 12,
-     "unit_g": 85,
-     "list_price": 19.99,
-     "price": 19.99,
-     "unit": 1.6658,
-     "per100g": 1.9598,
-     "pb": 1.9598,
-     "size": "85g",
-     "basis": "單次購買",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "運費未知"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "運費未知"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": true,
-     "verified": true,
-     "status": "verified",
-     "url": "https://www.intratuin.nl/royal-canin-kattenvoer-in-saus-gesteriliseerde-kittens-85-g-12-stuks.html",
-     "detail": "2026-12-02 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。"
+     "detail": "2026-12-03 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "12x85g",
      "units": 12,
      "unit_g": 85,
@@ -536,15 +477,48 @@
       }
      ],
      "new_customer": null,
-     "in_stock": false,
+     "in_stock": true,
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/royal-canin-kitten-sterilised-gravy-maaltijdzakje",
-     "detail": "2026-12-02 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日 Onbekende levertijd，今日「Snel weer leverbaar，Nu besteld, zaterdag in huis」（週六 2026-12-05 到貨），仍缺貨。"
+     "detail": "2026-12-03 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。"
+    },
+    {
+     "shop": "Intratuin",
+     "date": "2026-12-03",
+     "variant": "12x85g",
+     "units": 12,
+     "unit_g": 85,
+     "list_price": 19.99,
+     "price": 19.99,
+     "unit": 1.6658,
+     "per100g": 1.9598,
+     "pb": 1.9598,
+     "size": "85g",
+     "basis": "單次購買",
+     "autoship": false,
+     "one_time_unit": null,
+     "one_time_per100g": null,
+     "one_time_pb": null,
+     "conditions": [
+      "運費未知"
+     ],
+     "tags": [
+      {
+       "k": "ship",
+       "t": "運費未知"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": true,
+     "verified": true,
+     "status": "verified",
+     "url": "https://www.intratuin.nl/royal-canin-kattenvoer-in-saus-gesteriliseerde-kittens-85-g-12-stuks.html",
+     "detail": "2026-12-03 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。"
     },
     {
      "shop": "Pharmapets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "12x85g",
      "units": 12,
      "unit_g": 85,
@@ -573,7 +547,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.pharmapets.nl/royal-canin-kitten-sterilised-12x-85gr.html",
-     "detail": "2026-12-02 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。"
+     "detail": "2026-12-03 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。"
     },
     {
      "shop": "Petgamma",
@@ -1192,10 +1166,10 @@
    "deal": false,
    "drop": 35.1,
    "image": "assets/products/macs_kitten.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "CutieCat",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x800g Kitten 小牛＋雞心",
     "units": 1,
     "unit_g": 800,
@@ -1224,7 +1198,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://cutiecat.nl/product/macs-kittenvoer-blikjes-800g/",
-    "detail": "2026-12-02 live browser：MAC's 800g 小牛＋雞心 €4.55，價格不變，有貨。"
+    "detail": "2026-12-03 live browser：MAC's 1x800g 小牛＋雞心 €4.55，價格不變，有貨（Levertijd 1–3 werkdagen）。"
    },
    "one_time_best": null,
    "badge": {
@@ -1234,7 +1208,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 27,
+    "n": 28,
     "level": "typical",
     "cur": 0.5687,
     "min": 0.558,
@@ -1432,12 +1406,19 @@
      "per100g": 0.569,
      "pb": 0.5687,
      "one_time_unit": 1.772
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 4.55,
+     "per100g": 0.569,
+     "pb": 0.5687,
+     "one_time_unit": 1.845
     }
    ],
    "offers": [
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x800g Kitten 小牛＋雞心",
      "units": 1,
      "unit_g": 800,
@@ -1466,11 +1447,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/macs-kittenvoer-blikjes-800g/",
-     "detail": "2026-12-02 live browser：MAC's 800g 小牛＋雞心 €4.55，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 1x800g 小牛＋雞心 €4.55，價格不變，有貨（Levertijd 1–3 werkdagen）。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x800g Kitten 火雞＋兔肉",
      "units": 1,
      "unit_g": 800,
@@ -1499,11 +1480,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/macs-kittenvoer-blikjes-800g/",
-     "detail": "2026-12-02 live browser：MAC's 800g 火雞＋兔肉 €4.58，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 1x800g 火雞＋兔肉 €4.58，價格不變，有貨。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x800g Kitten 火雞／牛／鴨",
      "units": 1,
      "unit_g": 800,
@@ -1532,11 +1513,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/macs-kittenvoer-blikjes-800g/",
-     "detail": "2026-12-02 live browser：MAC's 800g 火雞／牛／鴨 €4.61，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 1x800g 火雞／牛／鴨 €4.61，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Kitten Kalf & Kippenharten [579519.6]",
      "units": 6,
      "unit_g": 200,
@@ -1570,29 +1551,35 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/macs/249562/579519",
-     "detail": "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11.19 一次價／訂閱 €10.52，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19 一次價／訂閱 €10.52，價格不變，有貨。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Kitten Kalf & Kippenharten [444155.11]",
      "units": 6,
      "unit_g": 200,
      "list_price": 11.19,
-     "price": 10.63,
-     "unit": 1.7717,
-     "per100g": 0.8858,
-     "pb": 0.8858,
+     "price": 11.07,
+     "unit": 1.845,
+     "per100g": 0.923,
+     "pb": 0.923,
      "size": "200g",
-     "basis": "折扣 -5%",
+     "basis": "含返現",
      "autoship": false,
      "one_time_unit": null,
      "one_time_per100g": null,
      "one_time_pb": null,
      "conditions": [
-      "滿 €29 免運・運費 €2.99"
+      "滿 €29 免運・運費 €2.99",
+      "經 Woolsocks 返現 €0.12"
      ],
      "tags": [
+      {
+       "k": "cash",
+       "p": "Woolsocks",
+       "t": "Woolsocks 返現 €0.12"
+      },
       {
        "k": "ship",
        "t": "滿 €29 免運／運費 €2.99"
@@ -1610,11 +1597,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/macs_s/mac_s_blikken/444155",
-     "detail": "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。"
+     "detail": "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨；變化：昨日 Gemak／-5% 優惠券價 €10.63，今日頁面未顯示 Gemak 選項，未重核，本 offer 最佳價不再沿用 €10.63，改以一次價／返現計。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Kitten (kalkoen & konijn) [579519.12]",
      "units": 6,
      "unit_g": 200,
@@ -1648,11 +1635,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/macs/249562/579519?variantId=579519.6",
-     "detail": "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12.19 一次價／訂閱 €11.46，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12.19 一次價／訂閱 €11.46，價格不變，有貨。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Kitten 火雞／牛／鴨",
      "units": 6,
      "unit_g": 200,
@@ -1681,11 +1668,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/macs_s/mac_s_blikken/444155",
-     "detail": "2026-12-02 live browser：MAC's 火雞／牛／鴨 6x200g €12.19，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 火雞／牛／鴨 6x200g €12.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Kitten 火雞＋兔肉",
      "units": 6,
      "unit_g": 200,
@@ -1714,7 +1701,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/macs_s/mac_s_blikken/444155",
-     "detail": "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12.19，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。"
     },
     {
      "shop": "zooplus.com",
@@ -1872,10 +1859,10 @@
    "deal": true,
    "drop": 3.6,
    "image": "assets/products/mjamjam_kitten.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Bitiba",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "6x200g Mix (2 soorten) [1750481.0]",
     "units": 6,
     "unit_g": 200,
@@ -1909,7 +1896,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750481",
-    "detail": "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13.29（昨日 €13.79，-€0.50）、訂閱 €12.49（昨日 €12.96，-€0.47），降價、回到 11-29 新低價；有貨。"
+    "detail": "2026-12-03 live browser：MjAMjAM Mix 6x200g 一次價 €13.29／訂閱 €12.49，價格不變，有貨。"
    },
    "one_time_best": {
     "shop": "Bitiba",
@@ -1927,11 +1914,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 27,
+    "n": 28,
     "level": "typical",
     "cur": 1.0408,
     "min": 0.573,
-    "p25": 0.6145,
+    "p25": 0.6158,
     "p75": 1.08,
     "max": 1.08,
     "since": "2026-10-25"
@@ -2125,12 +2112,19 @@
      "per100g": 1.041,
      "pb": 1.0408,
      "one_time_unit": 2.215
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 2.082,
+     "per100g": 1.041,
+     "pb": 1.0408,
+     "one_time_unit": 2.215
     }
    ],
    "offers": [
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Mix (2 soorten) [1750481.0]",
      "units": 6,
      "unit_g": 200,
@@ -2164,11 +2158,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750481",
-     "detail": "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13.29（昨日 €13.79，-€0.50）、訂閱 €12.49（昨日 €12.96，-€0.47），降價、回到 11-29 新低價；有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM Mix 6x200g 一次價 €13.29／訂閱 €12.49，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x200g Voortreffelijk kalfsvlees met zalmolie",
      "units": 24,
      "unit_g": 200,
@@ -2202,11 +2196,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750480",
-     "detail": "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x200g Sappige kip met zalmolie",
      "units": 24,
      "unit_g": 200,
@@ -2240,11 +2234,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750480",
-     "detail": "2026-12-02 live browser：MjAMjAM 雞肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM 雞肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x200g",
      "units": 1,
      "unit_g": 200,
@@ -2273,11 +2267,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/mjamjam-kitten-blikje-200g/",
-     "detail": "2026-12-02 文字抓取：MjAMjAM 1x200g €2.25，價格不變，有貨（JSON-LD InStock）。"
+     "detail": "2026-12-03 文字抓取：MjAMjAM 1x200g €2.25，價格不變，有貨（JSON-LD InStock）。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Sappige kip met zalmolie 6x200g [1750480.1]",
      "units": 6,
      "unit_g": 200,
@@ -2311,11 +2305,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750480",
-     "detail": "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Voortreffelijk kalfsvlees met zalmolie 6x200g [1750480.3]",
      "units": 6,
      "unit_g": 200,
@@ -2349,11 +2343,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenvoer_blik/mjamjam/1750480",
-     "detail": "2026-12-02 live browser：MjAMjAM 小牛肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM 小牛肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x200g Voortreffelijk kalfsvlees met zalmolie",
      "units": 24,
      "unit_g": 200,
@@ -2389,11 +2383,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/mjamjam_natvoer/1578995",
-     "detail": "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57.49，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57.49，價格不變，有貨（此商品頁未顯示 Gemak 選項）。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "6x200g Sappige kip met zalmolie 6x200g [1578995.3]",
      "units": 6,
      "unit_g": 200,
@@ -2435,11 +2429,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenvoer_blik/mjamjam_natvoer/1578995",
-     "detail": "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14.79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。"
+     "detail": "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14.79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。"
     },
     {
      "shop": "zooplus.com",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Kitten Veal & Salmon Oil 6x800g",
      "units": 6,
      "unit_g": 800,
@@ -2468,7 +2462,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.com/shop/cats/canned_cat_food_pouches/mjamjam/1584158",
-     "detail": "2026-12-02 live browser：MjAMjAM 6x800g €28.99，價格不變，仍缺貨 Sold out。"
+     "detail": "2026-12-03 live browser：MjAMjAM 6x800g €28.99，價格不變，仍缺貨 Sold out。"
     },
     {
      "shop": "Füttern mit Spaß",
@@ -2887,12 +2881,12 @@
    "category": "wet",
    "age": "kitten",
    "deal": false,
-   "drop": 13.8,
+   "drop": 0.0,
    "image": "assets/products/farmina_nd_ocean_kitten.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "CutieCat",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "24x70g Prime Kitten 雞＋石榴",
     "units": 24,
     "unit_g": 70,
@@ -2921,7 +2915,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://cutiecat.nl/product/farmina-nd-prime-kitten-natvoer-70g/",
-    "detail": "2026-12-02 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
+    "detail": "2026-12-03 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
    },
    "one_time_best": null,
    "badge": {
@@ -2931,12 +2925,12 @@
    },
    "level": {
     "status": "ok",
-    "n": 30,
+    "n": 31,
     "level": "high",
     "cur": 2.3804,
     "min": 1.4143,
     "p25": 2.0,
-    "p75": 2.3803,
+    "p75": 2.3804,
     "max": 2.762,
     "since": "2026-10-25"
    },
@@ -3150,12 +3144,19 @@
      "per100g": 2.38,
      "pb": 2.3804,
      "one_time_unit": 1.666
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 1.666,
+     "per100g": 2.38,
+     "pb": 2.3804,
+     "one_time_unit": 1.666
     }
    ],
    "offers": [
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x70g Prime Kitten 雞＋石榴",
      "units": 24,
      "unit_g": 70,
@@ -3184,11 +3185,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/farmina-nd-prime-kitten-natvoer-70g/",
-     "detail": "2026-12-02 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
+     "detail": "2026-12-03 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x70g Ocean Kitten",
      "units": 24,
      "unit_g": 70,
@@ -3217,11 +3218,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/farmina-nd-ocean-kitten-natvoer/",
-     "detail": "2026-12-02 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
+     "detail": "2026-12-03 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。"
     },
     {
      "shop": "Catsclusive",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "24x70g Ocean",
      "units": 24,
      "unit_g": 70,
@@ -3250,11 +3251,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.catsclusive.nl/farmina-natvoer/nd-ocean-kitten-tonijn-kabeljauw-garnaal-pompoen-24-x-70-gram",
-     "detail": "2026-12-02 live browser：Farmina Ocean 24x70g €48.00，價格不變，有貨（Levertijd 1-3 werkdagen）。"
+     "detail": "2026-12-03 live browser：Farmina Ocean 24x70g €48.00，價格不變，有貨（Levertijd 1–3 werkdagen）。"
     },
     {
      "shop": "PetBoutique.it",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Prime Chicken/Pomegranate Kitten 70g",
      "units": 1,
      "unit_g": 70,
@@ -3283,11 +3284,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://petboutique.it/products/farmina-n-d-prime-n-d-cat-prime-pollo-e-melograno-kitten",
-     "detail": "2026-12-02 文字抓取：Farmina Prime 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。"
+     "detail": "2026-12-03 文字抓取：Farmina Prime 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。"
     },
     {
      "shop": "PetBoutique.it",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Ocean Tuna/Cod/Shrimp/Pumpkin Kitten 70g",
      "units": 1,
      "unit_g": 70,
@@ -3316,7 +3317,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://petboutique.it/products/farmina-n-d-ocean-n-d-cat-ocean-tonno-merluzzo-gamberetti-e-zucca-kitten",
-     "detail": "2026-12-02 文字抓取：Farmina Ocean 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。"
+     "detail": "2026-12-03 文字抓取：Farmina Ocean 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。"
     },
     {
      "shop": "Zoomalia.nl",
@@ -3695,10 +3696,10 @@
    "deal": false,
    "drop": 16.1,
    "image": "assets/products/orijen_cat_dry_kitten.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Tradeinn/Bricoinn",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "Kitten1.8kg Netherlands/EUR selected one-time",
     "units": 1,
     "unit_g": 1800,
@@ -3727,7 +3728,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.tradeinn.com/bricoinn/nl/orijen-feline-kitten-1.8kg-kattenvoer/140763248/p",
-    "detail": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；頁面寫 2026-12-07 至 2026-12-11 送達；頁面未顯示運費金額。"
+    "detail": "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14；頁面未顯示運費金額。"
    },
    "one_time_best": null,
    "badge": {
@@ -3736,12 +3737,12 @@
    },
    "level": {
     "status": "ok",
-    "n": 24,
+    "n": 25,
     "level": "low",
     "cur": 18.8833,
     "min": 18.8833,
     "p25": 18.8833,
-    "p75": 19.2007,
+    "p75": 19.1778,
     "max": 22.4944,
     "since": "2026-11-02"
    },
@@ -3913,12 +3914,19 @@
      "per100g": null,
      "pb": 18.8833,
      "one_time_unit": 33.99
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 33.99,
+     "per100g": null,
+     "pb": 18.8833,
+     "one_time_unit": 33.99
     }
    ],
    "offers": [
     {
      "shop": "Tradeinn/Bricoinn",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Kitten1.8kg Netherlands/EUR selected one-time",
      "units": 1,
      "unit_g": 1800,
@@ -3947,25 +3955,25 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.tradeinn.com/bricoinn/nl/orijen-feline-kitten-1.8kg-kattenvoer/140763248/p",
-     "detail": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；頁面寫 2026-12-07 至 2026-12-11 送達；頁面未顯示運費金額。"
+     "detail": "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14；頁面未顯示運費金額。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
-     "list_price": 38.7,
-     "price": 36.4,
-     "unit": 36.4,
+     "list_price": 37.9,
+     "price": 35.65,
+     "unit": 35.65,
      "per100g": null,
-     "pb": 20.2222,
+     "pb": 19.8056,
      "size": "1.8kg",
      "basis": "Medpets 定期訂購 -6%",
      "autoship": true,
-     "one_time_unit": 37.42,
+     "one_time_unit": 36.65,
      "one_time_per100g": null,
-     "one_time_pb": 20.7889,
+     "one_time_pb": 20.3611,
      "conditions": [
       "最低訂單 €14.95",
       "需訂閱定期配送"
@@ -3985,11 +3993,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/orijen-kitten-droogvoer",
-     "detail": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €38.70 一次價／Herhaal €36.40，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ORIJEN Kitten 1.8kg 一次價 €37.90（昨日 €38.70，-€0.80）、Herhaal €35.65（昨日 €36.40，-€0.75），降價，有貨，Nu besteld, morgen in huis。"
     },
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -4018,7 +4026,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/6207/orijen-kitten-1-8-kg",
-     "detail": "2026-12-02 文字抓取：ORIJEN Kitten 1.8kg €36.95（原 €40.49），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Kitten 1.8kg €36.95（原 €40.49），價格不變，有貨。"
     },
     {
      "shop": "Zoomalia.nl",
@@ -4473,10 +4481,10 @@
    "deal": false,
    "drop": 2.4,
    "image": "assets/products/orijen_cat_dry_original.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Huisdieren.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -4505,7 +4513,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.huisdieren.nl/shop/orijen-original-cat/",
-    "detail": "2026-12-02 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。"
+    "detail": "2026-12-03 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。"
    },
    "one_time_best": null,
    "badge": {
@@ -4515,11 +4523,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 18.3056,
     "min": 8.8259,
-    "p25": 10.6482,
+    "p25": 11.1209,
     "p75": 18.3056,
     "max": 18.75,
     "since": "2026-11-02"
@@ -4685,12 +4693,19 @@
      "per100g": null,
      "pb": 18.3056,
      "one_time_unit": 32.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 32.95,
+     "per100g": null,
+     "pb": 18.3056,
+     "one_time_unit": 32.95
     }
    ],
    "offers": [
     {
      "shop": "Huisdieren.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -4719,7 +4734,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.huisdieren.nl/shop/orijen-original-cat/",
-     "detail": "2026-12-02 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。"
     },
     {
      "shop": "Petgamma",
@@ -5465,10 +5480,10 @@
    "deal": false,
    "drop": 9.6,
    "image": "assets/products/orijen_cat_dry_six_fish.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Petfooddiscount.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -5497,7 +5512,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.petfooddiscount.nl/product/2297/orijen-cat-6-fish-whole-prey-1-8-kg-kattenvoer",
-    "detail": "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。"
+    "detail": "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。"
    },
    "one_time_best": null,
    "badge": {
@@ -5507,7 +5522,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 18.8611,
     "min": 12.337,
@@ -5677,12 +5692,19 @@
      "per100g": null,
      "pb": 18.8611,
      "one_time_unit": 33.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 33.95,
+     "per100g": null,
+     "pb": 18.8611,
+     "one_time_unit": 33.95
     }
    ],
    "offers": [
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -5711,11 +5733,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/2297/orijen-cat-6-fish-whole-prey-1-8-kg-kattenvoer",
-     "detail": "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。"
     },
     {
      "shop": "Huisdieren.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -5744,7 +5766,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.huisdieren.nl/shop/orijen-whole-prey-6-fish-cat-2/",
-     "detail": "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €36.25，價格不變，有貨（JSON-LD 區間 €36.25–76.47）。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €36.25，價格不變，有貨（JSON-LD 區間 €36.25–76.47）。"
     },
     {
      "shop": "Petgamma",
@@ -6167,10 +6189,10 @@
    "deal": true,
    "drop": 0.0,
    "image": "assets/products/orijen_cat_dry_regional_red.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Medpets",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -6208,7 +6230,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.medpets.nl/orijen-regional-red-cat-whole-prey",
-    "detail": "2026-12-02 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨。"
+    "detail": "2026-12-03 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨，Nu besteld, morgen in huis。"
    },
    "one_time_best": {
     "shop": "Medpets",
@@ -6226,11 +6248,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 22.1944,
     "min": 13.5796,
-    "p25": 14.0222,
+    "p25": 14.0435,
     "p75": 22.1944,
     "max": 22.1944,
     "since": "2026-11-02"
@@ -6396,12 +6418,19 @@
      "per100g": null,
      "pb": 22.1944,
      "one_time_unit": 41.1
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 39.95,
+     "per100g": null,
+     "pb": 22.1944,
+     "one_time_unit": 41.1
     }
    ],
    "offers": [
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -6439,7 +6468,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/orijen-regional-red-cat-whole-prey",
-     "detail": "2026-12-02 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨，Nu besteld, morgen in huis。"
     },
     {
      "shop": "Petgamma",
@@ -6962,10 +6991,10 @@
    "deal": false,
    "drop": 0.0,
    "image": "assets/products/orijen_cat_dry_tundra.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Petfooddiscount.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -6994,7 +7023,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.petfooddiscount.nl/product/2301/orijen-cat-kitten-tundra-1-8-kg-kattenvoer",
-    "detail": "2026-12-02 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。"
+    "detail": "2026-12-03 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。"
    },
    "one_time_best": null,
    "badge": {
@@ -7004,7 +7033,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 24.4167,
     "min": 13.9259,
@@ -7174,12 +7203,19 @@
      "per100g": null,
      "pb": 24.4167,
      "one_time_unit": 43.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 43.95,
+     "per100g": null,
+     "pb": 24.4167,
+     "one_time_unit": 43.95
     }
    ],
    "offers": [
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -7208,7 +7244,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/2301/orijen-cat-kitten-tundra-1-8-kg-kattenvoer",
-     "detail": "2026-12-02 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。"
     },
     {
      "shop": "Pharmapets",
@@ -7753,10 +7789,10 @@
    "deal": false,
    "drop": 2.6,
    "image": "assets/products/orijen_cat_dry_fit_trim.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Huisdieren.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -7785,7 +7821,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.huisdieren.nl/shop/orijen-whole-prey-fit-trim-cat-18-kg/",
-    "detail": "2026-12-02 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。"
+    "detail": "2026-12-03 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。"
    },
    "one_time_best": null,
    "badge": {
@@ -7795,7 +7831,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 19,
+    "n": 20,
     "level": "high",
     "cur": 19.7167,
     "min": 11.7074,
@@ -7937,12 +7973,19 @@
      "per100g": null,
      "pb": 19.7167,
      "one_time_unit": 35.49
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 35.49,
+     "per100g": null,
+     "pb": 19.7167,
+     "one_time_unit": 35.49
     }
    ],
    "offers": [
     {
      "shop": "Huisdieren.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -7971,7 +8014,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.huisdieren.nl/shop/orijen-whole-prey-fit-trim-cat-18-kg/",
-     "detail": "2026-12-02 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。"
     },
     {
      "shop": "Petgamma",
@@ -8543,10 +8586,10 @@
    "deal": false,
    "drop": 8.9,
    "image": "assets/products/orijen_cat_dry_guardian8.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Petfooddiscount.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x1.8kg",
     "units": 1,
     "unit_g": 1800,
@@ -8575,7 +8618,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.petfooddiscount.nl/product/6206/orijen-cat-guardian-8-adult-1-8-kg",
-    "detail": "2026-12-02 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。"
+    "detail": "2026-12-03 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。"
    },
    "one_time_best": null,
    "badge": {
@@ -8585,7 +8628,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 19.9722,
     "min": 15.1889,
@@ -8755,12 +8798,19 @@
      "per100g": null,
      "pb": 19.9722,
      "one_time_unit": 35.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 35.95,
+     "per100g": null,
+     "pb": 19.9722,
+     "one_time_unit": 35.95
     }
    ],
    "offers": [
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x1.8kg",
      "units": 1,
      "unit_g": 1800,
@@ -8789,7 +8839,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/6206/orijen-cat-guardian-8-adult-1-8-kg",
-     "detail": "2026-12-02 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。"
     },
     {
      "shop": "Petgamma",
@@ -9327,10 +9377,10 @@
    "deal": true,
    "drop": 0.0,
    "image": "assets/products/tigerino_tofu_sensitive.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Bitiba",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "3x11L [2189740.2]",
     "units": 3,
     "unit_g": null,
@@ -9364,7 +9414,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/tigerino/tigerino_plantaardig/2189740?activeVariant=2189740.2",
-    "detail": "2026-12-02 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19，+€8.70）、訂閱 €37.70（昨日 €29.87，+€7.83），大漲；頁面標示單買合計 €44.97、-6.85%。有貨，1-4 工作天。"
+    "detail": "2026-12-03 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19 漲後價不變）、訂閱 €37.70，價格不變，有貨；頁面標示單買合計 €44.97、-6.85%。"
    },
    "one_time_best": {
     "shop": "zooplus.nl",
@@ -9382,7 +9432,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 25,
+    "n": 26,
     "level": "high",
     "cur": 1.1424,
     "min": 0.9052,
@@ -9566,12 +9616,19 @@
      "per100g": null,
      "pb": 1.1424,
      "one_time_unit": 13.17
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 12.567,
+     "per100g": null,
+     "pb": 1.1424,
+     "one_time_unit": 13.17
     }
    ],
    "offers": [
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "3x11L [2189740.2]",
      "units": 3,
      "unit_g": null,
@@ -9605,11 +9662,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/tigerino/tigerino_plantaardig/2189740?activeVariant=2189740.2",
-     "detail": "2026-12-02 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19，+€8.70）、訂閱 €37.70（昨日 €29.87，+€7.83），大漲；頁面標示單買合計 €44.97、-6.85%。有貨，1-4 工作天。"
+     "detail": "2026-12-03 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19 漲後價不變）、訂閱 €37.70，價格不變，有貨；頁面標示單買合計 €44.97、-6.85%。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x11L [2189648.0]",
      "units": 1,
      "unit_g": null,
@@ -9645,11 +9702,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenbakvulling/tigerino/tigerino_plantaardig/2189648",
-     "detail": "2026-12-02 live browser：Tigerino 1x11L €15.49／Gemak -15% €13.17，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Tigerino 1x11L €15.49／Gemak -15% €13.17，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x11L",
      "units": 1,
      "unit_g": null,
@@ -9683,7 +9740,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/tigerino/tigerino_plantaardig/2189740",
-     "detail": "2026-12-02 live browser：Tigerino 1x11L 一次價 €14.99（昨日 €11.99，+€3.00）、訂閱 €13.49（昨日 €10.79，+€2.70），-20% 優惠結束回到原價；有貨。"
+     "detail": "2026-12-03 live browser：Tigerino 1x11L 一次價 €14.99／訂閱 €13.49，價格不變，有貨；-20% 優惠已結束，維持原價。"
     },
     {
      "shop": "zooplus.com",
@@ -9739,10 +9796,10 @@
    "deal": true,
    "drop": 2.9,
    "image": "assets/products/ever_clean_extra_hygiene_unscented.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Bitiba",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x10L [1346690.0]",
     "units": 1,
     "unit_g": null,
@@ -9776,7 +9833,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/everclean/1346690",
-    "detail": "2026-12-02 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。"
+    "detail": "2026-12-03 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。"
    },
    "one_time_best": {
     "shop": "Bitiba",
@@ -9794,11 +9851,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 3.195,
     "min": 1.9485,
-    "p25": 2.5032,
+    "p25": 2.7176,
     "p75": 3.195,
     "max": 3.289,
     "since": "2026-11-02"
@@ -9964,12 +10021,19 @@
      "per100g": null,
      "pb": 3.195,
      "one_time_unit": 33.99
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 31.95,
+     "per100g": null,
+     "pb": 3.195,
+     "one_time_unit": 33.99
     }
    ],
    "offers": [
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x10L [1346690.0]",
      "units": 1,
      "unit_g": null,
@@ -10003,7 +10067,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/everclean/1346690",
-     "detail": "2026-12-02 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。"
+     "detail": "2026-12-03 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。"
     },
     {
      "shop": "zooplus.com",
@@ -10254,10 +10318,10 @@
    "deal": true,
    "drop": 0.0,
    "image": "assets/products/catsan_hygiene_plus.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "zooplus.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "2x18L [178051.6]",
     "units": 2,
     "unit_g": null,
@@ -10291,7 +10355,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.zooplus.nl/shop/katten/kattenbakvulling/catsan/catsan/178051?activeVariant=178051.6",
-    "detail": "2026-12-02 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。"
+    "detail": "2026-12-03 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。"
    },
    "one_time_best": {
     "shop": "Bitiba",
@@ -10308,7 +10372,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 11,
+    "n": 12,
     "level": "high",
     "cur": 0.72,
     "min": 0.6775,
@@ -10394,12 +10458,19 @@
      "per100g": null,
      "pb": 0.72,
      "one_time_unit": 10.69
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 12.96,
+     "per100g": null,
+     "pb": 0.72,
+     "one_time_unit": 10.69
     }
    ],
    "offers": [
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "2x18L [178051.6]",
      "units": 2,
      "unit_g": null,
@@ -10433,11 +10504,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenbakvulling/catsan/catsan/178051?activeVariant=178051.6",
-     "detail": "2026-12-02 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。"
+     "detail": "2026-12-03 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。"
     },
     {
      "shop": "zooplus.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x18L [178051.5]",
      "units": 1,
      "unit_g": null,
@@ -10471,11 +10542,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.zooplus.nl/shop/katten/kattenbakvulling/catsan/catsan/178051?activeVariant=178051.5",
-     "detail": "2026-12-02 live browser：Catsan 1x18L €15.99／Gemak €13.59，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 1x18L €15.99／Gemak €13.59，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "2x18L [398457.7]",
      "units": 2,
      "unit_g": null,
@@ -10504,11 +10575,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/catsan/398457?activeVariant=398457.7",
-     "detail": "2026-12-02 live browser：Catsan 2x18L €29.49／訂閱 €27.72，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 2x18L €29.49／訂閱 €27.72，價格不變，有貨。"
     },
     {
      "shop": "Huisdieren.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x20L",
      "units": 1,
      "unit_g": null,
@@ -10537,11 +10608,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.huisdieren.nl/shop/catsan-hygiene-plus/",
-     "detail": "原價 €22.75；2026-12-02 文字抓取：Catsan 20L €15.50，價格不變，有貨。"
+     "detail": "原價 €22.75；2026-12-03 文字抓取：Catsan 20L €15.50，價格不變，有貨。"
     },
     {
      "shop": "Bitiba",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x18L [398457.6]",
      "units": 1,
      "unit_g": null,
@@ -10570,11 +10641,44 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bitiba.nl/shop/katten/kattenbakvulling/catsan/398457?activeVariant=398457.6",
-     "detail": "2026-12-02 live browser：Catsan 1x18L €15.49／訂閱 €14.56，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 1x18L €15.49／訂閱 €14.56，價格不變，有貨。"
+    },
+    {
+     "shop": "Medpets",
+     "date": "2026-12-03",
+     "variant": "1x20L",
+     "units": 1,
+     "unit_g": null,
+     "list_price": 17.6,
+     "price": 16.55,
+     "unit": 16.55,
+     "per100g": null,
+     "pb": 0.8275,
+     "size": "20L",
+     "basis": "每月訂閱 -6%",
+     "autoship": false,
+     "one_time_unit": null,
+     "one_time_per100g": null,
+     "one_time_pb": null,
+     "conditions": [
+      "€69 起免運"
+     ],
+     "tags": [
+      {
+       "k": "ship",
+       "t": "€69 起免運"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": true,
+     "verified": true,
+     "status": "verified",
+     "url": "https://www.medpets.nl/catsan-hygiene-plus-kattenbakvulling",
+     "detail": "2026-12-03 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。"
     },
     {
      "shop": "Pharmapets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x18L",
      "units": 1,
      "unit_g": null,
@@ -10608,11 +10712,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.pharmapets.nl/kattenbakvulling-catsan-hygiene-18l.html",
-     "detail": "2026-12-02 live browser：Catsan 18L €16.95，價格不變，有貨（Direct leverbaar）；折扣價 €15.25 仍顯示。"
+     "detail": "2026-12-03 live browser：Catsan 1x18L €16.95／訂閱價對應最佳 €15.25，價格不變，有貨（Direct leverbaar）；免運 €39。"
     },
     {
      "shop": "Pets Place",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x20L",
      "units": 1,
      "unit_g": null,
@@ -10641,11 +10745,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petsplace.nl/catsan-hygiene-plus-kattenbakvulling-m-4008429095115-pps",
-     "detail": "2026-12-02 live browser：Catsan 20L €17.69（€0.88/L），價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 1x20L €17.69，價格不變，有貨（Op voorraad）。"
     },
     {
      "shop": "Zeeuwse Pootjes",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x20L",
      "units": 1,
      "unit_g": null,
@@ -10674,11 +10778,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://zeeuwsepootjes.nl/product/catsan-hygiene-plus/",
-     "detail": "2026-12-02 live browser：Catsan 20L €17.69，價格不變，有貨（5 件）。"
+     "detail": "2026-12-03 live browser：Catsan 1x20L €17.69，價格不變，有貨（5 op voorraad）。"
     },
     {
      "shop": "Zeeuwse Pootjes",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x11.5L",
      "units": 1,
      "unit_g": null,
@@ -10707,11 +10811,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://zeeuwsepootjes.nl/product/catsan-hygiene-plus/",
-     "detail": "2026-12-02 live browser：Catsan 11.5L €10.69，價格不變，有貨，仍僅 1 件。"
+     "detail": "2026-12-03 live browser：Catsan 1x11.5L €10.69，價格不變，有貨（1 op voorraad）。"
     },
     {
      "shop": "Pets Place",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x11.5L",
      "units": 1,
      "unit_g": null,
@@ -10740,11 +10844,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petsplace.nl/catsan-hygiene-plus-kattenbakvulling-m-4008429095115-pps",
-     "detail": "2026-12-02 live browser：Catsan 11.5L €10.69（€0.93/L），價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 1x11.5L €10.69，價格不變，有貨（Op voorraad）。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x11.5L",
      "units": 1,
      "unit_g": null,
@@ -10778,11 +10882,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/catsan-hygiene-plus-kattenbakvulling",
-     "detail": "2026-12-02 live browser：Catsan 11.5L €11.50 一次價／訂閱 €10.80，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：Catsan 11.5L €11.50 一次價／訂閱 €10.80，價格不變，有貨，Nu besteld, morgen in huis。"
     },
     {
      "shop": "De Welpenhoeve",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "2x18L",
      "units": 2,
      "unit_g": null,
@@ -10811,11 +10915,11 @@
      "verified": false,
      "status": "partly_verified",
      "url": "https://www.de-welpenhoeve.nl/Catsan-Hygiene-Plus-2x-18-liter-11428/",
-     "detail": "2026-12-02 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格不一致情形與昨日相同（標題寫 2x18L、頁內變體文字寫 2x20L、圖片為 20L）。"
+     "detail": "2026-12-03 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格出入仍在（標題／網址 2x18L，頁內另有「Catsan Hygiëne Plus 2x20 liter €25,00」連結），續列 partly_verified 不進排名。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "2x20L",
      "units": 2,
      "unit_g": null,
@@ -10849,44 +10953,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/catsan-hygiene-plus-kattenbakvulling",
-     "detail": "2026-12-02 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。"
-    },
-    {
-     "shop": "Medpets",
-     "date": "2026-12-02",
-     "variant": "1x20L",
-     "units": 1,
-     "unit_g": null,
-     "list_price": 17.6,
-     "price": 16.55,
-     "unit": 16.55,
-     "per100g": null,
-     "pb": 0.8275,
-     "size": "20L",
-     "basis": "每月訂閱 -6%",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "€69 起免運"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "€69 起免運"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": false,
-     "verified": true,
-     "status": "verified",
-     "url": "https://www.medpets.nl/catsan-hygiene-plus-kattenbakvulling",
-     "detail": "2026-12-02 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。"
+     "detail": "2026-12-03 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變，仍缺貨；到貨資訊變化：昨日「Snel weer leverbaar，Nu besteld, vrijdag in huis」，今日改為交期未知（Onbekende levertijd）。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Catsan Hygiene korrels 1x11.5L",
      "units": 1,
      "unit_g": null,
@@ -10915,7 +10986,7 @@
      "verified": false,
      "status": "partly_verified",
      "url": "https://www.petfooddiscount.nl/product/5191/catsan-hygiene-korrels-10-liter",
-     "detail": "建議價 €10.69；2026-12-02 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。"
+     "detail": "建議價 €10.69；2026-12-03 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。"
     },
     {
      "shop": "bol.com",
@@ -10952,7 +11023,7 @@
      "carried": true
     }
    ],
-   "main_count": 11,
+   "main_count": 12,
    "shop_count": 7,
    "mixed_sizes": true
   },
@@ -10971,10 +11042,10 @@
    "deal": false,
    "drop": 18.2,
    "image": "assets/products/l_mesitran_vet_soft.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Agriservicebouwhuis.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "250g",
     "units": 1,
     "unit_g": 250,
@@ -11003,7 +11074,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.agriservicebouwhuis.nl/product/17406683/l-mesitran-vet-soft-wondgel-250-gram",
-    "detail": "2026-12-02 live browser：L-Mesitran 250g €42.50，價格不變，有貨（有 In winkelwagen 按鈕）；寄荷蘭運費頁面未顯示，仍查不到。"
+    "detail": "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨；運費未核實。"
    },
    "one_time_best": null,
    "badge": {
@@ -11012,11 +11083,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 26,
+    "n": 27,
     "level": "low",
     "cur": 0.17,
     "min": 0.17,
-    "p25": 0.1774,
+    "p25": 0.17,
     "p75": 0.2038,
     "max": 0.2078,
     "since": "2026-10-30"
@@ -11203,12 +11274,19 @@
      "per100g": null,
      "pb": 0.17,
      "one_time_unit": 9.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 42.5,
+     "per100g": null,
+     "pb": 0.17,
+     "one_time_unit": 9.95
     }
    ],
    "offers": [
     {
      "shop": "Agriservicebouwhuis.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "250g",
      "units": 1,
      "unit_g": 250,
@@ -11237,11 +11315,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.agriservicebouwhuis.nl/product/17406683/l-mesitran-vet-soft-wondgel-250-gram",
-     "detail": "2026-12-02 live browser：L-Mesitran 250g €42.50，價格不變，有貨（有 In winkelwagen 按鈕）；寄荷蘭運費頁面未顯示，仍查不到。"
+     "detail": "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨；運費未核實。"
     },
     {
      "shop": "Dierapotheker",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "250g",
      "units": 1,
      "unit_g": 250,
@@ -11270,11 +11348,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.dierapotheker.nl/l-mesitran-vet-soft-honinggel/4752.2/",
-     "detail": "2026-12-02 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar）；2 件以上每件 €49.95。"
+     "detail": "2026-12-03 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar；2 件以上 €49.95 數量價）。"
     },
     {
      "shop": "Petssupermart",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "250g",
      "units": 1,
      "unit_g": 250,
@@ -11303,11 +11381,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petssupermart.com/rundvee/wondverzorging/https--wwwpetssupermartcom-rundvee-wondverzorging-l-mesitran",
-     "detail": "2026-12-02 文字抓取：L-Mesitran 250g €51.95，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：L-Mesitran 250g €51.95，價格不變，有貨。"
     },
     {
      "shop": "Petssupermart",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "60g",
      "units": 1,
      "unit_g": 60,
@@ -11336,11 +11414,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petssupermart.com/rundvee/wondverzorging/https--wwwpetssupermartcom-rundvee-wondverzorging-l-mesitran",
-     "detail": "2026-12-02 文字抓取：L-Mesitran 60g €19.49，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：L-Mesitran 60g €19.49，價格不變，有貨。"
     },
     {
      "shop": "Petssupermart",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "20g",
      "units": 1,
      "unit_g": 20,
@@ -11369,11 +11447,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petssupermart.com/rundvee/wondverzorging/https--wwwpetssupermartcom-rundvee-wondverzorging-l-mesitran",
-     "detail": "2026-12-02 文字抓取：L-Mesitran 20g €9.95，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：L-Mesitran 20g €9.95，價格不變，有貨。"
     },
     {
      "shop": "Dierapotheker",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "20g",
      "units": 1,
      "unit_g": 20,
@@ -11402,11 +11480,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.dierapotheker.nl/l-mesitran-vet-soft-honinggel/4752.4/",
-     "detail": "2026-12-02 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（Direct leverbaar）；metadata 的 €9.95 是 2 件以上每件價。"
+     "detail": "2026-12-03 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（頁面顯示 €10,15；metadata 的 €9.95 是 2 件以上每件價）。"
     },
     {
      "shop": "Cool4pets.be",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "20g",
      "units": 1,
      "unit_g": 20,
@@ -11435,7 +11513,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.cool4pets.be/en/l-mesitran-vet-soft-honing-wondgel-20-g",
-     "detail": "2026-12-02 文字抓取：L-Mesitran 20g €10.75，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：L-Mesitran 20g €10.75，價格不變，有貨。"
     },
     {
      "shop": "Hondjekoek",
@@ -11797,10 +11875,10 @@
    "deal": false,
    "drop": 5.6,
    "image": "assets/products/protexin_cobalaplex_60.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Pharmapets.be",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "Dômes Pharma/TVM60caps regional package; one-time Achat unique",
     "units": 1,
     "unit_g": null,
@@ -11829,7 +11907,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.pharmapets.be/fr/cobalaplex-60-gelules.html",
-    "detail": "2026-12-02 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。"
+    "detail": "2026-12-03 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。"
    },
    "one_time_best": null,
    "badge": {
@@ -11838,7 +11916,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 20,
+    "n": 21,
     "level": "low",
     "cur": 0.3132,
     "min": 0.3132,
@@ -11987,12 +12065,19 @@
      "per100g": null,
      "pb": 0.3132,
      "one_time_unit": 18.79
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 18.79,
+     "per100g": null,
+     "pb": 0.3132,
+     "one_time_unit": 18.79
     }
    ],
    "offers": [
     {
      "shop": "Pharmapets.be",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Dômes Pharma/TVM60caps regional package; one-time Achat unique",
      "units": 1,
      "unit_g": null,
@@ -12021,44 +12106,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.pharmapets.be/fr/cobalaplex-60-gelules.html",
-     "detail": "2026-12-02 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。"
-    },
-    {
-     "shop": "Zoolac",
-     "date": "2026-12-02",
-     "variant": "1x60 capsules Dechra/NL regional label; single purchase",
-     "units": 1,
-     "unit_g": null,
-     "list_price": 28.95,
-     "price": 28.95,
-     "unit": 28.95,
-     "per100g": null,
-     "pb": 0.4825,
-     "size": "60 caps",
-     "basis": "單次購買",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "NL滿€75免運，單瓶/兩瓶未滿門檻運費未知；3瓶81.63符合頁面免運規則但未測結帳"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "3瓶81.63符合頁面免運規則但未測結帳"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": true,
-     "verified": true,
-     "status": "verified",
-     "url": "https://www.zoolac.nl/es/protexin-cobalaplex-perro-gato.html",
-     "detail": "2026-12-02 文字抓取：Cobalaplex 60 粒 €28.95，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。"
     },
     {
      "shop": "Docvet",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "60 capsules（Dechra 標籤）",
      "units": 1,
      "unit_g": null,
@@ -12087,11 +12139,44 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.docvet.nl/kat/cobalaplex-60-capsules-vitamine-b12-hond-kat/",
-     "detail": "2026-12-02 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨（36 件，昨日 37 件）。"
+     "detail": "2026-12-03 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨；庫存 36 件（與 12-02 相同，12-01 為 37 件）。"
+    },
+    {
+     "shop": "Zoolac",
+     "date": "2026-12-03",
+     "variant": "1x60 capsules Dechra/NL regional label; single purchase",
+     "units": 1,
+     "unit_g": null,
+     "list_price": 29.95,
+     "price": 29.95,
+     "unit": 29.95,
+     "per100g": null,
+     "pb": 0.4992,
+     "size": "60 caps",
+     "basis": "單次購買",
+     "autoship": false,
+     "one_time_unit": null,
+     "one_time_per100g": null,
+     "one_time_pb": null,
+     "conditions": [
+      "NL滿€75免運，單瓶/兩瓶未滿門檻運費未知；3瓶81.63符合頁面免運規則但未測結帳"
+     ],
+     "tags": [
+      {
+       "k": "ship",
+       "t": "3瓶81.63符合頁面免運規則但未測結帳"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": true,
+     "verified": true,
+     "status": "verified",
+     "url": "https://www.zoolac.nl/es/protexin-cobalaplex-perro-gato.html",
+     "detail": "2026-12-03 文字抓取：Cobalaplex 60 粒 €29.95（昨日 €28.95，+€1.00），漲價，有貨；評價數 17→19。"
     },
     {
      "shop": "Soin et Nature",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Dômes Pharma TVM France 60caps；GTIN5027314498779",
      "units": 1,
      "unit_g": null,
@@ -12120,11 +12205,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.soin-et-nature.com/en/28102-cobalaplex-vitamins-b9-b12-dog-cat-60-capsules.html",
-     "detail": "2026-12-02 live browser：Cobalaplex 60 粒 €19.90，價格不變，仍缺貨（頁面「Replenishment in progress」、按鈕為 Pre-order）。"
+     "detail": "2026-12-03 live browser：Cobalaplex 60 粒 €19.90，價格不變，仍缺貨（Replenishment in progress）。"
     },
     {
      "shop": "Barfus.lv",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "60caps paper packaging; regional identity evidence retained",
      "units": 1,
      "unit_g": null,
@@ -12153,11 +12238,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.barfus.lv/en/product/protexin-cobalaplex/",
-     "detail": "2026-12-02 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；寄荷蘭單盒運費仍查不到（僅見歐洲通用 €9.00 通則，不作推算）。"
+     "detail": "2026-12-03 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；單盒運費未核實。"
     },
     {
      "shop": "Milo",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "60 capsules（Protexin 標籤）",
      "units": 1,
      "unit_g": null,
@@ -12191,7 +12276,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://milo.nl/products/protexin-cobalaplex-hond-en-kat-60-capsules",
-     "detail": "2026-12-02 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨（Uitverkocht）；另見 Herhaalbestelling 訂閱價 €28.45（-5%）。"
+     "detail": "2026-12-03 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨；Herhaalbestelling €28.45（-5%）今日目錄未顯示，未重核（沿用 2026-11-24 核實折扣率 × 今日標價 €29.95 推算）。"
     },
     {
      "shop": "Diermedicatie.nl",
@@ -12834,10 +12919,10 @@
    "deal": true,
    "drop": 0.0,
    "image": "assets/products/protexin_synbiotic_dc_50.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Milo",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "50 capsules（頁面標題寫 50 tab）",
     "units": 1,
     "unit_g": null,
@@ -12871,7 +12956,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://milo.nl/products/protexin-synbiotic-d-c",
-    "detail": "2026-12-02 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。"
+    "detail": "2026-12-03 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。"
    },
    "one_time_best": {
     "shop": "Milo",
@@ -12889,7 +12974,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 20,
+    "n": 21,
     "level": "high",
     "cur": 0.759,
     "min": 0.428,
@@ -13038,12 +13123,19 @@
      "per100g": null,
      "pb": 0.759,
      "one_time_unit": 39.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 37.95,
+     "per100g": null,
+     "pb": 0.759,
+     "one_time_unit": 39.95
     }
    ],
    "offers": [
     {
      "shop": "Milo",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "50 capsules（頁面標題寫 50 tab）",
      "units": 1,
      "unit_g": null,
@@ -13077,11 +13169,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://milo.nl/products/protexin-synbiotic-d-c",
-     "detail": "2026-12-02 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "50 capsules",
      "units": 1,
      "unit_g": null,
@@ -13119,11 +13211,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/protexin-synbiotic-dc",
-     "detail": "2026-12-02 live browser：Synbiotic D-C 50 粒 €44.45 一次價／Herhaal €41.80，價格不變，仍缺貨（Onbekende levertijd）。"
+     "detail": "2026-12-03 live browser：Synbiotic D-C 50 粒 €44.45 一次價／Herhaal €41.80，價格不變，仍缺貨（Onbekende levertijd）。"
     },
     {
      "shop": "Soin et Nature",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Dômes TVM France50 GTIN5027314504098",
      "units": 1,
      "unit_g": null,
@@ -13152,7 +13244,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.soin-et-nature.com/nl/29041-synbiotic-d-c-digestive-comfort-kat-hond-50-capsules.html",
-     "detail": "2026-12-02 live browser：Synbiotic D-C 50 粒 €58.99，價格不變，仍缺貨（頁面「Aanvulling bezig」補貨中）。"
+     "detail": "2026-12-03 live browser：Synbiotic D-C 50 粒 €58.99，價格不變，仍缺貨（Aanvulling bezig）。"
     },
     {
      "shop": "Tiershop.de",
@@ -13554,11 +13646,11 @@
    "deal": true,
    "drop": 0.0,
    "image": "assets/products/ziwi_peak_cat_steam_dried.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Medpets",
-    "date": "2026-12-02",
-    "variant": "Chicken 2.2kg",
+    "date": "2026-12-03",
+    "variant": "Fish 2.2kg",
     "units": 1,
     "unit_g": 2200,
     "list_price": 83.3,
@@ -13573,7 +13665,7 @@
     "one_time_per100g": null,
     "one_time_pb": 37.8636,
     "conditions": [
-     "€4.95，未滿 €69；滿 €69 免運；本品免運",
+     "滿 €69 免運；本品免運",
      "需訂閱定期配送"
     ],
     "tags": [
@@ -13590,8 +13682,8 @@
     "in_stock": true,
     "verified": true,
     "status": "verified",
-    "url": "https://www.medpets.nl/ziwi-steam-dried-kattenvoeding-kip",
-    "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨。"
+    "url": "https://www.medpets.nl/ziwi-peak-steam-dried-kattenvoeding-vis",
+    "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨，Nu besteld, morgen in huis。"
    },
    "one_time_best": {
     "shop": "petfooddiscount.nl",
@@ -13608,7 +13700,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 11,
+    "n": 12,
     "level": "typical",
     "cur": 35.5909,
     "min": 35.5909,
@@ -13694,50 +13786,19 @@
      "per100g": null,
      "pb": 35.5909,
      "one_time_unit": 29.95
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 78.3,
+     "per100g": null,
+     "pb": 35.5909,
+     "one_time_unit": 29.95
     }
    ],
    "offers": [
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
-     "variant": "Chicken 2.2kg",
-     "units": 1,
-     "unit_g": 2200,
-     "list_price": 83.3,
-     "price": 78.3,
-     "unit": 78.3,
-     "per100g": null,
-     "pb": 35.5909,
-     "size": "2.2kg",
-     "basis": "定期訂購價",
-     "autoship": true,
-     "one_time_unit": 83.3,
-     "one_time_per100g": null,
-     "one_time_pb": 37.8636,
-     "conditions": [
-      "€4.95，未滿 €69；滿 €69 免運；本品免運",
-      "需訂閱定期配送"
-     ],
-     "tags": [
-      {
-       "k": "sub",
-       "t": "需定期配送"
-      },
-      {
-       "k": "ship",
-       "t": "本品免運"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": true,
-     "verified": true,
-     "status": "verified",
-     "url": "https://www.medpets.nl/ziwi-steam-dried-kattenvoeding-kip",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨。"
-    },
-    {
-     "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -13771,11 +13832,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/ziwi-peak-steam-dried-kattenvoeding-vis",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨，Nu besteld, morgen in huis。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -13804,11 +13865,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7332/ziwi-peak-cat-steam-dried-chicken-2-2kg",
-     "detail": "建議價 €89.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
+     "detail": "建議價 €89.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -13837,11 +13898,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7334/ziwi-peak-cat-steam-dried-beef-2-2kg",
-     "detail": "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -13870,11 +13931,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7356/ziwi-peak-cat-steam-dried-fish-2-2kg",
-     "detail": "2026-12-02 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79.95（原 €89.95），價格不變，有貨。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 800g",
      "units": 1,
      "unit_g": 800,
@@ -13903,11 +13964,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7331/ziwi-peak-cat-steam-dried-chicken-800gr",
-     "detail": "建議價 €34.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。"
+     "detail": "建議價 €34.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 800g",
      "units": 1,
      "unit_g": 800,
@@ -13936,11 +13997,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7333/ziwi-peak-cat-steam-dried-beef-800gr",
-     "detail": "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。"
+     "detail": "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。"
     },
     {
      "shop": "petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 800g",
      "units": 1,
      "unit_g": 800,
@@ -13969,11 +14030,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7357/ziwi-peak-cat-steam-dried-fish-800gr",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €29.95（建議價 €34.95），價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €29.95（原 €34.95），價格不變，有貨。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14002,11 +14063,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/ziwi-peak-steam-dried-kattenvoeding-rund",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨；今日仍無訂閱價顯示（僅一次價）。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨，Nu besteld, morgen in huis；今日仍無訂閱價顯示（僅一次價）。"
     },
     {
      "shop": "Coolshop.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14035,11 +14096,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.coolshop.nl/product/ziwipeak-steam-dried-chicken-cat-2-2-kg-zp073/23NM9Z/",
-     "detail": "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83.50，價格不變，有貨（Op voorraad，免運）。"
+     "detail": "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83.50，價格不變，有貨（Op voorraad，免運）。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14068,11 +14129,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨。"
     },
     {
      "shop": "Poezenparadijs.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14101,11 +14162,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://poezenparadijs.nl/product/ziwi-peak-steam-dried-chicken-droogvoer-kat/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨（Slechts 1 resterend op voorraad，僅剩 1 件）。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨（Op voorraad）。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14134,11 +14195,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84.50，價格不變，有貨。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 2.2kg",
      "units": 1,
      "unit_g": 2200,
@@ -14167,11 +14228,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84.50，價格不變，有貨。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 800g",
      "units": 1,
      "unit_g": 800,
@@ -14200,11 +14261,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €32.50（JSON-LD 預設規格），價格不變，有貨。"
+     "detail": "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €32.50（JSON-LD 預設規格），價格不變，有貨。"
     },
     {
      "shop": "Poezenparadijs.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Chicken 800g",
      "units": 1,
      "unit_g": 800,
@@ -14233,11 +14294,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://poezenparadijs.nl/product/ziwi-peak-steam-dried-chicken-droogvoer-kat/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €32.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €32.50，價格不變，有貨（Op voorraad）。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 800g",
      "units": 1,
      "unit_g": 800,
@@ -14266,11 +14327,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €32.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €32.50，價格不變，有貨。"
     },
     {
      "shop": "CutieCat",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 800g",
      "units": 1,
      "unit_g": 800,
@@ -14299,11 +14360,49 @@
      "verified": true,
      "status": "verified",
      "url": "https://cutiecat.nl/product/ziwipeak-steamed-dried-kattenvoer/",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €32.50，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €32.50，價格不變，有貨。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
+     "variant": "Chicken 2.2kg",
+     "units": 1,
+     "unit_g": 2200,
+     "list_price": 83.3,
+     "price": 78.3,
+     "unit": 78.3,
+     "per100g": null,
+     "pb": 35.5909,
+     "size": "2.2kg",
+     "basis": "定期訂購價",
+     "autoship": true,
+     "one_time_unit": 83.3,
+     "one_time_per100g": null,
+     "one_time_pb": 37.8636,
+     "conditions": [
+      "€4.95，未滿 €69；滿 €69 免運；本品免運",
+      "需訂閱定期配送"
+     ],
+     "tags": [
+      {
+       "k": "sub",
+       "t": "需定期配送"
+      },
+      {
+       "k": "ship",
+       "t": "本品免運"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": false,
+     "verified": true,
+     "status": "verified",
+     "url": "https://www.medpets.nl/ziwi-steam-dried-kattenvoeding-kip",
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變；庫存變化：昨日有貨，今日改為交期未知（Onbekende levertijd，無 Op voorraad 顯示），按慣例記 out_of_stock。"
+    },
+    {
+     "shop": "Medpets",
+     "date": "2026-12-03",
      "variant": "Chicken 800g",
      "units": 1,
      "unit_g": 800,
@@ -14337,11 +14436,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/ziwi-steam-dried-kattenvoeding-kip",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Beef 800g",
      "units": 1,
      "unit_g": 800,
@@ -14375,11 +14474,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/ziwi-peak-steam-dried-kattenvoeding-rund",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, vrijdag in huis」（週五 2026-12-04）。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, morgen in huis」（週五 2026-12-04）。"
     },
     {
      "shop": "Medpets",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "Fish 800g",
      "units": 1,
      "unit_g": 800,
@@ -14413,7 +14512,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.medpets.nl/ziwi-peak-steam-dried-kattenvoeding-vis",
-     "detail": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。"
+     "detail": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。"
     },
     {
      "shop": "bol.com (Best Petfoods)",
@@ -14586,7 +14685,7 @@
      "carried": true
     }
    ],
-   "main_count": 18,
+   "main_count": 17,
    "shop_count": 5,
    "mixed_sizes": true
   },
@@ -14605,10 +14704,10 @@
    "deal": false,
    "drop": 0.0,
    "image": "assets/products/ziwi_peak_cat_wet.webp",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "best": {
     "shop": "Petfooddiscount.nl",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "variant": "1x185g 牛肉／鯖魚",
     "units": 1,
     "unit_g": 185,
@@ -14637,7 +14736,7 @@
     "verified": true,
     "status": "verified",
     "url": "https://www.petfooddiscount.nl/product/7349/ziwi-peak-daily-cat-cuisine-blik-beef-185gr",
-    "detail": "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。"
+    "detail": "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。"
    },
    "one_time_best": null,
    "badge": {
@@ -14647,11 +14746,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "high",
     "cur": 2.2973,
     "min": 2.049,
-    "p25": 2.1515,
+    "p25": 2.1638,
     "p75": 2.2973,
     "max": 2.2973,
     "since": "2026-11-02"
@@ -14817,12 +14916,19 @@
      "per100g": 2.297,
      "pb": 2.2973,
      "one_time_unit": 4.25
+    },
+    {
+     "date": "2026-12-03",
+     "unit": 4.25,
+     "per100g": 2.297,
+     "pb": 2.2973,
+     "one_time_unit": 4.25
     }
    ],
    "offers": [
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x185g 牛肉／鯖魚",
      "units": 1,
      "unit_g": 185,
@@ -14851,11 +14957,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7349/ziwi-peak-daily-cat-cuisine-blik-beef-185gr",
-     "detail": "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。"
+     "detail": "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。"
     },
     {
      "shop": "Petfooddiscount.nl",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x185g 雞肉",
      "units": 1,
      "unit_g": 185,
@@ -14884,11 +14990,11 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.petfooddiscount.nl/product/7347/ziwi-peak-daily-cat-cuisine-blik-chicken-185gr",
-     "detail": "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨。"
+     "detail": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨；10–23 件 €3.95、24 件以上 €3.79 為量購價，不計入單罐最佳價。"
     },
     {
      "shop": "bestpetfoods",
-     "date": "2026-12-02",
+     "date": "2026-12-03",
      "variant": "1x185g 雞肉／牛肉",
      "units": 1,
      "unit_g": 185,
@@ -14923,7 +15029,7 @@
      "verified": true,
      "status": "verified",
      "url": "https://www.bestpetfoods.nl/product/ziwi-peak-natvoeding-voor-de-kat-kip-185-gr",
-     "detail": "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨（Uitverkocht）；訂閱價 €4.18（-5%）仍顯示。"
+     "detail": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨；訂閱價 €4.18（-5%）仍顯示。"
     },
     {
      "shop": "Hondjekoek",
@@ -16737,35 +16843,38 @@
    "2026-11-28：Barfus.lv Synbiotic D-C 仍未恢復上架；Barfus 單盒運費仍未核實；Agriservicebouwhuis.nl L-Mesitran 250g 運費仍未核實；Protexin 兩款返現仍未核實到可用返現；Milo 兩品項訂閱價今日店內目錄未顯示，未重核": "2026-11-28：Barfus.lv Synbiotic D-C 仍未恢復上架; Barfus 單盒運費仍未核實; Agriservicebouwhuis.nl L-Mesitran 250g 運費仍未核實; Protexin 兩款返現仍未核實到可用返現; Milo 兩品項訂閱價今日店內目錄未顯示，未重核",
    "2026-11-28：Medpets RC 12x85g 頁面仍顯示「Snel weer leverbaar」（可下單、週三到貨），非「Op voorraad」，明日留意是否轉為缺貨；Medpets ZIWI Steam-Dried 雞肉 800g 今日只顯示「Onbekende levertijd」，未顯示到貨日期": "2026-11-28：Medpets RC 12x85g 頁面仍顯示「Snel weer leverbaar」（可下單、週三到貨），非「Op voorraad」，明日留意是否轉為缺貨; Medpets ZIWI Steam-Dried 雞肉 800g 今日只顯示「Onbekende levertijd」，未顯示到貨日期",
    "2026-11-28：Medpets ZIWI Steam-Dried 牛 2.2kg Herhaal 價今日商品頁仍未顯示（昨日 €78.30），未能重核；最佳價暫以一次價 €83.30 計": "2026-11-28：Medpets ZIWI Steam-Dried 牛 2.2kg Herhaal 價今日商品頁仍未顯示（昨日 €78.30），未能重核; 最佳價暫以一次價 €83.30 計",
-   "2026-12-02 live browser：Catsan 18L €16.95，價格不變，有貨（Direct leverbaar）；折扣價 €15.25 仍顯示。": "2026-12-02 live browser：Catsan 18L €16.95，價格不變，有貨（Direct leverbaar）; 折扣價 €15.25 仍顯示。",
-   "2026-12-02 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。": "2026-12-02 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變; 庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。",
-   "2026-12-02 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格不一致情形與昨日相同（標題寫 2x18L、頁內變體文字寫 2x20L、圖片為 20L）。": "2026-12-02 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）; 規格不一致情形與昨日相同（標題寫 2x18L、頁內變體文字寫 2x20L、圖片為 20L）。",
-   "2026-12-02 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。": "2026-12-02 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變; 庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；寄荷蘭單盒運費仍查不到（僅見歐洲通用 €9.00 通則，不作推算）。": "2026-12-02 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）; 寄荷蘭單盒運費仍查不到（僅見歐洲通用 €9.00 通則，不作推算）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨（Uitverkocht）；另見 Herhaalbestelling 訂閱價 €28.45（-5%）。": "2026-12-02 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨（Uitverkocht）; 另見 Herhaalbestelling 訂閱價 €28.45（-5%）。",
-   "2026-12-02 live browser：L-Mesitran 250g €42.50，價格不變，有貨（有 In winkelwagen 按鈕）；寄荷蘭運費頁面未顯示，仍查不到。": "2026-12-02 live browser：L-Mesitran 250g €42.50，價格不變，有貨（有 In winkelwagen 按鈕）; 寄荷蘭運費頁面未顯示，仍查不到。",
-   "2026-12-02 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar）；2 件以上每件 €49.95。": "2026-12-02 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar）; 2 件以上每件 €49.95。",
-   "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13.29（昨日 €13.79，-€0.50）、訂閱 €12.49（昨日 €12.96，-€0.47），降價、回到 11-29 新低價；有貨。": "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13.29（昨日 €13.79，-€0.50）、訂閱 €12.49（昨日 €12.96，-€0.47），降價、回到 11-29 新低價; 有貨。",
-   "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；頁面寫 2026-12-07 至 2026-12-11 送達；頁面未顯示運費金額。": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價; 頁面寫 2026-12-07 至 2026-12-11 送達; 頁面未顯示運費金額。",
-   "2026-12-02 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）；門市自取免費。": "2026-12-02 live browser：RC 12x85g €15.95，價格不變，有貨; 2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）; 門市自取免費。",
-   "2026-12-02 live browser：RC 12x85g €16.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）。": "2026-12-02 live browser：RC 12x85g €16.95，價格不變，有貨; 2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）。",
-   "2026-12-02 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。": "2026-12-02 live browser：RC 12x85g €18.75，價格不變; first subscription order €16.88; still out of stock “Momenteel niet leverbaar”; free shipping €39。",
-   "2026-12-02 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。": "2026-12-02 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨; 頁面未見優惠截止日，Gemak 折扣未結束; free shipping €29。",
-   "2026-12-02 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。": "2026-12-02 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）; 免運 €40 起，未滿 €4.95; 自取免費。",
-   "2026-12-02 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日 Onbekende levertijd，今日「Snel weer leverbaar，Nu besteld, zaterdag in huis」（週六 2026-12-05 到貨），仍缺貨。": "2026-12-02 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變; 庫存變化：昨日 Onbekende levertijd，今日「Snel weer leverbaar，Nu besteld, zaterdag in huis」（週六 2026-12-05 到貨），仍缺貨。",
-   "2026-12-02 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。": "2026-12-02 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨; 黑五 -30% 今日仍有效。",
-   "2026-12-02 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。": "2026-12-02 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; free shipping €35。",
-   "2026-12-02 live browser：Tigerino 1x11L 一次價 €14.99（昨日 €11.99，+€3.00）、訂閱 €13.49（昨日 €10.79，+€2.70），-20% 優惠結束回到原價；有貨。": "2026-12-02 live browser：Tigerino 1x11L 一次價 €14.99（昨日 €11.99，+€3.00）、訂閱 €13.49（昨日 €10.79，+€2.70），-20% 優惠結束回到原價; 有貨。",
-   "2026-12-02 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19，+€8.70）、訂閱 €37.70（昨日 €29.87，+€7.83），大漲；頁面標示單買合計 €44.97、-6.85%。有貨，1-4 工作天。": "2026-12-02 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19，+€8.70）、訂閱 €37.70（昨日 €29.87，+€7.83），大漲; 頁面標示單買合計 €44.97、-6.85%。有貨，1-4 工作天。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨；今日仍無訂閱價顯示（僅一次價）。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨; 今日仍無訂閱價顯示（僅一次價）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, vrijdag in huis」（週五 2026-12-04）。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, vrijdag in huis」（週五 2026-12-04）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨; 今日頁面仍為交期未知（Onbekende levertijd）。",
-   "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨（Uitverkocht）；訂閱價 €4.18（-5%）仍顯示。": "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨（Uitverkocht）; 訂閱價 €4.18（-5%）仍顯示。",
-   "2026-12-02 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-02 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨; 單罐 1x70g €1.79。",
-   "2026-12-02 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-02 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨; 單罐 1x70g €1.79。",
-   "2026-12-02 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（Direct leverbaar）；metadata 的 €9.95 是 2 件以上每件價。": "2026-12-02 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（Direct leverbaar）; metadata 的 €9.95 是 2 件以上每件價。",
-   "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨; 10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。",
+   "2026-12-03 live browser：Catsan 1x18L €16.95／訂閱價對應最佳 €15.25，價格不變，有貨（Direct leverbaar）；免運 €39。": "2026-12-03 live browser：Catsan 1x18L €16.95／訂閱價對應最佳 €15.25，價格不變，有貨（Direct leverbaar）; free shipping €39。",
+   "2026-12-03 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。": "2026-12-03 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變; 庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。",
+   "2026-12-03 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格出入仍在（標題／網址 2x18L，頁內另有「Catsan Hygiëne Plus 2x20 liter €25,00」連結），續列 partly_verified 不進排名。": "2026-12-03 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）; 規格出入仍在（標題／網址 2x18L，頁內另有「Catsan Hygiëne Plus 2x20 liter €25,00」連結），續列 partly_verified 不進排名。",
+   "2026-12-03 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變，仍缺貨；到貨資訊變化：昨日「Snel weer leverbaar，Nu besteld, vrijdag in huis」，今日改為交期未知（Onbekende levertijd）。": "2026-12-03 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變，仍缺貨; 到貨資訊變化：昨日「Snel weer leverbaar，Nu besteld, vrijdag in huis」，今日改為交期未知（Onbekende levertijd）。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；單盒運費未核實。": "2026-12-03 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）; 單盒運費未核實。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨；庫存 36 件（與 12-02 相同，12-01 為 37 件）。": "2026-12-03 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨; 庫存 36 件（與 12-02 相同，12-01 為 37 件）。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨；Herhaalbestelling €28.45（-5%）今日目錄未顯示，未重核（沿用 2026-11-24 核實折扣率 × 今日標價 €29.95 推算）。": "2026-12-03 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨; Herhaalbestelling €28.45（-5%）今日目錄未顯示，未重核（沿用 2026-11-24 核實折扣率 × 今日標價 €29.95 推算）。",
+   "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨；運費未核實。": "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨; 運費未核實。",
+   "2026-12-03 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar；2 件以上 €49.95 數量價）。": "2026-12-03 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar; 2 件以上 €49.95 數量價）。",
+   "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨；變化：昨日 Gemak／-5% 優惠券價 €10.63，今日頁面未顯示 Gemak 選項，未重核，本 offer 最佳價不再沿用 €10.63，改以一次價／返現計。": "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨; 變化：昨日 Gemak／-5% 優惠券價 €10.63，今日頁面未顯示 Gemak 選項，未重核，本 offer 最佳價不再沿用 €10.63，改以一次價／返現計。",
+   "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14；頁面未顯示運費金額。": "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價; 送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14; 頁面未顯示運費金額。",
+   "2026-12-03 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠仍已結束（頁面無該標示）。": "2026-12-03 live browser：RC 12x85g €15.95，價格不變，有貨; 2+1 gratis 優惠仍已結束（頁面無該標示）。",
+   "2026-12-03 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。": "2026-12-03 live browser：RC 12x85g €18.75，價格不變; first subscription order €16.88; still out of stock “Momenteel niet leverbaar”; free shipping €39。",
+   "2026-12-03 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。": "2026-12-03 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨; 頁面未見優惠截止日，Gemak 折扣未結束; free shipping €29。",
+   "2026-12-03 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。": "2026-12-03 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）; 免運 €40 起，未滿 €4.95; 自取免費。",
+   "2026-12-03 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。": "2026-12-03 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變; 庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。",
+   "2026-12-03 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。": "2026-12-03 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨; 黑五 -30% 今日仍有效。",
+   "2026-12-03 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。": "2026-12-03 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; free shipping €35。",
+   "2026-12-03 live browser：Tigerino 1x11L 一次價 €14.99／訂閱 €13.49，價格不變，有貨；-20% 優惠已結束，維持原價。": "2026-12-03 live browser：Tigerino 1x11L 一次價 €14.99／訂閱 €13.49，價格不變，有貨; -20% 優惠已結束，維持原價。",
+   "2026-12-03 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19 漲後價不變）、訂閱 €37.70，價格不變，有貨；頁面標示單買合計 €44.97、-6.85%。": "2026-12-03 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19 漲後價不變）、訂閱 €37.70，價格不變，有貨; 頁面標示單買合計 €44.97、-6.85%。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨，Nu besteld, morgen in huis；今日仍無訂閱價顯示（僅一次價）。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨，Nu besteld, morgen in huis; 今日仍無訂閱價顯示（僅一次價）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, morgen in huis」（週五 2026-12-04）。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, morgen in huis」（週五 2026-12-04）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變；庫存變化：昨日有貨，今日改為交期未知（Onbekende levertijd，無 Op voorraad 顯示），按慣例記 out_of_stock。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變; 庫存變化：昨日有貨，今日改為交期未知（Onbekende levertijd，無 Op voorraad 顯示），按慣例記 out_of_stock。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨; 今日頁面仍為交期未知（Onbekende levertijd）。",
+   "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨；10–23 件 €3.95、24 件以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨; 10–23 件 €3.95、24 件以上 €3.79 為量購價，不計入單罐最佳價。",
+   "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨；訂閱價 €4.18（-5%）仍顯示。": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨; 訂閱價 €4.18（-5%）仍顯示。",
+   "2026-12-03 文字抓取：Cobalaplex 60 粒 €29.95（昨日 €28.95，+€1.00），漲價，有貨；評價數 17→19。": "2026-12-03 文字抓取：Cobalaplex 60 粒 €29.95（昨日 €28.95，+€1.00），漲價，有貨; 評價數 17→19。",
+   "2026-12-03 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-03 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨; 單罐 1x70g €1.79。",
+   "2026-12-03 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-03 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨; 單罐 1x70g €1.79。",
+   "2026-12-03 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（頁面顯示 €10,15；metadata 的 €9.95 是 2 件以上每件價）。": "2026-12-03 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（頁面顯示 €10,15; metadata 的 €9.95 是 2 件以上每件價）。",
+   "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨; 10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。",
    "20L 袋／10L 盒／6L 盒": "20L bag/10L box/6L box",
    "24x125g 擠壓袋 雞肉": "24x125g squeeze pouches chicken",
    "24x70g Prime Kitten 雞": "24x70g Prime Kitten chicken",
@@ -16807,7 +16916,7 @@
    "Ausland≤31.5kg€14.95，但國家清單僅列Deutschland；NL未確認": "abroad ≤31.5kg €14.95, but the country list only shows Germany; NL not confirmed",
    "B2C只見SK、B2B另CZ/HU；未見NL，不判全面不能寄": "B2C only shows SK; B2B also CZ/HU; NL not seen; not ruled out",
    "Bitiba MAC's 6x800g Kitten Kalf & Kippenharten €28.49：Abonnement 折扣按 11/03–11/07 實測 -6% 推算，今日未直接核實折扣率": "Bitiba MAC's 6x800g Kitten €28.49: subscription discount estimated at -6% from 11/03–11/07; not checked today",
-   "Black Friday -30%（原價 €20.69）；2026-12-02 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。": "Black Friday -30% (was €20.69); 2026-12-02 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; 免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。",
+   "Black Friday -30%（原價 €20.69）；2026-12-03 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。": "Black Friday -30% (was €20.69); 2026-12-03 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; 免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。",
    "Black Friday（建議價 €17.99）；2026-11-25 live browser：1x20L €15.29（€0.76/L，Black Friday 價，建議價 €17.99），有貨，與 2026-11-24 相同，無變化，仍為一次價最低；由 bol 銷售，另有 8 個合作夥伴。滿 €25 免運；20:00 前下單明日到貨。": "Black Friday（建議價 €17.99）; 2026-11-25 live browser：1x20L €15.29（€0.76/L，Black Friday 價，建議價 €17.99），有貨，與 2026-11-24 相同，無變化，仍為一次價最低; 由 bol 銷售，另有 8 個合作夥伴。滿 €25 免運; 20:00 前下單明日到貨。",
    "CashbackXL 返現 €0.84": "CashbackXL cashback €0.84",
    "CashbackXL 返現 €1.55": "CashbackXL cashback €1.55",
@@ -16871,6 +16980,7 @@
    "Vivapets（10/25 頁面 404）": "Vivapets (10/25 page 404)",
    "Voormijndier.nl／Fauna Diertotaal／AVO／dierenwinkel.com／Multibazar.be": "Voormijndier.nl/Fauna Diertotaal/AVO/dierenwinkel.com/Multibazar.be",
    "Woeffies & Friends、Paws and Belly：Mesitran Vet Soft 20g €10.50（只見於搜尋摘要）": "Woeffies & Friends, Paws and Belly: Mesitran Vet Soft 20g €10.50 (only seen in search snippets)",
+   "Woolsocks 返現 €0.12": "Woolsocks cashback €0.12",
    "Woolsocks 返現 €0.16": "Woolsocks cashback €0.16",
    "Woolsocks 返現 €0.73": "Woolsocks cashback €0.73",
    "Woolsocks 返現 €1.43": "Woolsocks cashback €1.43",
@@ -16933,7 +17043,7 @@
    "全齡配方（含幼貓）・6 種口味": "All life stages (incl. kittens) · 6 flavours",
    "動物用醫療級蜂蜜凝膠（非 Ointment 軟膏）": "Medical-grade honey gel for animals (not the Ointment)",
    "包": "pouch",
-   "原價 €22.75；2026-12-02 文字抓取：Catsan 20L €15.50，價格不變，有貨。": "was €22.75; 2026-12-02 文字抓取：Catsan 20L €15.50，價格不變，有貨。",
+   "原價 €22.75；2026-12-03 文字抓取：Catsan 20L €15.50，價格不變，有貨。": "was €22.75; 2026-12-03 文字抓取：Catsan 20L €15.50，價格不變，有貨。",
    "只剩 4 包": "only 4 left",
    "只見於 kieskeurig（€18.49＋運費 €7.19）": "only seen on kieskeurig (€18.49 + shipping €7.19)",
    "只讀到Península資訊，NL未核實": "only Spanish mainland info found; NL not verified",
@@ -16959,9 +17069,9 @@
    "幼貓主食罐": "Complete kitten food",
    "幼貓乾飼料・無穀": "Kitten dry food · grain-free",
    "幼貓飼料比價": "Kitten Food Prices",
-   "建議價 €10.69；2026-12-02 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。": "建議價 €10.69; 2026-12-02 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨; 規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。",
-   "建議價 €34.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "建議價 €34.95; 2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。",
-   "建議價 €89.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "建議價 €89.95; 2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。",
+   "建議價 €10.69；2026-12-03 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。": "建議價 €10.69; 2026-12-03 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨; 規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。",
+   "建議價 €34.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "建議價 €34.95; 2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。",
+   "建議價 €89.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "建議價 €89.95; 2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。",
    "抓取失敗商店": "shops that failed to fetch",
    "抓取失敗／未核實": "fetch failed / unverified",
    "持平歷史低價": "Matches record low",
@@ -17237,101 +17347,100 @@
    "2026-11-28：Barfus.lv Synbiotic D-C 仍未恢復上架；Barfus 單盒運費仍未核實；Agriservicebouwhuis.nl L-Mesitran 250g 運費仍未核實；Protexin 兩款返現仍未核實到可用返現；Milo 兩品項訂閱價今日店內目錄未顯示，未重核": "2026-11-28：Barfus.lv Synbiotic D-C 仍未恢復上架; Barfus 單盒運費仍未核實; Agriservicebouwhuis.nl L-Mesitran 250g 運費仍未核實; Protexin 兩款返現仍未核實到可用返現; Milo 兩品項訂閱價今日店內目錄未顯示，未重核",
    "2026-11-28：Medpets RC 12x85g 頁面仍顯示「Snel weer leverbaar」（可下單、週三到貨），非「Op voorraad」，明日留意是否轉為缺貨；Medpets ZIWI Steam-Dried 雞肉 800g 今日只顯示「Onbekende levertijd」，未顯示到貨日期": "2026-11-28：Medpets RC 12x85g 頁面仍顯示「Snel weer leverbaar」（可下單、週三到貨），非「Op voorraad」，明日留意是否轉為缺貨; Medpets ZIWI Steam-Dried 雞肉 800g 今日只顯示「Onbekende levertijd」，未顯示到貨日期",
    "2026-11-28：Medpets ZIWI Steam-Dried 牛 2.2kg Herhaal 價今日商品頁仍未顯示（昨日 €78.30），未能重核；最佳價暫以一次價 €83.30 計": "2026-11-28：Medpets ZIWI Steam-Dried 牛 2.2kg Herhaal 價今日商品頁仍未顯示（昨日 €78,30），未能重核; 最佳價暫以一次價 €83,30 計",
-   "2026-12-02 live browser：Catsan 11.5L €10.69（€0.93/L），價格不變，有貨。": "2026-12-02 live browser：Catsan 11.5L €10,69（€0,93/L），價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 11.5L €10.69，價格不變，有貨，仍僅 1 件。": "2026-12-02 live browser：Catsan 11.5L €10,69，價格不變，有貨，仍僅 1 件。",
-   "2026-12-02 live browser：Catsan 11.5L €11.50 一次價／訂閱 €10.80，價格不變，有貨。": "2026-12-02 live browser：Catsan 11.5L €11,50 一次價／訂閱 €10,80，價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 18L €16.95，價格不變，有貨（Direct leverbaar）；折扣價 €15.25 仍顯示。": "2026-12-02 live browser：Catsan 18L €16,95，價格不變，有貨（Direct leverbaar）; 折扣價 €15,25 仍顯示。",
-   "2026-12-02 live browser：Catsan 1x18L €15.49／訂閱 €14.56，價格不變，有貨。": "2026-12-02 live browser：Catsan 1x18L €15,49／訂閱 €14,56，價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 1x18L €15.99／Gemak €13.59，價格不變，有貨。": "2026-12-02 live browser：Catsan 1x18L €15,99／Gemak €13,59，價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。": "2026-12-02 live browser：Catsan 20L €17,60 一次價／Herhaal €16,55，價格不變; 庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。",
-   "2026-12-02 live browser：Catsan 20L €17.69（€0.88/L），價格不變，有貨。": "2026-12-02 live browser：Catsan 20L €17,69（€0,88/L），價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 20L €17.69，價格不變，有貨（5 件）。": "2026-12-02 live browser：Catsan 20L €17,69，價格不變，有貨（5 件）。",
-   "2026-12-02 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格不一致情形與昨日相同（標題寫 2x18L、頁內變體文字寫 2x20L、圖片為 20L）。": "2026-12-02 live browser：Catsan 2x18L €25,00，價格不變，有貨（Beschikbaar）; 規格不一致情形與昨日相同（標題寫 2x18L、頁內變體文字寫 2x20L、圖片為 20L）。",
-   "2026-12-02 live browser：Catsan 2x18L €29.49／訂閱 €27.72，價格不變，有貨。": "2026-12-02 live browser：Catsan 2x18L €29,49／訂閱 €27,72，價格不變，有貨。",
-   "2026-12-02 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。": "2026-12-02 live browser：Catsan 2x18L €30,49／Gemak €25,92，價格不變，有貨，仍為 Catsan 最佳價（€0,72/L）。",
-   "2026-12-02 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變；庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。": "2026-12-02 live browser：Catsan 2x20L €34,50 一次價／訂閱 €32,45，價格不變; 庫存變化：昨日有貨，今日「Snel weer leverbaar，Nu besteld, vrijdag in huis」（週五 2026-12-04 到貨）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €19.90，價格不變，仍缺貨（頁面「Replenishment in progress」、按鈕為 Pre-order）。": "2026-12-02 live browser：Cobalaplex 60 粒 €19,90，價格不變，仍缺貨（頁面「Replenishment in progress」、按鈕為 Pre-order）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；寄荷蘭單盒運費仍查不到（僅見歐洲通用 €9.00 通則，不作推算）。": "2026-12-02 live browser：Cobalaplex 60 粒 €23,20，價格不變，仍缺貨（Out of Stock）; 寄荷蘭單盒運費仍查不到（僅見歐洲通用 €9,00 通則，不作推算）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨（36 件，昨日 37 件）。": "2026-12-02 live browser：Cobalaplex 60 粒 €28,99，價格不變，有貨（36 件，昨日 37 件）。",
-   "2026-12-02 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨（Uitverkocht）；另見 Herhaalbestelling 訂閱價 €28.45（-5%）。": "2026-12-02 live browser：Cobalaplex 60 粒 €29,95，價格不變，仍缺貨（Uitverkocht）; 另見 Herhaalbestelling 訂閱價 €28,45（-5%）。",
-   "2026-12-02 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。": "2026-12-02 live browser：Ever Clean 10L €33,99 一次價／訂閱 €31,95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。",
-   "2026-12-02 live browser：Farmina Ocean 24x70g €48.00，價格不變，有貨（Levertijd 1-3 werkdagen）。": "2026-12-02 live browser：Farmina Ocean 24x70g €48,00，價格不變，有貨（Levertijd 1-3 werkdagen）。",
-   "2026-12-02 live browser：L-Mesitran 250g €42.50，價格不變，有貨（有 In winkelwagen 按鈕）；寄荷蘭運費頁面未顯示，仍查不到。": "2026-12-02 live browser：L-Mesitran 250g €42,50，價格不變，有貨（有 In winkelwagen 按鈕）; 寄荷蘭運費頁面未顯示，仍查不到。",
-   "2026-12-02 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar）；2 件以上每件 €49.95。": "2026-12-02 live browser：L-Mesitran 250g €50,95，價格不變，有貨（Direct leverbaar）; 2 件以上每件 €49,95。",
-   "2026-12-02 live browser：MAC's 800g 小牛＋雞心 €4.55，價格不變，有貨。": "2026-12-02 live browser：MAC's 800g 小牛＋雞心 €4,55，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 800g 火雞＋兔肉 €4.58，價格不變，有貨。": "2026-12-02 live browser：MAC's 800g 火雞＋兔肉 €4,58，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 800g 火雞／牛／鴨 €4.61，價格不變，有貨。": "2026-12-02 live browser：MAC's 800g 火雞／牛／鴨 €4,61，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11.19 一次價／訂閱 €10.52，價格不變，有貨。": "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11,19 一次價／訂閱 €10,52，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。": "2026-12-02 live browser：MAC's 小牛＋雞心 6x200g €11,19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。",
-   "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12.19 一次價／訂閱 €11.46，價格不變，有貨。": "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12,19 一次價／訂閱 €11,46，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12.19，價格不變，有貨。": "2026-12-02 live browser：MAC's 火雞＋兔肉 6x200g €12,19，價格不變，有貨。",
-   "2026-12-02 live browser：MAC's 火雞／牛／鴨 6x200g €12.19，價格不變，有貨。": "2026-12-02 live browser：MAC's 火雞／牛／鴨 6x200g €12,19，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 6x800g €28.99，價格不變，仍缺貨 Sold out。": "2026-12-02 live browser：MjAMjAM 6x800g €28,99，價格不變，仍缺貨 Sold out。",
-   "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13.29（昨日 €13.79，-€0.50）、訂閱 €12.49（昨日 €12.96，-€0.47），降價、回到 11-29 新低價；有貨。": "2026-12-02 live browser：MjAMjAM Mix 6x200g 一次價 €13,29（昨日 €13,79，-€0,50）、訂閱 €12,49（昨日 €12,96，-€0,47），降價、回到 11-29 新低價; 有貨。",
-   "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。": "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57,19 一次價／訂閱 €53,76，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57.49，價格不變，有貨。": "2026-12-02 live browser：MjAMjAM 小牛肉 24x200g €57,49，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 小牛肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。": "2026-12-02 live browser：MjAMjAM 小牛肉 6x200g €14,79 一次價／訂閱 €13,90，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 雞肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。": "2026-12-02 live browser：MjAMjAM 雞肉 24x200g €57,19 一次價／訂閱 €53,76，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。": "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14,79 一次價／訂閱 €13,90，價格不變，有貨。",
-   "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14.79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。": "2026-12-02 live browser：MjAMjAM 雞肉 6x200g €14,79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。",
-   "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；頁面寫 2026-12-07 至 2026-12-11 送達；頁面未顯示運費金額。": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €33,99（建議售價 €45,10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價; 頁面寫 2026-12-07 至 2026-12-11 送達; 頁面未顯示運費金額。",
-   "2026-12-02 live browser：ORIJEN Kitten 1.8kg €38.70 一次價／Herhaal €36.40，價格不變，有貨。": "2026-12-02 live browser：ORIJEN Kitten 1.8kg €38,70 一次價／Herhaal €36,40，價格不變，有貨。",
-   "2026-12-02 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨。": "2026-12-02 live browser：ORIJEN Regional Red 1.8kg €42,50 一次價／Herhaal €39,95，價格不變，有貨。",
-   "2026-12-02 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）；門市自取免費。": "2026-12-02 live browser：RC 12x85g €15,95，價格不變，有貨; 2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）; 門市自取免費。",
-   "2026-12-02 live browser：RC 12x85g €16.95，價格不變，有貨；2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）。": "2026-12-02 live browser：RC 12x85g €16,95，價格不變，有貨; 2+1 gratis 優惠已結束（今日頁面已無該標示，昨日 Actie geldig t/m 01-12-2026）。",
-   "2026-12-02 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。": "2026-12-02 live browser：RC 12x85g €18,75，價格不變; eerste abonnementsbestelling €16,88; nog steeds uitverkocht ‘Momenteel niet leverbaar’; gratis verzending €39。",
-   "2026-12-02 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。": "2026-12-02 live browser：RC 12x85g €19,79／Gemak -15% €16,82，價格不變，有貨; 頁面未見優惠截止日，Gemak 折扣未結束; gratis verzending €29。",
-   "2026-12-02 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。": "2026-12-02 live browser：RC 12x85g €19,99，價格不變，有貨（24 間門市）; 免運 €40 起，未滿 €4,95; 自取免費。",
-   "2026-12-02 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日 Onbekende levertijd，今日「Snel weer leverbaar，Nu besteld, zaterdag in huis」（週六 2026-12-05 到貨），仍缺貨。": "2026-12-02 live browser：RC 12x85g 一次價 €18,10／Herhaal €17,00，價格不變; 庫存變化：昨日 Onbekende levertijd，今日「Snel weer leverbaar，Nu besteld, zaterdag in huis」（週六 2026-12-05 到貨），仍缺貨。",
-   "2026-12-02 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。": "2026-12-02 live browser：RC 24x85g €28,39（原 €40,55，-30%），價格不變，有貨; 黑五 -30% 今日仍有效。",
-   "2026-12-02 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。": "2026-12-02 live browser：RC 48x85g €55,29（原 €78,99，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; gratis verzending €35。",
-   "2026-12-02 live browser：Synbiotic D-C 50 粒 €44.45 一次價／Herhaal €41.80，價格不變，仍缺貨（Onbekende levertijd）。": "2026-12-02 live browser：Synbiotic D-C 50 粒 €44,45 一次價／Herhaal €41,80，價格不變，仍缺貨（Onbekende levertijd）。",
-   "2026-12-02 live browser：Synbiotic D-C 50 粒 €58.99，價格不變，仍缺貨（頁面「Aanvulling bezig」補貨中）。": "2026-12-02 live browser：Synbiotic D-C 50 粒 €58,99，價格不變，仍缺貨（頁面「Aanvulling bezig」補貨中）。",
-   "2026-12-02 live browser：Tigerino 1x11L €15.49／Gemak -15% €13.17，價格不變，有貨。": "2026-12-02 live browser：Tigerino 1x11L €15,49／Gemak -15% €13,17，價格不變，有貨。",
-   "2026-12-02 live browser：Tigerino 1x11L 一次價 €14.99（昨日 €11.99，+€3.00）、訂閱 €13.49（昨日 €10.79，+€2.70），-20% 優惠結束回到原價；有貨。": "2026-12-02 live browser：Tigerino 1x11L 一次價 €14,99（昨日 €11,99，+€3,00）、訂閱 €13,49（昨日 €10,79，+€2,70），-20% 優惠結束回到原價; 有貨。",
-   "2026-12-02 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19，+€8.70）、訂閱 €37.70（昨日 €29.87，+€7.83），大漲；頁面標示單買合計 €44.97、-6.85%。有貨，1-4 工作天。": "2026-12-02 live browser：Tigerino 3x11L 一次價 €41,89（昨日 €33,19，+€8,70）、訂閱 €37,70（昨日 €29,87，+€7,83），大漲; 頁面標示單買合計 €44,97、-6.85%。有貨，1-4 工作天。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨；今日仍無訂閱價顯示（僅一次價）。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83,30，價格不變，有貨; 今日仍無訂閱價顯示（僅一次價）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, vrijdag in huis」（週五 2026-12-04）。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, vrijdag in huis」（週五 2026-12-04）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €32.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 牛肉 800g €32,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83,30／Herhaal €78,30，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨（Slechts 1 resterend op voorraad，僅剩 1 件）。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84,50，價格不變，有貨（Slechts 1 resterend op voorraad，僅剩 1 件）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €32.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 雞肉 800g €32,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83,30／Herhaal €78,30，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €29.95（建議價 €34.95），價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €29,95（建議價 €34,95），價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨; 今日頁面仍為交期未知（Onbekende levertijd）。",
-   "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €32.50，價格不變，有貨。": "2026-12-02 live browser：ZIWI Steam-Dried 魚肉 800g €32,50，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨。": "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4,25，價格不變，有貨。",
-   "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨（Uitverkocht）；訂閱價 €4.18（-5%）仍顯示。": "2026-12-02 live browser：ZIWI 濕罐雞肉 185g €4,40，價格不變，仍缺貨（Uitverkocht）; 訂閱價 €4,18（-5%）仍顯示。",
-   "2026-12-02 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。": "2026-12-02 文字抓取：Cobalaplex 60 粒 €18,79，價格不變，有貨（En stock）。",
-   "2026-12-02 文字抓取：Cobalaplex 60 粒 €28.95，價格不變，有貨。": "2026-12-02 文字抓取：Cobalaplex 60 粒 €28,95，價格不變，有貨。",
-   "2026-12-02 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-02 文字抓取：Farmina Ocean 24x70g €39,99（原 €42,96），價格不變，有貨; 單罐 1x70g €1,79。",
-   "2026-12-02 文字抓取：Farmina Ocean 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。": "2026-12-02 文字抓取：Farmina Ocean 70g €0,99（原 €1,65），價格不變，仍缺貨（Esaurito）。",
-   "2026-12-02 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-02 文字抓取：Farmina Prime 24x70g €39,99（原 €42,96），價格不變，有貨; 單罐 1x70g €1,79。",
-   "2026-12-02 文字抓取：Farmina Prime 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。": "2026-12-02 文字抓取：Farmina Prime 70g €0,99（原 €1,65），價格不變，仍缺貨（Esaurito）。",
-   "2026-12-02 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（Direct leverbaar）；metadata 的 €9.95 是 2 件以上每件價。": "2026-12-02 文字抓取：L-Mesitran 20g €10,15，價格不變，有貨（Direct leverbaar）; metadata 的 €9,95 是 2 件以上每件價。",
-   "2026-12-02 文字抓取：L-Mesitran 20g €10.75，價格不變，有貨。": "2026-12-02 文字抓取：L-Mesitran 20g €10,75，價格不變，有貨。",
-   "2026-12-02 文字抓取：L-Mesitran 20g €9.95，價格不變，有貨。": "2026-12-02 文字抓取：L-Mesitran 20g €9,95，價格不變，有貨。",
-   "2026-12-02 文字抓取：L-Mesitran 250g €51.95，價格不變，有貨。": "2026-12-02 文字抓取：L-Mesitran 250g €51,95，價格不變，有貨。",
-   "2026-12-02 文字抓取：L-Mesitran 60g €19.49，價格不變，有貨。": "2026-12-02 文字抓取：L-Mesitran 60g €19,49，價格不變，有貨。",
-   "2026-12-02 文字抓取：MjAMjAM 1x200g €2.25，價格不變，有貨（JSON-LD InStock）。": "2026-12-02 文字抓取：MjAMjAM 1x200g €2,25，價格不變，有貨（JSON-LD InStock）。",
-   "2026-12-02 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。": "2026-12-02 文字抓取：ORIJEN Fit & Trim 1.8kg €35,49，價格不變，有貨（JSON-LD 區間 €35,49–66,95）。",
-   "2026-12-02 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。": "2026-12-02 文字抓取：ORIJEN Guardian 8 1.8kg €35,95（原 €41,99），價格不變，有貨。",
-   "2026-12-02 文字抓取：ORIJEN Kitten 1.8kg €36.95（原 €40.49），價格不變，有貨。": "2026-12-02 文字抓取：ORIJEN Kitten 1.8kg €36,95（原 €40,49），價格不變，有貨。",
-   "2026-12-02 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。": "2026-12-02 文字抓取：ORIJEN Original 1.8kg €32,95，價格不變，有貨（JSON-LD 區間 €32,95–175,49，1.8kg 為低端）。",
-   "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。": "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €33,95（原 €40,49），價格不變，有貨。",
-   "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €36.25，價格不變，有貨（JSON-LD 區間 €36.25–76.47）。": "2026-12-02 文字抓取：ORIJEN Six Fish 1.8kg €36,25，價格不變，有貨（JSON-LD 區間 €36,25–76,47）。",
-   "2026-12-02 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。": "2026-12-02 文字抓取：ORIJEN Tundra 1.8kg €43,95（原 €49,99），價格不變，有貨。",
-   "2026-12-02 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。": "2026-12-02 文字抓取：Synbiotic D-C 50 粒 €39,95，價格不變，有貨。",
-   "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
-   "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "2026-12-02 文字抓取：ZIWI Steam-Dried 牛肉 800g €29,95（原 €34,95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29,95 與跨售價 €34,95→€29,95 核實）。",
-   "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83.50，價格不變，有貨（Op voorraad，免運）。": "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83,50，價格不變，有貨（Op voorraad，免運）。",
-   "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €32.50（JSON-LD 預設規格），價格不變，有貨。": "2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €32,50（JSON-LD 預設規格），價格不變，有貨。",
-   "2026-12-02 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "2026-12-02 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
-   "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-02 文字抓取：ZIWI 濕罐牛肉 185g €4,25（原 €4,40），價格不變，有貨; 10 罐以上 €3,95、24 罐以上 €3,79 為量購價，不計入單罐最佳價。",
+   "2026-12-03 live browser：Catsan 11.5L €11.50 一次價／訂閱 €10.80，價格不變，有貨，Nu besteld, morgen in huis。": "2026-12-03 live browser：Catsan 11.5L €11,50 一次價／訂閱 €10,80，價格不變，有貨，Nu besteld, morgen in huis。",
+   "2026-12-03 live browser：Catsan 1x11.5L €10.69，價格不變，有貨（1 op voorraad）。": "2026-12-03 live browser：Catsan 1x11.5L €10,69，價格不變，有貨（1 op voorraad）。",
+   "2026-12-03 live browser：Catsan 1x11.5L €10.69，價格不變，有貨（Op voorraad）。": "2026-12-03 live browser：Catsan 1x11.5L €10,69，價格不變，有貨（Op voorraad）。",
+   "2026-12-03 live browser：Catsan 1x18L €15.49／訂閱 €14.56，價格不變，有貨。": "2026-12-03 live browser：Catsan 1x18L €15,49／訂閱 €14,56，價格不變，有貨。",
+   "2026-12-03 live browser：Catsan 1x18L €15.99／Gemak €13.59，價格不變，有貨。": "2026-12-03 live browser：Catsan 1x18L €15,99／Gemak €13,59，價格不變，有貨。",
+   "2026-12-03 live browser：Catsan 1x18L €16.95／訂閱價對應最佳 €15.25，價格不變，有貨（Direct leverbaar）；免運 €39。": "2026-12-03 live browser：Catsan 1x18L €16,95／訂閱價對應最佳 €15,25，價格不變，有貨（Direct leverbaar）; gratis verzending €39。",
+   "2026-12-03 live browser：Catsan 1x20L €17.69，價格不變，有貨（5 op voorraad）。": "2026-12-03 live browser：Catsan 1x20L €17,69，價格不變，有貨（5 op voorraad）。",
+   "2026-12-03 live browser：Catsan 1x20L €17.69，價格不變，有貨（Op voorraad）。": "2026-12-03 live browser：Catsan 1x20L €17,69，價格不變，有貨（Op voorraad）。",
+   "2026-12-03 live browser：Catsan 20L €17.60 一次價／Herhaal €16.55，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。": "2026-12-03 live browser：Catsan 20L €17,60 一次價／Herhaal €16,55，價格不變; 庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。",
+   "2026-12-03 live browser：Catsan 2x18L €25.00，價格不變，有貨（Beschikbaar）；規格出入仍在（標題／網址 2x18L，頁內另有「Catsan Hygiëne Plus 2x20 liter €25,00」連結），續列 partly_verified 不進排名。": "2026-12-03 live browser：Catsan 2x18L €25,00，價格不變，有貨（Beschikbaar）; 規格出入仍在（標題／網址 2x18L，頁內另有「Catsan Hygiëne Plus 2x20 liter €25,00」連結），續列 partly_verified 不進排名。",
+   "2026-12-03 live browser：Catsan 2x18L €29.49／訂閱 €27.72，價格不變，有貨。": "2026-12-03 live browser：Catsan 2x18L €29,49／訂閱 €27,72，價格不變，有貨。",
+   "2026-12-03 live browser：Catsan 2x18L €30.49／Gemak €25.92，價格不變，有貨，仍為 Catsan 最佳價（€0.72/L）。": "2026-12-03 live browser：Catsan 2x18L €30,49／Gemak €25,92，價格不變，有貨，仍為 Catsan 最佳價（€0,72/L）。",
+   "2026-12-03 live browser：Catsan 2x20L €34.50 一次價／訂閱 €32.45，價格不變，仍缺貨；到貨資訊變化：昨日「Snel weer leverbaar，Nu besteld, vrijdag in huis」，今日改為交期未知（Onbekende levertijd）。": "2026-12-03 live browser：Catsan 2x20L €34,50 一次價／訂閱 €32,45，價格不變，仍缺貨; 到貨資訊變化：昨日「Snel weer leverbaar，Nu besteld, vrijdag in huis」，今日改為交期未知（Onbekende levertijd）。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €19.90，價格不變，仍缺貨（Replenishment in progress）。": "2026-12-03 live browser：Cobalaplex 60 粒 €19,90，價格不變，仍缺貨（Replenishment in progress）。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €23.20，價格不變，仍缺貨（Out of Stock）；單盒運費未核實。": "2026-12-03 live browser：Cobalaplex 60 粒 €23,20，價格不變，仍缺貨（Out of Stock）; 單盒運費未核實。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €28.99，價格不變，有貨；庫存 36 件（與 12-02 相同，12-01 為 37 件）。": "2026-12-03 live browser：Cobalaplex 60 粒 €28,99，價格不變，有貨; 庫存 36 件（與 12-02 相同，12-01 為 37 件）。",
+   "2026-12-03 live browser：Cobalaplex 60 粒 €29.95，價格不變，仍缺貨；Herhaalbestelling €28.45（-5%）今日目錄未顯示，未重核（沿用 2026-11-24 核實折扣率 × 今日標價 €29.95 推算）。": "2026-12-03 live browser：Cobalaplex 60 粒 €29,95，價格不變，仍缺貨; Herhaalbestelling €28,45（-5%）今日目錄未顯示，未重核（沿用 2026-11-24 核實折扣率 × 今日標價 €29,95 推算）。",
+   "2026-12-03 live browser：Ever Clean 10L €33.99 一次價／訂閱 €31.95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。": "2026-12-03 live browser：Ever Clean 10L €33,99 一次價／訂閱 €31,95，價格不變，有貨（頁面標題 Extra Strong Parfumvrij，料號 1346690 對照無誤）。",
+   "2026-12-03 live browser：Farmina Ocean 24x70g €48.00，價格不變，有貨（Levertijd 1–3 werkdagen）。": "2026-12-03 live browser：Farmina Ocean 24x70g €48,00，價格不變，有貨（Levertijd 1–3 werkdagen）。",
+   "2026-12-03 live browser：L-Mesitran 250g €42.50，價格不變，有貨；運費未核實。": "2026-12-03 live browser：L-Mesitran 250g €42,50，價格不變，有貨; 運費未核實。",
+   "2026-12-03 live browser：L-Mesitran 250g €50.95，價格不變，有貨（Direct leverbaar；2 件以上 €49.95 數量價）。": "2026-12-03 live browser：L-Mesitran 250g €50,95，價格不變，有貨（Direct leverbaar; 2 件以上 €49,95 數量價）。",
+   "2026-12-03 live browser：MAC's 1x800g 小牛＋雞心 €4.55，價格不變，有貨（Levertijd 1–3 werkdagen）。": "2026-12-03 live browser：MAC's 1x800g 小牛＋雞心 €4,55，價格不變，有貨（Levertijd 1–3 werkdagen）。",
+   "2026-12-03 live browser：MAC's 1x800g 火雞＋兔肉 €4.58，價格不變，有貨。": "2026-12-03 live browser：MAC's 1x800g 火雞＋兔肉 €4,58，價格不變，有貨。",
+   "2026-12-03 live browser：MAC's 1x800g 火雞／牛／鴨 €4.61，價格不變，有貨。": "2026-12-03 live browser：MAC's 1x800g 火雞／牛／鴨 €4,61，價格不變，有貨。",
+   "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19 一次價／訂閱 €10.52，價格不變，有貨。": "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11,19 一次價／訂閱 €10,52，價格不變，有貨。",
+   "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11.19，價格不變，有貨；變化：昨日 Gemak／-5% 優惠券價 €10.63，今日頁面未顯示 Gemak 選項，未重核，本 offer 最佳價不再沿用 €10.63，改以一次價／返現計。": "2026-12-03 live browser：MAC's 小牛＋雞心 6x200g €11,19，價格不變，有貨; 變化：昨日 Gemak／-5% 優惠券價 €10,63，今日頁面未顯示 Gemak 選項，未重核，本 offer 最佳價不再沿用 €10,63，改以一次價／返現計。",
+   "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12.19 一次價／訂閱 €11.46，價格不變，有貨。": "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12,19 一次價／訂閱 €11,46，價格不變，有貨。",
+   "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。": "2026-12-03 live browser：MAC's 火雞＋兔肉 6x200g €12,19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。",
+   "2026-12-03 live browser：MAC's 火雞／牛／鴨 6x200g €12.19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。": "2026-12-03 live browser：MAC's 火雞／牛／鴨 6x200g €12,19，價格不變，有貨（此商品頁未顯示 Gemak 選項）。",
+   "2026-12-03 live browser：MjAMjAM 6x800g €28.99，價格不變，仍缺貨 Sold out。": "2026-12-03 live browser：MjAMjAM 6x800g €28,99，價格不變，仍缺貨 Sold out。",
+   "2026-12-03 live browser：MjAMjAM Mix 6x200g 一次價 €13.29／訂閱 €12.49，價格不變，有貨。": "2026-12-03 live browser：MjAMjAM Mix 6x200g 一次價 €13,29／訂閱 €12,49，價格不變，有貨。",
+   "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。": "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57,19 一次價／訂閱 €53,76，價格不變，有貨。",
+   "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57.49，價格不變，有貨（此商品頁未顯示 Gemak 選項）。": "2026-12-03 live browser：MjAMjAM 小牛肉 24x200g €57,49，價格不變，有貨（此商品頁未顯示 Gemak 選項）。",
+   "2026-12-03 live browser：MjAMjAM 小牛肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。": "2026-12-03 live browser：MjAMjAM 小牛肉 6x200g €14,79 一次價／訂閱 €13,90，價格不變，有貨。",
+   "2026-12-03 live browser：MjAMjAM 雞肉 24x200g €57.19 一次價／訂閱 €53.76，價格不變，有貨。": "2026-12-03 live browser：MjAMjAM 雞肉 24x200g €57,19 一次價／訂閱 €53,76，價格不變，有貨。",
+   "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14.79 一次價／訂閱 €13.90，價格不變，有貨。": "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14,79 一次價／訂閱 €13,90，價格不變，有貨。",
+   "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14.79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。": "2026-12-03 live browser：MjAMjAM 雞肉 6x200g €14,79，價格不變，有貨（此商品頁未顯示 Gemak 選項，只有一次價）。",
+   "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33.99（建議售價 €45.10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價；送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14；頁面未顯示運費金額。": "2026-12-03 live browser：ORIJEN Kitten 1.8kg €33,99（建議售價 €45,10），價格不變，有貨，仍為 ORIJEN Kitten 最佳價; 送達區間由昨日 2026-12-07 至 2026-12-11 延後為 2026-12-08 至 2026-12-14; 頁面未顯示運費金額。",
+   "2026-12-03 live browser：ORIJEN Kitten 1.8kg 一次價 €37.90（昨日 €38.70，-€0.80）、Herhaal €35.65（昨日 €36.40，-€0.75），降價，有貨，Nu besteld, morgen in huis。": "2026-12-03 live browser：ORIJEN Kitten 1.8kg 一次價 €37,90（昨日 €38,70，-€0,80）、Herhaal €35,65（昨日 €36,40，-€0,75），降價，有貨，Nu besteld, morgen in huis。",
+   "2026-12-03 live browser：ORIJEN Regional Red 1.8kg €42.50 一次價／Herhaal €39.95，價格不變，有貨，Nu besteld, morgen in huis。": "2026-12-03 live browser：ORIJEN Regional Red 1.8kg €42,50 一次價／Herhaal €39,95，價格不變，有貨，Nu besteld, morgen in huis。",
+   "2026-12-03 live browser：RC 12x85g €15.95，價格不變，有貨；2+1 gratis 優惠仍已結束（頁面無該標示）。": "2026-12-03 live browser：RC 12x85g €15,95，價格不變，有貨; 2+1 gratis 優惠仍已結束（頁面無該標示）。",
+   "2026-12-03 live browser：RC 12x85g €18.75，價格不變；訂閱首單 €16.88；仍缺貨「Momenteel niet leverbaar」；免運 €39。": "2026-12-03 live browser：RC 12x85g €18,75，價格不變; eerste abonnementsbestelling €16,88; nog steeds uitverkocht ‘Momenteel niet leverbaar’; gratis verzending €39。",
+   "2026-12-03 live browser：RC 12x85g €19.79／Gemak -15% €16.82，價格不變，有貨；頁面未見優惠截止日，Gemak 折扣未結束；免運 €29。": "2026-12-03 live browser：RC 12x85g €19,79／Gemak -15% €16,82，價格不變，有貨; 頁面未見優惠截止日，Gemak 折扣未結束; gratis verzending €29。",
+   "2026-12-03 live browser：RC 12x85g €19.99，價格不變，有貨（24 間門市）；免運 €40 起，未滿 €4.95；自取免費。": "2026-12-03 live browser：RC 12x85g €19,99，價格不變，有貨（24 間門市）; 免運 €40 起，未滿 €4,95; 自取免費。",
+   "2026-12-03 live browser：RC 12x85g 一次價 €18.10／Herhaal €17.00，價格不變；庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。": "2026-12-03 live browser：RC 12x85g 一次價 €18,10／Herhaal €17,00，價格不變; 庫存變化：昨日缺貨，今日恢復有貨（Op voorraad），Nu besteld, morgen in huis（週五 2026-12-04 到貨）。",
+   "2026-12-03 live browser：RC 24x85g €28.39（原 €40.55，-30%），價格不變，有貨；黑五 -30% 今日仍有效。": "2026-12-03 live browser：RC 24x85g €28,39（原 €40,55，-30%），價格不變，有貨; 黑五 -30% 今日仍有效。",
+   "2026-12-03 live browser：RC 48x85g €55.29（原 €78.99，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。": "2026-12-03 live browser：RC 48x85g €55,29（原 €78,99，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; gratis verzending €35。",
+   "2026-12-03 live browser：Synbiotic D-C 50 粒 €44.45 一次價／Herhaal €41.80，價格不變，仍缺貨（Onbekende levertijd）。": "2026-12-03 live browser：Synbiotic D-C 50 粒 €44,45 一次價／Herhaal €41,80，價格不變，仍缺貨（Onbekende levertijd）。",
+   "2026-12-03 live browser：Synbiotic D-C 50 粒 €58.99，價格不變，仍缺貨（Aanvulling bezig）。": "2026-12-03 live browser：Synbiotic D-C 50 粒 €58,99，價格不變，仍缺貨（Aanvulling bezig）。",
+   "2026-12-03 live browser：Tigerino 1x11L €15.49／Gemak -15% €13.17，價格不變，有貨。": "2026-12-03 live browser：Tigerino 1x11L €15,49／Gemak -15% €13,17，價格不變，有貨。",
+   "2026-12-03 live browser：Tigerino 1x11L 一次價 €14.99／訂閱 €13.49，價格不變，有貨；-20% 優惠已結束，維持原價。": "2026-12-03 live browser：Tigerino 1x11L 一次價 €14,99／訂閱 €13,49，價格不變，有貨; -20% 優惠已結束，維持原價。",
+   "2026-12-03 live browser：Tigerino 3x11L 一次價 €41.89（昨日 €33.19 漲後價不變）、訂閱 €37.70，價格不變，有貨；頁面標示單買合計 €44.97、-6.85%。": "2026-12-03 live browser：Tigerino 3x11L 一次價 €41,89（昨日 €33,19 漲後價不變）、訂閱 €37,70，價格不變，有貨; 頁面標示單買合計 €44,97、-6.85%。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83.30，價格不變，有貨，Nu besteld, morgen in huis；今日仍無訂閱價顯示（僅一次價）。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €83,30，價格不變，有貨，Nu besteld, morgen in huis; 今日仍無訂閱價顯示（僅一次價）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84.50，價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 2.2kg €84,50，價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, morgen in huis」（週五 2026-12-04）。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, morgen in huis」（週五 2026-12-04）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €32.50，價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 牛肉 800g €32,50，價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83.30／Herhaal €78.30，價格不變；庫存變化：昨日有貨，今日改為交期未知（Onbekende levertijd，無 Op voorraad 顯示），按慣例記 out_of_stock。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €83,30／Herhaal €78,30，價格不變; 庫存變化：昨日有貨，今日改為交期未知（Onbekende levertijd，無 Op voorraad 顯示），按慣例記 out_of_stock。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84,50，價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84.50，價格不變，有貨（Op voorraad）。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 2.2kg €84,50，價格不變，有貨（Op voorraad）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨（Snel weer leverbaar）；頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨（Snel weer leverbaar）; 頁面寫「Nu besteld, 14-12-2026 in huis」，到貨日仍為 2026-12-14。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €32.50，價格不變，有貨（Op voorraad）。": "2026-12-03 live browser：ZIWI Steam-Dried 雞肉 800g €32,50，價格不變，有貨（Op voorraad）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83.30／Herhaal €78.30，價格不變，有貨，Nu besteld, morgen in huis。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €83,30／Herhaal €78,30，價格不變，有貨，Nu besteld, morgen in huis。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84.50，價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 2.2kg €84,50，價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €29.95（原 €34.95），價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €29,95（原 €34,95），價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €31.20／Herhaal €29.35，價格不變，仍缺貨；今日頁面仍為交期未知（Onbekende levertijd）。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €31,20／Herhaal €29,35，價格不變，仍缺貨; 今日頁面仍為交期未知（Onbekende levertijd）。",
+   "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €32.50，價格不變，有貨。": "2026-12-03 live browser：ZIWI Steam-Dried 魚肉 800g €32,50，價格不變，有貨。",
+   "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.25，價格不變，有貨；10–23 件 €3.95、24 件以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4,25，價格不變，有貨; 10–23 件 €3,95、24 件以上 €3,79 為量購價，不計入單罐最佳價。",
+   "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4.40，價格不變，仍缺貨；訂閱價 €4.18（-5%）仍顯示。": "2026-12-03 live browser：ZIWI 濕罐雞肉 185g €4,40，價格不變，仍缺貨; 訂閱價 €4,18（-5%）仍顯示。",
+   "2026-12-03 文字抓取：Cobalaplex 60 粒 €18.79，價格不變，有貨（En stock）。": "2026-12-03 文字抓取：Cobalaplex 60 粒 €18,79，價格不變，有貨（En stock）。",
+   "2026-12-03 文字抓取：Cobalaplex 60 粒 €29.95（昨日 €28.95，+€1.00），漲價，有貨；評價數 17→19。": "2026-12-03 文字抓取：Cobalaplex 60 粒 €29,95（昨日 €28,95，+€1,00），漲價，有貨; 評價數 17→19。",
+   "2026-12-03 文字抓取：Farmina Ocean 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-03 文字抓取：Farmina Ocean 24x70g €39,99（原 €42,96），價格不變，有貨; 單罐 1x70g €1,79。",
+   "2026-12-03 文字抓取：Farmina Ocean 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。": "2026-12-03 文字抓取：Farmina Ocean 70g €0,99（原 €1,65），價格不變，仍缺貨（Esaurito）。",
+   "2026-12-03 文字抓取：Farmina Prime 24x70g €39.99（原 €42.96），價格不變，有貨；單罐 1x70g €1.79。": "2026-12-03 文字抓取：Farmina Prime 24x70g €39,99（原 €42,96），價格不變，有貨; 單罐 1x70g €1,79。",
+   "2026-12-03 文字抓取：Farmina Prime 70g €0.99（原 €1.65），價格不變，仍缺貨（Esaurito）。": "2026-12-03 文字抓取：Farmina Prime 70g €0,99（原 €1,65），價格不變，仍缺貨（Esaurito）。",
+   "2026-12-03 文字抓取：L-Mesitran 20g €10.15，價格不變，有貨（頁面顯示 €10,15；metadata 的 €9.95 是 2 件以上每件價）。": "2026-12-03 文字抓取：L-Mesitran 20g €10,15，價格不變，有貨（頁面顯示 €10,15; metadata 的 €9,95 是 2 件以上每件價）。",
+   "2026-12-03 文字抓取：L-Mesitran 20g €10.75，價格不變，有貨。": "2026-12-03 文字抓取：L-Mesitran 20g €10,75，價格不變，有貨。",
+   "2026-12-03 文字抓取：L-Mesitran 20g €9.95，價格不變，有貨。": "2026-12-03 文字抓取：L-Mesitran 20g €9,95，價格不變，有貨。",
+   "2026-12-03 文字抓取：L-Mesitran 250g €51.95，價格不變，有貨。": "2026-12-03 文字抓取：L-Mesitran 250g €51,95，價格不變，有貨。",
+   "2026-12-03 文字抓取：L-Mesitran 60g €19.49，價格不變，有貨。": "2026-12-03 文字抓取：L-Mesitran 60g €19,49，價格不變，有貨。",
+   "2026-12-03 文字抓取：MjAMjAM 1x200g €2.25，價格不變，有貨（JSON-LD InStock）。": "2026-12-03 文字抓取：MjAMjAM 1x200g €2,25，價格不變，有貨（JSON-LD InStock）。",
+   "2026-12-03 文字抓取：ORIJEN Fit & Trim 1.8kg €35.49，價格不變，有貨（JSON-LD 區間 €35.49–66.95）。": "2026-12-03 文字抓取：ORIJEN Fit & Trim 1.8kg €35,49，價格不變，有貨（JSON-LD 區間 €35,49–66,95）。",
+   "2026-12-03 文字抓取：ORIJEN Guardian 8 1.8kg €35.95（原 €41.99），價格不變，有貨。": "2026-12-03 文字抓取：ORIJEN Guardian 8 1.8kg €35,95（原 €41,99），價格不變，有貨。",
+   "2026-12-03 文字抓取：ORIJEN Kitten 1.8kg €36.95（原 €40.49），價格不變，有貨。": "2026-12-03 文字抓取：ORIJEN Kitten 1.8kg €36,95（原 €40,49），價格不變，有貨。",
+   "2026-12-03 文字抓取：ORIJEN Original 1.8kg €32.95，價格不變，有貨（JSON-LD 區間 €32.95–175.49，1.8kg 為低端）。": "2026-12-03 文字抓取：ORIJEN Original 1.8kg €32,95，價格不變，有貨（JSON-LD 區間 €32,95–175,49，1.8kg 為低端）。",
+   "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €33.95（原 €40.49），價格不變，有貨。": "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €33,95（原 €40,49），價格不變，有貨。",
+   "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €36.25，價格不變，有貨（JSON-LD 區間 €36.25–76.47）。": "2026-12-03 文字抓取：ORIJEN Six Fish 1.8kg €36,25，價格不變，有貨（JSON-LD 區間 €36,25–76,47）。",
+   "2026-12-03 文字抓取：ORIJEN Tundra 1.8kg €43.95（原 €49.99），價格不變，有貨。": "2026-12-03 文字抓取：ORIJEN Tundra 1.8kg €43,95（原 €49,99），價格不變，有貨。",
+   "2026-12-03 文字抓取：Synbiotic D-C 50 粒 €39.95，價格不變，有貨。": "2026-12-03 文字抓取：Synbiotic D-C 50 粒 €39,95，價格不變，有貨。",
+   "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
+   "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "2026-12-03 文字抓取：ZIWI Steam-Dried 牛肉 800g €29,95（原 €34,95），價格不變，有貨（購物車合計 €29,95 與跨售價 €34,95→€29,95 核實）。",
+   "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83.50，價格不變，有貨（Op voorraad，免運）。": "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €83,50，價格不變，有貨（Op voorraad，免運）。",
+   "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €32.50（JSON-LD 預設規格），價格不變，有貨。": "2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €32,50（JSON-LD 預設規格），價格不變，有貨。",
+   "2026-12-03 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "2026-12-03 文字抓取：ZIWI Steam-Dried 魚肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
+   "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4.25（原 €4.40），價格不變，有貨；10 罐以上 €3.95、24 罐以上 €3.79 為量購價，不計入單罐最佳價。": "2026-12-03 文字抓取：ZIWI 濕罐牛肉 185g €4,25（原 €4,40），價格不變，有貨; 10 罐以上 €3,95、24 罐以上 €3,79 為量購價，不計入單罐最佳價。",
    "20L 袋／10L 盒／6L 盒": "20L zak/10L doos/6L doos",
    "24x125g 擠壓袋 雞肉": "24x125g knijpzakjes kip",
    "24x70g Prime Kitten 雞": "24x70g Prime Kitten kip",
@@ -17374,7 +17483,7 @@
    "B2C只見SK、B2B另CZ/HU；未見NL，不判全面不能寄": "B2C toont alleen SK; B2B ook CZ/HU; NL niet gezien; niet uitgesloten",
    "Barfus.lv Synbiotic D-C 缺貨，最佳價改為 Milo €39.95": "Barfus.lv Synbiotic D-C 缺貨，最佳價改為 Milo €39,95",
    "Bitiba MAC's 6x800g Kitten Kalf & Kippenharten €28.49：Abonnement 折扣按 11/03–11/07 實測 -6% 推算，今日未直接核實折扣率": "Bitiba MAC's 6x800g Kitten €28,49: abonnementskorting geschat op -6% o.b.v. 03-11–07-11; vandaag niet gecontroleerd",
-   "Black Friday -30%（原價 €20.69）；2026-12-02 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。": "Black Friday -30% (was €20,69); 2026-12-02 live browser：RC 12x85g €14,48（原 €20,69，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; 免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。",
+   "Black Friday -30%（原價 €20.69）；2026-12-03 live browser：RC 12x85g €14.48（原 €20.69，-30%），價格不變，有貨；黑五 -30% 今日仍有效；免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。": "Black Friday -30% (was €20,69); 2026-12-03 live browser：RC 12x85g €14,48（原 €20,69，-30%），價格不變，有貨; 黑五 -30% 今日仍有效; 免運 €35。初開遇 Cloudflare 檢查，換環境後清除並核實。",
    "Black Friday（建議價 €17.99）；2026-11-25 live browser：1x20L €15.29（€0.76/L，Black Friday 價，建議價 €17.99），有貨，與 2026-11-24 相同，無變化，仍為一次價最低；由 bol 銷售，另有 8 個合作夥伴。滿 €25 免運；20:00 前下單明日到貨。": "Black Friday（建議價 €17,99）; 2026-11-25 live browser：1x20L €15,29（€0,76/L，Black Friday 價，建議價 €17,99），有貨，與 2026-11-24 相同，無變化，仍為一次價最低; 由 bol 銷售，另有 8 個合作夥伴。滿 €25 免運; 20:00 前下單明日到貨。",
    "CashbackXL 返現 €0.84": "CashbackXL cashback €0,84",
    "CashbackXL 返現 €1.55": "CashbackXL cashback €1,55",
@@ -17452,6 +17561,7 @@
    "Vivapets（10/25 頁面 404）": "Vivapets (10/25 pagina 404)",
    "Voormijndier.nl／Fauna Diertotaal／AVO／dierenwinkel.com／Multibazar.be": "Voormijndier.nl/Fauna Diertotaal/AVO/dierenwinkel.com/Multibazar.be",
    "Woeffies & Friends、Paws and Belly：Mesitran Vet Soft 20g €10.50（只見於搜尋摘要）": "Woeffies & Friends, Paws and Belly: Mesitran Vet Soft 20g €10,50 (alleen gezien in zoekfragmenten)",
+   "Woolsocks 返現 €0.12": "Woolsocks cashback €0,12",
    "Woolsocks 返現 €0.16": "Woolsocks cashback €0,16",
    "Woolsocks 返現 €0.73": "Woolsocks cashback €0,73",
    "Woolsocks 返現 €1.43": "Woolsocks cashback €1,43",
@@ -17519,7 +17629,7 @@
    "全齡配方（含幼貓）・6 種口味": "Voor alle levensfasen (incl. kittens) · 6 smaken",
    "動物用醫療級蜂蜜凝膠（非 Ointment 軟膏）": "Medische honinggel voor dieren (niet de Ointment-zalf)",
    "包": "zakje",
-   "原價 €22.75；2026-12-02 文字抓取：Catsan 20L €15.50，價格不變，有貨。": "was €22,75; 2026-12-02 文字抓取：Catsan 20L €15,50，價格不變，有貨。",
+   "原價 €22.75；2026-12-03 文字抓取：Catsan 20L €15.50，價格不變，有貨。": "was €22,75; 2026-12-03 文字抓取：Catsan 20L €15,50，價格不變，有貨。",
    "只剩 4 包": "nog maar 4 op voorraad",
    "只見於 kieskeurig（€18.49＋運費 €7.19）": "alleen gezien op kieskeurig (€18,49 + verzending €7,19)",
    "只讀到Península資訊，NL未核實": "alleen info voor Spaans vasteland; NL niet geverifieerd",
@@ -17545,9 +17655,9 @@
    "幼貓主食罐": "Volledig kittenvoer",
    "幼貓乾飼料・無穀": "Kittendroogvoer · graanvrij",
    "幼貓飼料比價": "Prijzen kittenvoer",
-   "建議價 €10.69；2026-12-02 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。": "建議價 €10,69; 2026-12-02 文字抓取：Catsan 11.5L €9,99（原 €10,69），價格不變，有貨; 規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。",
-   "建議價 €34.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "建議價 €34,95; 2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 800g €29,95（原 €34,95），價格不變，有貨（頁面主價區塊未渲染，以購物車合計 €29,95 與跨售價 €34,95→€29,95 核實）。",
-   "建議價 €89.95；2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "建議價 €89,95; 2026-12-02 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
+   "建議價 €10.69；2026-12-03 文字抓取：Catsan 11.5L €9.99（原 €10.69），價格不變，有貨；規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。": "建議價 €10,69; 2026-12-03 文字抓取：Catsan 11.5L €9,99（原 €10,69），價格不變，有貨; 規格出入未解（標題 11.5L、內文 Inhoud: 10 liter），續列 partly_verified 不進排名。",
+   "建議價 €34.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €29.95（原 €34.95），價格不變，有貨（購物車合計 €29.95 與跨售價 €34.95→€29.95 核實）。": "建議價 €34,95; 2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 800g €29,95（原 €34,95），價格不變，有貨（購物車合計 €29,95 與跨售價 €34,95→€29,95 核實）。",
+   "建議價 €89.95；2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79.95（原 €89.95），價格不變，有貨。": "建議價 €89,95; 2026-12-03 文字抓取：ZIWI Steam-Dried 雞肉 2.2kg €79,95（原 €89,95），價格不變，有貨。",
    "抓取失敗商店": "winkels die niet opgehaald konden worden",
    "抓取失敗／未核實": "ophalen mislukt / niet geverifieerd",
    "持平歷史低價": "Gelijk aan laagste prijs ooit",
