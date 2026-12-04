@@ -159,11 +159,11 @@ export default function CatLayer() {
 
   const base = import.meta.env.BASE_URL;
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
       <div
         ref={headRef}
-        className="absolute left-0 top-16 w-14 sm:top-20 sm:w-24 lg:w-[140px]"
-        style={{ transformOrigin: "30% 20%" }}
+        className="absolute left-0 top-0 w-[30vw] min-w-[180px]"
+        style={{ transformOrigin: "0% 0%" }}
       >
         <svg viewBox="0 0 388 378" className="block h-auto w-full overflow-visible">
           <image href={`${base}cat-head.png`} width="388" height="378" />
@@ -194,7 +194,7 @@ export default function CatLayer() {
         ref={tailRef}
         src={`${base}cat-tail.png`}
         alt=""
-        className="absolute bottom-16 right-0 hidden h-auto w-[42%] max-w-[560px] sm:block"
+        className="absolute bottom-4 right-0 h-auto w-[60%] min-w-[400px] max-w-[840px]"
         style={{ aspectRatio: "890 / 189", transformOrigin: "100% 100%" }}
       />
     </div>
