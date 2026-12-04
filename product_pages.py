@@ -193,6 +193,45 @@ def fixed(zh, en, nl):
     return f'<span data-zh="{esc(zh)}" data-en="{esc(en)}" data-nl="{esc(nl)}">{esc(zh)}</span>'
 
 
+_EN_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+_NL_MONTHS = (
+    "januari", "februari", "maart", "april", "mei", "juni",
+    "juli", "augustus", "september", "oktober", "november", "december",
+)
+
+
+def _parse_ymd(value):
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", (value or "").strip())
+    if not match:
+        return None
+    year, month, day = (int(match.group(i)) for i in range(1, 4))
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        return None
+    return year, month, day
+
+
+def localized_data_date(site):
+    """資料日期依語言顯示。中文維持「2026年12月4日」；英文「4 December 2026」；荷蘭文「4 december 2026」。"""
+    parts = _parse_ymd(site.get("updated"))
+    zh = (site.get("updated_zh") or "").strip()
+    if parts is None:
+        parsed = re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", zh)
+        if parsed:
+            year, month, day = (int(parsed.group(i)) for i in range(1, 4))
+            if 1 <= month <= 12 and 1 <= day <= 31:
+                parts = (year, month, day)
+    if parts is None:
+        return esc(zh or site.get("updated") or "")
+    year, month, day = parts
+    zh_text = zh or f"{year}年{month}月{day}日"
+    en = f"{day} {_EN_MONTHS[month - 1]} {year}"
+    nl = f"{day} {_NL_MONTHS[month - 1]} {year}"
+    return fixed(zh_text, en, nl)
+
+
 def money(value, base):
     if value is None:
         return "—"
@@ -471,7 +510,7 @@ def page_html(site, product, previous, nxt):
         prev_link = f"<a href='../{esc(previous['id'])}/'>← {esc(previous.get('brand', ''))} {esc(previous.get('name', ''))}</a>"
     if nxt:
         next_link = f"<a href='../{esc(nxt['id'])}/'>{esc(nxt.get('brand', ''))} {esc(nxt.get('name', ''))} →</a>"
-    updated = site.get("updated_zh") or site.get("updated") or ""
+    updated = localized_data_date(site)
     return f"""<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -498,8 +537,10 @@ h1 {{ font-size: 1.45rem; margin: 0; }}
 .val {{ font-size: 2rem; font-weight: 800; margin: 4px 0; }}
 .val small {{ font-size: 1rem; font-weight: 600; color: #59413c; }}
 .buy, .go {{ display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }}
+.go {{ white-space: nowrap; width: max-content; min-width: 5.5rem; flex: none; justify-content: center; }}
 .tag {{ display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }}
-.crumbs, .sub {{ color: #59413c; font-size: .92rem; }}
+.crumbs {{ color: #fffdf9; font-size: .92rem; }}
+.sub {{ color: #59413c; font-size: .92rem; }}
 .wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; }}
 th, td {{ text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #efe7df; font-size: .92rem; }}
 th {{ font-size: .78rem; color: #59413c; }}
@@ -510,6 +551,10 @@ tr.win td:first-child {{ font-weight: 800; }}
 .foot a {{ color: white; }}
 .nav {{ display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }}
 .nav a {{ color: white; }}
+.shop-scroll {{ overflow-x: auto; }}
+@media (min-width: 721px) {{
+  table.shops td:last-child {{ width: 1%; white-space: nowrap; }}
+}}
 @media (max-width: 720px) {{
   .head {{ grid-template-columns: 72px 1fr; }}
   table.shops {{ display: block; width: 100%; }}
@@ -544,7 +589,7 @@ tr.win td:first-child {{ font-weight: 800; }}
     </div>
   </div>
   <div class="hero">{hero}</div>
-  <p class="sub">{fixed("查價日期", "Checked", "Gecontroleerd")} {esc(product.get("date") or site.get("updated") or "")} · {fixed("資料日期", "Data date", "Datum")} {esc(updated)}</p>
+  <p class="sub">{fixed("查價日期", "Checked", "Gecontroleerd")} {esc(product.get("date") or site.get("updated") or "")} · {fixed("資料日期", "Data date", "Datum")} {updated}</p>
 </article>
 <section class="card">
   <h2>{fixed("價格歷史", "Price history", "Prijsverloop")}</h2>
@@ -554,14 +599,14 @@ tr.win td:first-child {{ font-weight: 800; }}
 </section>
 <section class="card" style="padding:0">
   <h2 style="padding:16px 16px 0">{fixed("店家（已核實可寄荷蘭的排前面，其餘標明原因）", "Shops (verified Netherlands offers first; others say why they are not)", "Winkels (geverifieerd voor Nederland eerst; de rest zegt waarom niet)")}</h2>
-  <table class="shops">
+  <div class="shop-scroll"><table class="shops">
     <thead><tr>
       <th>#</th><th>{fixed("店家", "Shop", "Winkel")}</th><th>{fixed("規格", "Pack", "Verpakking")}</th>
       <th>{fixed("計價", "Basis", "Basis")}</th><th>{fixed("總價", "Total", "Totaal")}</th>
       <th>{fixed(*unit_phrase(base))}</th><th>{fixed("條件", "Conditions", "Voorwaarden")}</th><th></th>
     </tr></thead>
     <tbody>{offer_rows(site, product)}</tbody>
-  </table>
+  </table></div>
 </section>
 <nav class="nav">{prev_link}{next_link}</nav>
 <footer class="foot">
