@@ -38,6 +38,37 @@ cd app && npm ci && npm run build && npm run preview
 - 新版畫面上還留著排序（每單位最便宜、降價最多、最近更新），記在 `catfood.view.v1`。舊版那套品牌／年齡／勾選篩選沒有整份搬過來。年齡仍會寫進資料（config 的 `age` 優先），只是這一版畫面上沒有年齡篩選。
 - `assets/products/`：商品圖（自行託管，不外連）。新增商品時放一張 480×480 webp 並在 config 指定。線上用的是 `docs/assets/products/`。
 - `shoot.py`：headless Chrome 截圖檢查（390×844、1280×800）。Playwright 互動測試（分頁、篩選、排序、重新整理後保留）見 /workspace/shoot_filters.py（不在 repo 裡，斷言依當天資料寫死）。
+- `affiliate.config.json`：商店外連的分潤改寫。商品內頁（`affiliate_links.py`）和首頁（`app/src/affiliate.js`）讀同一份。用法見下面一節。
+
+## 聯盟連結（`affiliate.config.json`）
+
+商店外連只認 repo 根目錄這一份設定。沒有寫進去的網域，連結維持原網址。`web/app.js` 是舊版對照，不再產生線上頁面，也不再放分潤代碼。
+
+核准了新的聯盟代碼之後，在 `shops` 加一筆。網域不要帶 `www.`。三種寫法：
+
+查詢參數。現在的 Amazon 就是這種，`amazon.nl`、`amazon.de`、`amazon.com` 已經填好，不要改值：
+
+```json
+"某店網域": { "type": "query", "params": { "tag": "核准後的代碼" } }
+```
+
+Awin（Medpets、zooplus、bitiba）。`mid` 是商家編號，`affid` 是我們的發佈商編號。`affid` 留空或 `null` 時，這筆等於沒設定，連結維持原網址。`medpets.nl`（mid `81519`）和 zooplus 荷蘭／比利時（`zooplus.nl`、`zooplus.be`，mid `8139`）已經留了空白範例，把 `affid` 填上即可。bitiba 要等拿到 mid 再加一筆，不要自己編編號。
+
+```json
+"medpets.nl": { "type": "awin", "mid": "81519", "affid": "核准後的 affid" }
+```
+
+套好之後的網址是 `https://www.awin1.com/cread.php?awinmid={mid}&awinaffid={affid}&ued={編碼後的原網址}`。
+
+通用樣板，給 TradeTracker（Brekz）、Daisycon、bol 用。`{url}` 是原網址，`{encoded_url}` 是編碼後的原網址。樣板裡至少要有其中一個，否則維持原網址。
+
+```json
+"brekz.nl": { "type": "template", "template": "https://example.invalid/click?u={encoded_url}" }
+```
+
+不要自己編 Amazon 西班牙、法國、義大利站的 tag，也不要填還沒核准的代碼。改完設定再跑 `python3 build.py --source data` 和 `cd app && npm run build`。
+
+自動建置（`.github/workflows/build-cat-site.yml`）目前的觸發清單沒有 `affiliate.config.json`。這次沒有改那個流程檔。之後若只改這份設定、沒有一起改到清單裡的檔，推上去不會自動重建，要在 GitHub 手動跑「Build cat food site」。
 
 ## 舊的整包提交方式已停用
 
