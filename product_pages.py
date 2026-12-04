@@ -55,6 +55,9 @@ LANG_JS = r"""
     document.querySelectorAll("[data-label-zh]").forEach(function (el) {
       el.setAttribute("data-label", el.getAttribute("data-label-" + lang) || el.getAttribute("data-label-zh") || "");
     });
+    document.querySelectorAll("[data-title-zh]").forEach(function (el) {
+      el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");
@@ -379,6 +382,39 @@ def history_table(site, product):
     )
 
 
+def invite_url(site, portal):
+    """返現標籤對到 cashback_invites 的邀請連結。名稱要完全一致，沒有就不另編網址。"""
+    name = (portal or "").strip()
+    if not name:
+        return ""
+    for item in site.get("cashback_invites") or []:
+        if (item.get("name") or "").strip() != name:
+            continue
+        url = (item.get("url") or "").strip()
+        if url:
+            return url
+    return ""
+
+
+def cash_tag_html(site, tag):
+    text = tag.get("t")
+    if not text:
+        return ""
+    body = phrase(site, text)
+    url = invite_url(site, tag.get("p")) if tag.get("k") == "cash" else ""
+    if not url:
+        return body
+    portal = (tag.get("p") or "").strip()
+    zh = f"經由站長邀請連結註冊 {portal}（另開新視窗）"
+    en = f"Sign up for {portal} with the site owner's invite link (opens in a new window)"
+    nl = f"Meld je aan bij {portal} via de uitnodigingslink van de beheerder (opent in nieuw venster)"
+    return (
+        "<a class='cash' href='" + esc(url) + "' target='_blank' rel='" + SHOP_REL + "'"
+        + f' title="{esc(zh)}" data-title-zh="{esc(zh)}" data-title-en="{esc(en)}" data-title-nl="{esc(nl)}">'
+        + body + "</a>"
+    )
+
+
 def offer_rows(site, product):
     base = product.get("base")
     rows = []
@@ -393,8 +429,9 @@ def offer_rows(site, product):
             status += " · " + esc(offer.get("date"))
         bits = []
         for tag in offer.get("tags") or []:
-            if tag.get("t"):
-                bits.append(phrase(site, tag["t"]))
+            bit = cash_tag_html(site, tag)
+            if bit:
+                bits.append(bit)
         if offer.get("autoship"):
             bits.insert(0, fixed("定期配送價", "Subscription price", "Abonnementsprijs"))
         if offer.get("one_time_pb") is not None:
@@ -539,6 +576,8 @@ h1 {{ font-size: 1.45rem; margin: 0; }}
 .buy, .go {{ display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }}
 .go {{ white-space: nowrap; width: max-content; min-width: 5.5rem; flex: none; justify-content: center; }}
 .tag {{ display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }}
+a.cash {{ color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }}
+a.cash:hover {{ color: #cf442e; }}
 .crumbs {{ color: #fffdf9; font-size: .92rem; }}
 .sub {{ color: #59413c; font-size: .92rem; }}
 .wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; }}

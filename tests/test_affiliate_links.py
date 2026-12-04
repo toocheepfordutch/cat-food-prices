@@ -183,6 +183,73 @@ class AffiliateLinkTests(unittest.TestCase):
         self.assertIn("https://www.bol.com/nl/p/123?x=1", html)
         self.assertNotIn("noopener nofollow'", html)
 
+    def test_cashback_tag_uses_invite_and_sponsored_rel(self):
+        import re
+
+        from product_pages import offer_rows
+
+        woolsocks = "https://woolsocks.page.link/qs53"
+        cashbackxl = "https://www.cashbackxl.nl?share=yhes-62a4a407"
+        site = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
+        invites = {
+            (item.get("name") or "").strip(): (item.get("url") or "").strip()
+            for item in site.get("cashback_invites") or []
+        }
+        self.assertEqual(invites.get("Woolsocks"), woolsocks)
+        self.assertEqual(invites.get("CashbackXL"), cashbackxl)
+        linked = 0
+        for product in site.get("products") or []:
+            html = offer_rows(site, product)
+            anchors = re.findall(r"<a class='cash' href='([^']*)' target='_blank' rel='([^']*)'", html)
+            for href, rel in anchors:
+                self.assertIn(href, invites.values())
+                self.assertIn("sponsored", rel)
+                self.assertIn("noopener", rel)
+                self.assertNotIn("awin1.com", href)
+            for offer in product.get("offers") or []:
+                for tag in offer.get("tags") or []:
+                    if tag.get("k") != "cash" or not tag.get("t"):
+                        continue
+                    url = invites.get((tag.get("p") or "").strip())
+                    if url:
+                        linked += 1
+                        self.assertIn(f"href='{url}'", html)
+                        self.assertIn(tag["t"], html)
+                    else:
+                        self.assertNotIn(f">{tag['t']}</span></a>", html)
+        self.assertGreater(linked, 0)
+        sample = {
+            "i18n": {"en": {}, "nl": {}},
+            "cashback_invites": [{"name": "Woolsocks", "url": woolsocks, "note": ""}],
+        }
+        product = {
+            "base": "100g",
+            "offers": [{
+                "shop": "Zooplus",
+                "url": "https://www.zooplus.nl/shop/cats",
+                "in_stock": True,
+                "verified": True,
+                "status": "verified",
+                "variant": "1x85g",
+                "basis": "含返現",
+                "price": 1,
+                "pb": 1,
+                "tags": [
+                    {"k": "cash", "p": "Woolsocks", "t": "Woolsocks 返現 €0.12"},
+                    {"k": "cash", "p": "YesCashback", "t": "YesCashback 返現 €1.00"},
+                ],
+                "conditions": [],
+            }],
+        }
+        html = offer_rows(sample, product)
+        cash_links = re.findall(r"<a class='cash'[\s\S]*?</a>", html)
+        self.assertEqual(len(cash_links), 1)
+        self.assertIn(woolsocks, cash_links[0])
+        self.assertIn("target='_blank'", cash_links[0])
+        self.assertIn("sponsored", cash_links[0])
+        self.assertIn("YesCashback 返現 €1.00", html)
+        self.assertNotIn("YesCashback", cash_links[0])
+
     def test_product_page_source_has_no_hardcoded_shop_rel(self):
         text = (ROOT / "product_pages.py").read_text(encoding="utf-8")
         self.assertNotIn("noopener nofollow", text)
