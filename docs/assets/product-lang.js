@@ -37,6 +37,9 @@
     document.querySelectorAll("[data-label-zh]").forEach(function (el) {
       el.setAttribute("data-label", el.getAttribute("data-label-" + lang) || el.getAttribute("data-label-zh") || "");
     });
+    document.querySelectorAll("[data-title-zh]").forEach(function (el) {
+      el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");
