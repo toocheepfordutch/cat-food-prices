@@ -14,6 +14,7 @@ import {
   eur,
   firstOrderLabel,
   historyGap,
+  levelIsFlat,
   levelPosition,
   makeT,
   makeTr,
@@ -174,6 +175,14 @@ function CashTag({ tag, href, t, tr }) {
 }
 
 function LevelBar({ level, base, t, lang }) {
+  if (levelIsFlat(level)) {
+    return (
+      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="inline-flex items-center rounded-full bg-cream px-2 py-0.5 text-[11px] font-semibold text-bark">{t("lv_stable")}</span>
+        <span className="text-[11px] text-bark">{t("lv_n", level.n)}</span>
+      </div>
+    );
+  }
   const pos = levelPosition(level);
   if (pos == null) return null;
   const suffix = unitSuffix(base, t);

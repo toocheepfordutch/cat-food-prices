@@ -117,6 +117,7 @@ const EXTRA = {
   ],
   lv_scale_low: ["偏低 ≤ {0}", "Low ≤ {0}", "Laag ≤ {0}"],
   lv_scale_high: ["偏高 ≥ {0}", "High ≥ {0}", "Hoog ≥ {0}"],
+  lv_stable: ["價格穩定", "Price stable", "Prijs stabiel"],
   above_low: ["比歷史低價高 {0}%", "{0}% above the record low", "{0}% boven de laagste prijs"],
   at_low: ["持平歷史低價", "Matches record low", "Gelijk aan laagste prijs ooit"],
   drop_pct: ["降價 {0}%", "Down {0}%", "{0}% gedaald"],
@@ -418,15 +419,37 @@ export function lowNote(product, offer, lang) {
   return `比歷史低價高 ${gap.pct}%`;
 }
 
-/** 三段等寬：最低–p25、p25–p75、p75–最高。標記落在所屬區段內。資料不足就不出條。 */
+/** 偏低線與偏高線差距在這個以內（濕食就是 €0.01/100g）時，兩端數字會擠成同一價，不畫三段條。 */
+export const LEVEL_FLAT_GAP = 0.01;
+
+export function levelIsFlat(level) {
+  if (!level || level.status !== "ok") return false;
+  const p25 = Number(level.p25);
+  const p75 = Number(level.p75);
+  if (!Number.isFinite(p25) || !Number.isFinite(p75)) return false;
+  return p75 - p25 <= LEVEL_FLAT_GAP + 1e-9;
+}
+
+function bandAt(pos) {
+  if (pos < 1 / 3 - 1e-9) return "low";
+  if (pos < 2 / 3 - 1e-9) return "typical";
+  return "high";
+}
+
+/** 三段等寬：最低–p25、p25–p75、p75–最高。標記落在與「偏低／一般／偏高」相同的那一段。 */
 export function levelPosition(level) {
   if (!level || level.status !== "ok") return null;
   const nums = ["cur", "p25", "p75", "min", "max"].map((key) => Number(level[key]));
   if (nums.some((value) => !Number.isFinite(value))) return null;
   const [cur, p25, p75, min, max] = nums;
   const seg = (value, start, end) => (end > start ? Math.min(1, Math.max(0, (value - start) / (end - start))) : 0.5);
-  const pos = cur <= p25 ? seg(cur, min, p25) / 3 : cur >= p75 ? (2 + seg(cur, p75, max)) / 3 : (1 + seg(cur, p25, p75)) / 3;
-  return Math.min(0.97, Math.max(0.03, pos));
+  let pos = cur <= p25 ? seg(cur, min, p25) / 3 : cur >= p75 ? (2 + seg(cur, p75, max)) / 3 : (1 + seg(cur, p25, p75)) / 3;
+  pos = Math.min(0.97, Math.max(0.03, pos));
+  const named = level.level;
+  if ((named === "low" || named === "typical" || named === "high") && bandAt(pos) !== named) {
+    pos = named === "low" ? 1 / 6 : named === "high" ? 5 / 6 : 0.5;
+  }
+  return pos;
 }
 
 export function dropPercent(product) {

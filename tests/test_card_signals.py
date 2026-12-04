@@ -5,6 +5,7 @@ from product_pages import (
     drop_percent,
     first_order_html,
     level_bar_html,
+    level_is_flat,
     level_position,
     offer_rows,
     page_html,
@@ -55,6 +56,68 @@ def product(**extra):
 
 
 class LevelBarTests(unittest.TestCase):
+    def test_flat_quartile_band_is_price_stable(self):
+        """偏低線與偏高線相同或差距 ≤ €0.01 時，不畫三段條。"""
+        macs = {
+            "status": "ok",
+            "n": 29,
+            "level": "typical",
+            "cur": 0.5687,
+            "min": 0.558,
+            "p25": 0.568,
+            "p75": 0.5687,
+            "max": 0.8767,
+        }
+        self.assertTrue(level_is_flat(macs))
+        html = level_bar_html(product(), macs)
+        self.assertIn("價格穩定", html)
+        self.assertIn("Price stable", html)
+        self.assertIn("Prijs stabiel", html)
+        self.assertIn("依過去 29 天紀錄", html)
+        self.assertIn("Based on the last 29 days", html)
+        self.assertIn("Op basis van 29 dagen", html)
+        self.assertNotIn("class='lv-bar'", html)
+        self.assertNotIn("偏低 ≤", html)
+        self.assertNotIn("偏高 ≥", html)
+        one_cent = dict(macs, p25=1.00, p75=1.01, cur=1.01, min=0.9, max=1.2, level="high")
+        self.assertTrue(level_is_flat(one_cent))
+        self.assertNotIn("class='lv-bar'", level_bar_html(product(), one_cent))
+        wider = dict(macs, p25=1.00, p75=1.02, cur=1.5, min=0.9, max=1.8, level="high", n=12)
+        self.assertFalse(level_is_flat(wider))
+        bar = level_bar_html(product(), wider)
+        self.assertIn("class='lv-bar'", bar)
+        self.assertNotIn("價格穩定", bar)
+
+    def test_typical_marker_stays_in_the_middle_segment(self):
+        inside = {
+            "status": "ok",
+            "n": 20,
+            "level": "typical",
+            "cur": 1.3,
+            "min": 1.0,
+            "p25": 1.1,
+            "p75": 1.6,
+            "max": 2.0,
+        }
+        pos = level_position(inside)
+        self.assertGreaterEqual(pos, 1 / 3)
+        self.assertLess(pos, 2 / 3)
+        # 四分位很窄、今天的價格已高過 p75，文字仍是「一般」時，刻度留在中段。
+        outside = {
+            "status": "ok",
+            "n": 9,
+            "level": "typical",
+            "cur": 19.8056,
+            "min": 19.1778,
+            "p25": 19.2694,
+            "p75": 19.3056,
+            "max": 22.4944,
+        }
+        pos = level_position(outside)
+        self.assertGreaterEqual(pos, 1 / 3)
+        self.assertLess(pos, 2 / 3)
+        self.assertFalse(level_is_flat(outside))
+
     def test_marker_sits_in_the_high_third(self):
         pos = level_position(sample_level())
         self.assertIsNotNone(pos)

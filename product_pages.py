@@ -333,8 +333,31 @@ def level_stats(product, best):
     return level
 
 
+# 偏低線與偏高線差距在這個以內（濕食就是 €0.01/100g）時，兩端會擠成同一價。
+LEVEL_FLAT_GAP = 0.01
+
+
+def level_is_flat(level):
+    if not isinstance(level, dict) or level.get("status") != "ok":
+        return False
+    try:
+        p25 = float(level["p25"])
+        p75 = float(level["p75"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return p75 - p25 <= LEVEL_FLAT_GAP + 1e-9
+
+
+def _band_at(pos):
+    if pos < 1 / 3 - 1e-9:
+        return "low"
+    if pos < 2 / 3 - 1e-9:
+        return "typical"
+    return "high"
+
+
 def level_position(level):
-    """三段等寬：最低–p25、p25–p75、p75–最高。標記落在所屬區段內。資料不足回傳 None。"""
+    """三段等寬：最低–p25、p25–p75、p75–最高。標記落在與水準文字相同的那一段。資料不足回傳 None。"""
     if not isinstance(level, dict) or level.get("status") != "ok":
         return None
     try:
@@ -353,7 +376,11 @@ def level_position(level):
         pos = (2 + seg(cur, p75, hi)) / 3
     else:
         pos = (1 + seg(cur, p25, p75)) / 3
-    return min(0.97, max(0.03, pos))
+    pos = min(0.97, max(0.03, pos))
+    named = level.get("level")
+    if named in ("low", "typical", "high") and _band_at(pos) != named:
+        pos = {"low": 1 / 6, "typical": 0.5, "high": 5 / 6}[named]
+    return pos
 
 
 def is_first_order(offer):
@@ -432,6 +459,14 @@ def _unit_tail(base, lang):
 
 
 def level_bar_html(product, level):
+    if level_is_flat(level):
+        n = level.get("n")
+        return (
+            "<div class='level lv-stable'><div class='lv-top'>"
+            "<b class='lv-tag'>" + fixed("價格穩定", "Price stable", "Prijs stabiel") + "</b>"
+            + "<span class='lv-n'>" + fixed(f"依過去 {n} 天紀錄", f"Based on the last {n} days", f"Op basis van {n} dagen") + "</span>"
+            + "</div></div>"
+        )
     pos = level_position(level)
     if pos is None:
         return ""
@@ -744,6 +779,7 @@ a.cash:hover {{ background: #c9d7fb; color: #1d2b44; }}
 .lv-top {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }}
 .lv-h {{ font-weight: 700; }}
 .lv-tag {{ font-size: 12px; padding: 0 8px; border-radius: 999px; }}
+.lv-stable .lv-tag {{ background: #faf6ee; color: #59413c; }}
 .lv-low .lv-tag {{ background: #e5f5ee; color: #0f7a55; }}
 .lv-typical .lv-tag {{ background: #faf6ee; color: #59413c; }}
 .lv-high .lv-tag {{ background: #fff1e2; color: #cf442e; }}

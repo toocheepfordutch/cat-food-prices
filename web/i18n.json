@@ -181,6 +181,11 @@
    "High ≥ {0}",
    "Hoog ≥ {0}"
   ],
+  "lv_stable": [
+   "價格穩定",
+   "Price stable",
+   "Prijs stabiel"
+  ],
   "above_low": [
    "比歷史低價高 {0}%",
    "{0}% above the record low",
