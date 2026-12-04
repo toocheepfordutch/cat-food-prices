@@ -1,3 +1,6 @@
+import affiliateConfig from "../../affiliate.config.json";
+import { applyAffiliate, shopRel } from "./affiliate.js";
+
 const LANGS = ["zh", "en", "nl"];
 const HTML_LANG = { zh: "zh-Hant-TW", en: "en", nl: "nl" };
 const LANG_KEY = "catfood.lang.v1";
@@ -98,13 +101,6 @@ const BASE_KEY = { "100g": "per_100g", g: "per_g", kg: "per_kg", L: "per_L", cap
 const BASE_SUFFIX = { "100g": "100g", g: "g", kg: "kg", L: "L" };
 
 export const TIP_URL = "https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00";
-
-// amazon.it / amazon.fr / amazon.es stay untagged. Do not invent tags for them.
-const AMAZON_TAGS = {
-  "amazon.nl": "toocheepfor01-21",
-  "amazon.de": "toocheepfordu-21",
-  "amazon.com": "tcfd0b-20",
-};
 
 export function deviceLang() {
   const list = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
@@ -272,22 +268,10 @@ export function categoryUnit(items, t) {
 }
 
 export function affUrl(url) {
-  if (!url) return url;
-  try {
-    const parsed = new URL(url);
-    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-    const tag = AMAZON_TAGS[host];
-    if (!tag) return url;
-    parsed.searchParams.set("tag", tag);
-    return parsed.toString();
-  } catch {
-    return url;
-  }
+  return applyAffiliate(url, affiliateConfig);
 }
 
-export function shopRel() {
-  return "noopener nofollow";
-}
+export { shopRel };
 
 const SHIP_UNCONFIRMED = /運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳/;
 

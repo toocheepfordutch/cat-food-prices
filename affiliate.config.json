@@ -1,0 +1,38 @@
+{
+  "_comment": "商店網域不要帶 www。某一筆的代碼留空（空字串或 null）時，該店連結維持原網址。不要填還沒核准的代碼，也不要自己編 Amazon 西班牙、法國、義大利站的 tag。",
+  "shops": {
+    "amazon.nl": {
+      "type": "query",
+      "params": {
+        "tag": "toocheepfor01-21"
+      }
+    },
+    "amazon.de": {
+      "type": "query",
+      "params": {
+        "tag": "toocheepfordu-21"
+      }
+    },
+    "amazon.com": {
+      "type": "query",
+      "params": {
+        "tag": "tcfd0b-20"
+      }
+    },
+    "medpets.nl": {
+      "type": "awin",
+      "mid": "81519",
+      "affid": ""
+    },
+    "zooplus.nl": {
+      "type": "awin",
+      "mid": "8139",
+      "affid": ""
+    },
+    "zooplus.be": {
+      "type": "awin",
+      "mid": "8139",
+      "affid": ""
+    }
+  }
+}

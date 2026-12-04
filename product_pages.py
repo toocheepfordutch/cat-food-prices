@@ -8,17 +8,13 @@ import json
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from affiliate_links import SHOP_REL, aff_url
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 SITE = "https://toocheepfordutch.github.io/cat-food-prices"
 TIP_URL = "https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00"
-AMAZON_TAGS = {
-    "amazon.nl": "toocheepfor01-21",
-    "amazon.de": "toocheepfordu-21",
-    "amazon.com": "tcfd0b-20",
-}
 LANG_JS = r"""
 (function () {
   var KEY = "catfood.lang.v1";
@@ -71,22 +67,6 @@ LANG_JS = r"""
 
 def esc(value):
     return html.escape("" if value is None else str(value), quote=True)
-
-
-def aff_url(url):
-    if not url:
-        return ""
-    try:
-        parts = urlsplit(url)
-        host = (parts.hostname or "").lower().removeprefix("www.")
-        tag = AMAZON_TAGS.get(host)
-        if not tag:
-            return url
-        query = dict(parse_qsl(parts.query, keep_blank_values=True))
-        query["tag"] = tag
-        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
-    except Exception:
-        return url
 
 
 _TRANSLATOR = None
@@ -403,7 +383,7 @@ def offer_rows(site, product):
             + cell("總價", "Total", "Totaal", money(offer.get("price"), "kg"))
             + cell(unit_zh, unit_en, unit_nl, "<b>" + money(offer.get("pb"), base) + "</b>/" + suffix(base))
             + cell("條件", "Conditions", "Voorwaarden", "<br>".join(bits) + note)
-            + cell("購買", "Buy", "Kopen", "<a class='go' href='" + esc(href) + "' target='_blank' rel='noopener nofollow'>"
+            + cell("購買", "Buy", "Kopen", "<a class='go' href='" + esc(href) + "' target='_blank' rel='" + SHOP_REL + "'>"
             + fixed("前往商店", "Go to shop", "Naar winkel") + "</a>")
             + "</tr>"
         )
@@ -464,7 +444,7 @@ def page_html(site, product, previous, nxt):
             hero += (
                 "<p>" + fixed("單次買斷最低", "Lowest one-time price", "Laagste eenmalige prijs") + " "
                 + money(once.get("pb"), base) + "/" + suffix(base) + " · <a href='" + esc(aff_url(once.get("url")))
-                + "' target='_blank' rel='noopener nofollow'>" + esc(once.get("shop")) + "</a></p>"
+                + "' target='_blank' rel='" + SHOP_REL + "'>" + esc(once.get("shop")) + "</a></p>"
             )
         if changed_note:
             hero += "<p class='tag'>" + fixed(*changed_note) + "</p>"
@@ -479,7 +459,7 @@ def page_html(site, product, previous, nxt):
         if ship_bits:
             hero += "<p>" + " · ".join(ship_bits) + "</p>"
         hero += (
-            "<p><a class='buy' href='" + esc(aff_url(best.get("url"))) + "' target='_blank' rel='noopener nofollow'>"
+            "<p><a class='buy' href='" + esc(aff_url(best.get("url"))) + "' target='_blank' rel='" + SHOP_REL + "'>"
             + fixed("前往商店", "Go to shop", "Naar winkel") + "</a></p>"
         )
     else:
