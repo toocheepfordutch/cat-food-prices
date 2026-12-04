@@ -318,7 +318,6 @@ export default function Home() {
             <a href={import.meta.env.BASE_URL} className="flex min-w-0 items-center gap-2">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-ink font-display text-sm font-bold text-paper">C</span>
               <p className="font-display text-xl font-bold tracking-[-0.03em]">{t("brand")}</p>
-              <span className="rounded-full bg-[#f0eded] px-2 py-0.5 text-[11px] font-semibold tracking-[0.05em] text-bark">LINOCUT REGISTRY</span>
             </a>
             <div className="flex gap-2">
               <Menu
