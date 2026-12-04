@@ -142,7 +142,35 @@ function Menu({ label, value, options, onChange, dot = false }) {
   );
 }
 
-function ProductCard({ product, lowest, t, tr, lang }) {
+function inviteHref(invites, portal) {
+  const name = String(portal || "").trim();
+  if (!name) return "";
+  const hit = (invites || []).find((item) => String(item?.name || "").trim() === name && String(item?.url || "").trim());
+  return hit ? String(hit.url).trim() : "";
+}
+
+function cashTagsOf(offer) {
+  return (offer?.tags || []).filter((tag) => tag?.k === "cash" && tag.t);
+}
+
+function CashTag({ tag, href, t, tr }) {
+  const label = tr(tag.t);
+  const className = "inline-flex items-center rounded-full bg-index px-2.5 py-0.5 text-[11px] font-semibold text-ink";
+  if (!href) return <span className={className}>{label}</span>;
+  return (
+    <a
+      className={`${className} underline decoration-coral underline-offset-2 hover:bg-[#c9d7fb]`}
+      href={href}
+      target="_blank"
+      rel={shopRel()}
+      title={t("invite_title", tag.p || "")}
+    >
+      {label}
+    </a>
+  );
+}
+
+function ProductCard({ product, lowest, invites, t, tr, lang }) {
   const best = displayOffer(product);
   const oneTime = oneTimeBeside(product, best);
   const suffix = unitSuffix(product.base, t);
@@ -150,6 +178,7 @@ function ProductCard({ product, lowest, t, tr, lang }) {
   const ship = shipLabel(best, t);
   const confirmed = shipConfirmed(best);
   const shipTag = (best?.tags || []).find((tag) => tag.k === "ship");
+  const cashTags = cashTagsOf(best);
   const href = productUrl(product.id);
   const name = tr(product.name);
 
@@ -192,6 +221,13 @@ function ProductCard({ product, lowest, t, tr, lang }) {
             {shipTag ? (
               <p className="mt-0.5 text-[13px] font-medium leading-snug text-bark">
                 <MoneyLine text={tr(shipTag.t)} />
+              </p>
+            ) : null}
+            {cashTags.length ? (
+              <p className="mt-1.5 flex flex-wrap gap-1.5">
+                {cashTags.map((tag, index) => (
+                  <CashTag key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} href={inviteHref(invites, tag.p)} t={t} tr={tr} />
+                ))}
               </p>
             ) : null}
           </div>
@@ -242,6 +278,62 @@ function ProductCard({ product, lowest, t, tr, lang }) {
         </div>
       ) : null}
     </article>
+  );
+}
+
+function MoneyBlocks({ data, t, tr }) {
+  const promos = data.promos || [];
+  const invites = (data.cashback_invites || []).filter((item) => item?.url && item?.name);
+  if (!promos.length && !invites.length) return null;
+  return (
+    <div className="mt-8 flex flex-col gap-4">
+      {promos.length ? (
+        <section aria-labelledby="promos-h" className="rounded-xl bg-paper px-6 py-6 shadow-card">
+          <h2 id="promos-h" className="font-display text-xl font-bold tracking-[-0.03em]">{t("promos_title")}</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {promos.map((promo) => {
+              const href = String(promo.url || "").trim();
+              const shop = promo.shop || "";
+              return (
+                <li key={`${shop}-${promo.text || ""}`} className="rounded-xl bg-cream px-4 py-3">
+                  <p className="font-semibold">
+                    {href ? (
+                      <a className="underline decoration-coral underline-offset-2 hover:text-coral" href={href} target="_blank" rel={shopRel()}>
+                        {shop}
+                      </a>
+                    ) : shop}
+                  </p>
+                  {promo.text ? <p className="mt-1 text-sm leading-relaxed text-bark">{tr(promo.text)}</p> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+      {invites.length ? (
+        <section aria-labelledby="cb-h" className="rounded-xl bg-paper px-6 py-6 shadow-card">
+          <h2 id="cb-h" className="font-display text-xl font-bold tracking-[-0.03em]">{t("cb_title")}</h2>
+          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-bark">{t("cb_desc")}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {invites.map((item) => (
+              <div key={item.name} className="flex max-w-full flex-col items-start gap-1">
+                <a
+                  className="inline-flex h-11 max-w-full items-center gap-3 rounded-full bg-cream px-4 text-sm font-semibold text-ink hover:bg-[#f3ecdf]"
+                  href={item.url}
+                  target="_blank"
+                  rel={shopRel()}
+                  aria-label={t("cb_aria", item.name)}
+                >
+                  <span>{item.name}</span>
+                  <span className="text-coral">{t("cb_btn")}</span>
+                </a>
+                {String(item.note || "").trim() ? <p className="px-2 text-[11px] leading-snug text-bark">{tr(item.note)}</p> : null}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
   );
 }
 
@@ -420,10 +512,12 @@ export default function Home() {
               {error ? <p className="rounded-xl bg-paper px-6 py-6 text-sm shadow-card">{t("load_error")}</p> : null}
               {!data && !error ? <p className="rounded-xl bg-paper px-6 py-6 text-sm shadow-card">{t("loading")}</p> : null}
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} lowest={product.id === lowestId} t={t} tr={tr} lang={lang} />
+                <ProductCard key={product.id} product={product} lowest={product.id === lowestId} invites={data?.cashback_invites} t={t} tr={tr} lang={lang} />
               ))}
             </section>
           </div>
+
+          {data ? <MoneyBlocks data={data} t={t} tr={tr} /> : null}
 
           <footer className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-3 px-1 pt-8 text-xs font-semibold tracking-wide text-white">
             <div className="max-w-[68ch]">

@@ -81,6 +81,28 @@ const EXTRA = {
     "The price data could not be loaded. Please try again.",
     "De prijsgegevens konden niet geladen worden. Probeer het later opnieuw.",
   ],
+  promos_title: ["全站優惠", "Sitewide deals", "Acties in de hele winkel"],
+  invite_title: [
+    "經由站長邀請連結註冊 {0}（另開新視窗）",
+    "Sign up for {0} with the site owner's invite link (opens in a new window)",
+    "Meld je aan bij {0} via de uitnodigingslink van de beheerder (opent in nieuw venster)",
+  ],
+  cb_title: [
+    "先註冊返現網站，買罐罐再拿回一點錢",
+    "Sign up for a cashback site and get a bit back on every can",
+    "Meld je aan bij een cashbacksite en krijg wat terug op elk blikje",
+  ],
+  cb_desc: [
+    "網站上的「含返現」價格需要先註冊對應的返現網站，經由下面連結註冊是用站長的邀請連結。",
+    "Prices marked “incl. cashback” require an account with that cashback site. The links below are the site owner's invite links.",
+    "Prijzen met „incl. cashback” vereisen een account bij die cashbacksite. De links hieronder zijn uitnodigingslinks van de beheerder.",
+  ],
+  cb_btn: ["註冊 ↗", "Sign up ↗", "Aanmelden ↗"],
+  cb_aria: [
+    "註冊 {0}（站長邀請連結，另開新視窗）",
+    "Sign up for {0} (site owner's invite link, opens in a new window)",
+    "Aanmelden bij {0} (uitnodigingslink van de beheerder, opent in nieuw venster)",
+  ],
   lowest_here: ["這一類最低", "Lowest here", "Laagste hier"],
   total: ["總價 {0}", "Total {0}", "Totaal {0}"],
   sister: ["空氣清淨機比價", "Air purifier prices", "Luchtreiniger prijzen"],
@@ -194,6 +216,14 @@ const SPEC = {
     "NL-pakket €6,99, gratis verzending vanaf €89 (officiële verzendpagina)",
   ],
   "依賣家而定": ["Depends on the seller", "Afhankelijk van de verkoper"],
+  "Black Friday code BLACKFRIDAY2026 已失效。ORIJEN 三款最佳價回到一次價": [
+    "Black Friday code BLACKFRIDAY2026 has expired. The best price for three ORIJEN foods is back to the one-time price.",
+    "Black Friday-code BLACKFRIDAY2026 is verlopen. De beste prijs van drie ORIJEN-voeders is weer de eenmalige prijs.",
+  ],
+  "Gemak 定期配送折扣維持 -15%；RC 優惠至 11 月 28 日止；MAC's 小牛＋雞心頁面 Gemak 標示改為 -5% 優惠券 €10.63": [
+    "The Gemak autoship discount stays at -15%. The Royal Canin offer runs until 28 November. On the MAC's veal and chicken heart page, Gemak is now shown as -5%, coupon €10.63.",
+    "De Gemak-abonnementskorting blijft -15%. De RC-actie loopt tot 28 november. Op de pagina van MAC's kalf en kippenhart staat Gemak nu als -5%, kortingsbon €10,63.",
+  ],
   "bol.com（Plaza 賣家）": ["bol.com (Plaza seller)", "bol.com (Plaza-verkoper)"],
   "Plaza 賣家": ["Plaza seller", "Plaza-verkoper"],
 };
