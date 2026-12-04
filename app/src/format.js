@@ -105,6 +105,28 @@ const EXTRA = {
   ],
   lowest_here: ["這一類最低", "Lowest here", "Laagste hier"],
   total: ["總價 {0}", "Total {0}", "Totaal {0}"],
+  lv_low: ["偏低", "Low", "Laag"],
+  lv_typical: ["一般", "Typical", "Normaal"],
+  lv_high: ["偏高", "High", "Hoog"],
+  lv_now: ["目前價格", "Price now", "Prijs nu"],
+  lv_n: ["依過去 {0} 天紀錄", "Based on the last {0} days", "Op basis van {0} dagen"],
+  lv_aria: [
+    "今日 {0}，價格{1}；偏低 ≤ {2}，偏高 ≥ {3}",
+    "Today {0}, price is {1}; low ≤ {2}, high ≥ {3}",
+    "Vandaag {0}, prijs is {1}; laag ≤ {2}, hoog ≥ {3}",
+  ],
+  lv_scale_low: ["偏低 ≤ {0}", "Low ≤ {0}", "Laag ≤ {0}"],
+  lv_scale_high: ["偏高 ≥ {0}", "High ≥ {0}", "Hoog ≥ {0}"],
+  above_low: ["比歷史低價高 {0}%", "{0}% above the record low", "{0}% boven de laagste prijs"],
+  at_low: ["持平歷史低價", "Matches record low", "Gelijk aan laagste prijs ooit"],
+  drop_pct: ["降價 {0}%", "Down {0}%", "{0}% gedaald"],
+  drop_badge: [
+    "比近 30 天高點低 {0}%",
+    "{0}% below its 30-day high",
+    "{0}% lager dan hoogste prijs (30 dagen)",
+  ],
+  first_order: ["新客首單價", "New-customer price", "Prijs nieuwe klant"],
+  first_price: ["新客首單價 {0}", "New-customer price {0}", "Prijs nieuwe klant {0}"],
   sister: ["空氣清淨機比價", "Air purifier prices", "Luchtreiniger prijzen"],
   country_label: ["收件國家", "Delivery country", "Land van bezorging"],
   std_units: ["這一類的單位", "Unit for this category", "Eenheid voor deze categorie"],
@@ -375,18 +397,56 @@ export function displayHistory(product) {
   return rows;
 }
 
-export function lowNote(product, offer, lang) {
-  if (!offer || offer.pb == null) return "";
+export function historyGap(product, offer) {
+  if (!offer || offer.pb == null || !product) return null;
   const prev = displayHistory(product).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
-  if (!prev.length) return "";
+  if (!prev.length) return null;
   const low = Math.min(...prev);
   const pct = Math.round((offer.pb / low - 1) * 100);
-  if (pct <= 0) {
+  if (pct <= 0) return { kind: "at_low", pct: 0 };
+  return { kind: "above", pct };
+}
+
+export function lowNote(product, offer, lang) {
+  const gap = historyGap(product, offer);
+  if (!gap) return "";
+  if (gap.kind === "at_low") {
     return lang === "nl" ? "Gelijk aan laagste prijs ooit" : lang === "en" ? "Matches record low" : "持平歷史低價";
   }
-  if (lang === "nl") return `${pct}% boven de laagste prijs`;
-  if (lang === "en") return `${pct}% above the record low`;
-  return `比歷史低價高 ${pct}%`;
+  if (lang === "nl") return `${gap.pct}% boven de laagste prijs`;
+  if (lang === "en") return `${gap.pct}% above the record low`;
+  return `比歷史低價高 ${gap.pct}%`;
+}
+
+/** 三段等寬：最低–p25、p25–p75、p75–最高。標記落在所屬區段內。資料不足就不出條。 */
+export function levelPosition(level) {
+  if (!level || level.status !== "ok") return null;
+  const nums = ["cur", "p25", "p75", "min", "max"].map((key) => Number(level[key]));
+  if (nums.some((value) => !Number.isFinite(value))) return null;
+  const [cur, p25, p75, min, max] = nums;
+  const seg = (value, start, end) => (end > start ? Math.min(1, Math.max(0, (value - start) / (end - start))) : 0.5);
+  const pos = cur <= p25 ? seg(cur, min, p25) / 3 : cur >= p75 ? (2 + seg(cur, p75, max)) / 3 : (1 + seg(cur, p25, p75)) / 3;
+  return Math.min(0.97, Math.max(0.03, pos));
+}
+
+export function dropPercent(product) {
+  const value = Number(product?.drop);
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  return Math.round(value);
+}
+
+export function isFirstOrder(offer) {
+  return /首單/.test(String(offer?.basis || ""));
+}
+
+/** 這筆報價自己是首單價，或另有新客首單價時，回傳徽章文案。 */
+export function firstOrderLabel(offer, base, lang, t) {
+  if (!offer) return "";
+  const price = offer.new_customer?.pb;
+  const amount = price != null && !Number.isNaN(Number(price)) ? `${eur(price, base, lang)}/${unitSuffix(base, t)}` : "";
+  if (!isFirstOrder(offer) && !amount) return "";
+  if (amount) return t("first_price", amount);
+  return t("first_order");
 }
 
 export function shipLabel(offer, t) {

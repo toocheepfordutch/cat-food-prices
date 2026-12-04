@@ -58,6 +58,9 @@ LANG_JS = r"""
     document.querySelectorAll("[data-title-zh]").forEach(function (el) {
       el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-zh") || "");
     });
+    document.querySelectorAll("[data-aria-zh]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang) || el.getAttribute("data-aria-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");
@@ -330,6 +333,142 @@ def level_stats(product, best):
     return level
 
 
+def level_position(level):
+    """三段等寬：最低–p25、p25–p75、p75–最高。標記落在所屬區段內。資料不足回傳 None。"""
+    if not isinstance(level, dict) or level.get("status") != "ok":
+        return None
+    try:
+        cur, p25, p75, lo, hi = (float(level[key]) for key in ("cur", "p25", "p75", "min", "max"))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+    def seg(value, start, end):
+        if end > start:
+            return min(1.0, max(0.0, (value - start) / (end - start)))
+        return 0.5
+
+    if cur <= p25:
+        pos = seg(cur, lo, p25) / 3
+    elif cur >= p75:
+        pos = (2 + seg(cur, p75, hi)) / 3
+    else:
+        pos = (1 + seg(cur, p25, p75)) / 3
+    return min(0.97, max(0.03, pos))
+
+
+def is_first_order(offer):
+    return "首單" in ((offer or {}).get("basis") or "")
+
+
+def drop_percent(product):
+    try:
+        number = float((product or {}).get("drop"))
+    except (TypeError, ValueError):
+        return 0
+    if number <= 0:
+        return 0
+    return int(number + 0.5)
+
+
+def first_order_html(offer, base):
+    """報價本身是首單價，或另有新客首單價時，給一枚徽章。"""
+    if not offer:
+        return ""
+    customer = offer.get("new_customer") if isinstance(offer.get("new_customer"), dict) else {}
+    price = customer.get("pb")
+    if price is None and not is_first_order(offer):
+        return ""
+    label = fixed("新客首單價", "New-customer price", "Prijs nieuwe klant")
+    if price is None:
+        return "<span class='badge first'>" + label + "</span>"
+    return "<span class='badge first'>" + label + " " + money(price, base) + "/" + suffix(base) + "</span>"
+
+
+def drop_badge_html(product):
+    pct = drop_percent(product)
+    if not pct:
+        return ""
+    zh = f"比近 30 天高點低 {pct}%"
+    en = f"{pct}% below its 30-day high"
+    nl = f"{pct}% lager dan hoogste prijs (30 dagen)"
+    return (
+        "<span class='badge drop' title=\"" + esc(zh) + "\""
+        + f' data-title-zh="{esc(zh)}" data-title-en="{esc(en)}" data-title-nl="{esc(nl)}">'
+        + fixed(f"降價 {pct}%", f"Down {pct}%", f"{pct}% gedaald")
+        + "</span>"
+    )
+
+
+def gap_badge_html(site, product, best):
+    note = price_vs_low(product, best)
+    if note:
+        kind = "above" if str(note[0]).startswith("比歷史") else "at"
+        return f"<span class='badge {kind}'>{fixed(*note)}</span>"
+    stored = product.get("badge") or {}
+    text = stored.get("text") or ""
+    if not text:
+        return ""
+    if stored.get("kind") == "above" or str(text).startswith("比歷史"):
+        kind = "above"
+    elif stored.get("kind") == "at_low":
+        kind = "at"
+    else:
+        kind = ""
+    return f"<span class='badge {kind}'>{phrase(site, text)}</span>"
+
+
+def _money_text(value, base, lang):
+    digits = 3 if base == "g" else 2
+    text = f"{float(value):.{digits}f}"
+    if lang == "nl":
+        text = text.replace(".", ",")
+    return "€" + text
+
+
+def _unit_tail(base, lang):
+    if base == "capsule":
+        return "/粒" if lang == "zh" else "/capsule"
+    return {"100g": "/100g", "g": "/g", "kg": "/kg", "L": "/L"}.get(base, "")
+
+
+def level_bar_html(product, level):
+    pos = level_position(level)
+    if pos is None:
+        return ""
+    base = product.get("base")
+    words = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
+    n = level.get("n")
+    tails = {lang: _unit_tail(base, lang) for lang in ("zh", "en", "nl")}
+    amounts = {
+        lang: (
+            _money_text(level.get("cur"), base, lang),
+            _money_text(level.get("p25"), base, lang),
+            _money_text(level.get("p75"), base, lang),
+        )
+        for lang in ("zh", "en", "nl")
+    }
+    word = words or ("", "", "")
+    aria = {
+        "zh": f"今日 {amounts['zh'][0]}{tails['zh']}，價格{word[0]}；偏低 ≤ {amounts['zh'][1]}，偏高 ≥ {amounts['zh'][2]}",
+        "en": f"Today {amounts['en'][0]}{tails['en']}, price is {word[1]}; low ≤ {amounts['en'][1]}, high ≥ {amounts['en'][2]}",
+        "nl": f"Vandaag {amounts['nl'][0]}{tails['nl']}, prijs is {word[2]}; laag ≤ {amounts['nl'][1]}, hoog ≥ {amounts['nl'][2]}",
+    }
+    word_html = f"<b class='lv-tag'>{fixed(*words)}</b>" if words else ""
+    return (
+        f"<div class='level lv-{esc(level.get('level') or 'typical')}'>"
+        "<div class='lv-top'><span class='lv-h'>" + fixed("目前價格", "Price now", "Prijs nu") + "</span>"
+        + word_html
+        + "<span class='lv-n'>" + fixed(f"依過去 {n} 天紀錄", f"Based on the last {n} days", f"Op basis van {n} dagen") + "</span></div>"
+        + "<div class='lv-bar' role='img'"
+        + f" aria-label='{esc(aria['zh'])}' data-aria-zh='{esc(aria['zh'])}' data-aria-en='{esc(aria['en'])}' data-aria-nl='{esc(aria['nl'])}'>"
+        + "<span class='s1'></span><span class='s2'></span><span class='s3'></span>"
+        + f"<span class='lv-mark' style='left:{pos * 100:.1f}%'></span></div>"
+        + "<div class='lv-scale'><span>" + fixed("偏低 ≤", "Low ≤", "Laag ≤") + " " + money(level.get("p25"), base) + "</span>"
+        + "<span>" + fixed("一般", "Typical", "Normaal") + "</span>"
+        + "<span>" + fixed("偏高 ≥", "High ≥", "Hoog ≥") + " " + money(level.get("p75"), base) + "</span></div></div>"
+    )
+
+
 def price_vs_low(product, best):
     prev = [row["pb"] for row in adjusted_history(product) if row.get("pb") is not None and row.get("date", "") < (product.get("date") or "9999")]
     if not prev or not best or best.get("pb") is None:
@@ -438,6 +577,9 @@ def offer_rows(site, product):
             bits.append(
                 fixed("單次購買", "One-time", "Eenmalig") + " " + money(offer.get("one_time_pb"), base) + "/" + suffix(base)
             )
+        first = first_order_html(offer, base)
+        if first:
+            bits.append(first)
         winner = choose_best(product) or {}
         keep_claim = offer.get("shop") == winner.get("shop") and offer.get("pb") == winner.get("pb")
         detail = scrub_detail(offer.get("detail") or "", keep_claim)
@@ -477,10 +619,8 @@ def page_html(site, product, previous, nxt):
         price_text = f" €{best['pb']:.{digits}f}/{ {'100g':'100g','g':'g','kg':'kg','L':'L','capsule':'粒'}.get(base, base) }"
     page_title = f"{title_zh}{price_text}｜{site_title}"
     cat = category_phrase(product.get("category"))
-    changed_note = price_vs_low(product, best)
-    badge = "" if changed_note else ((product.get("badge") or {}).get("text") or "")
-    level = level_stats(product, best) or {}
-    level_word = {"low": ("偏低", "Low", "Laag"), "typical": ("一般", "Typical", "Normaal"), "high": ("偏高", "High", "Hoog")}.get(level.get("level"))
+    stored_level = product.get("level") if isinstance(product.get("level"), dict) else {}
+    level = stored_level if stored_level.get("status") == "ok" else (level_stats(product, best) or {})
     image = product.get("image") or ""
     image_url = f"../../{image}" if image else ""
     canonical = f"{SITE}/product/{product['id']}/"
@@ -522,16 +662,29 @@ def page_html(site, product, previous, nxt):
                 + money(once.get("pb"), base) + "/" + suffix(base) + " · <a href='" + esc(aff_url(once.get("url")))
                 + "' target='_blank' rel='" + SHOP_REL + "'>" + esc(once.get("shop")) + "</a></p>"
             )
-        if changed_note:
-            hero += "<p class='tag'>" + fixed(*changed_note) + "</p>"
-        elif badge:
-            hero += "<p class='tag'>" + phrase(site, badge) + "</p>"
-        if level.get("status") == "ok" and level_word:
-            hero += "<p>" + fixed("近 90 天價格水準", "90-day price level", "Prijsniveau over 90 dagen") + "：" + fixed(*level_word)
-            hero += " · " + fixed("最低", "Low", "Laag") + " " + money(level.get("min"), base)
-            hero += " · " + fixed("平均", "Average", "Gemiddeld") + " " + money(level.get("avg"), base)
-            hero += " · " + fixed("最高", "High", "Hoog") + " " + money(level.get("max"), base) + "</p>"
-        ship_bits = [phrase(site, tag["t"]) for tag in (best.get("tags") or []) if tag.get("t")]
+        badges = []
+        gap = gap_badge_html(site, product, best)
+        if gap:
+            badges.append(gap)
+        dropped = drop_badge_html(product)
+        if dropped:
+            badges.append(dropped)
+        first = first_order_html(best, base)
+        if first:
+            badges.append(first)
+        for tag in best.get("tags") or []:
+            if tag.get("k") != "cash" or not tag.get("t"):
+                continue
+            bit = cash_tag_html(site, tag)
+            if not bit:
+                continue
+            badges.append(bit if bit.startswith("<a ") else "<span class='badge cash'>" + bit + "</span>")
+        if badges:
+            hero += "<p class='badges'>" + "".join(badges) + "</p>"
+        bar = level_bar_html(product, level)
+        if bar:
+            hero += bar
+        ship_bits = [phrase(site, tag["t"]) for tag in (best.get("tags") or []) if tag.get("t") and tag.get("k") != "cash"]
         if ship_bits:
             hero += "<p>" + " · ".join(ship_bits) + "</p>"
         hero += (
@@ -540,6 +693,9 @@ def page_html(site, product, previous, nxt):
         )
     else:
         hero = "<p>" + fixed("目前沒有已核實、可寄荷蘭且有庫存的報價。", "No verified, in-stock offer that can ship to the Netherlands.", "Geen geverifieerde aanbieding op voorraad die naar Nederland kan.") + "</p>"
+        bar = level_bar_html(product, level)
+        if bar:
+            hero += bar
 
     prev_link = ""
     next_link = ""
@@ -576,8 +732,35 @@ h1 {{ font-size: 1.45rem; margin: 0; }}
 .buy, .go {{ display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }}
 .go {{ white-space: nowrap; width: max-content; min-width: 5.5rem; flex: none; justify-content: center; }}
 .tag {{ display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }}
-a.cash {{ color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }}
-a.cash:hover {{ color: #cf442e; }}
+.badges {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }}
+.badge {{ display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; }}
+.badge.above {{ background: #cf442e; color: #fff; }}
+.badge.at {{ background: #faf6ee; color: #695f28; }}
+.badge.drop {{ background: #e5f5ee; color: #0f7a55; }}
+.badge.first {{ background: #f2e39f; color: #211b00; }}
+.badge.cash, a.cash {{ display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; background: #d7e2ff; color: #1d2b44; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }}
+a.cash:hover {{ background: #c9d7fb; color: #1d2b44; }}
+.level {{ margin-top: 10px; font-size: 12px; color: #59413c; }}
+.lv-top {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }}
+.lv-h {{ font-weight: 700; }}
+.lv-tag {{ font-size: 12px; padding: 0 8px; border-radius: 999px; }}
+.lv-low .lv-tag {{ background: #e5f5ee; color: #0f7a55; }}
+.lv-typical .lv-tag {{ background: #faf6ee; color: #59413c; }}
+.lv-high .lv-tag {{ background: #fff1e2; color: #cf442e; }}
+.lv-n {{ margin-left: auto; font-size: 11px; }}
+.lv-bar {{ position: relative; display: flex; gap: 2px; height: 8px; margin: 8px 0 4px; }}
+.lv-bar .s1, .lv-bar .s2, .lv-bar .s3 {{ flex: 1; }}
+.lv-bar .s1 {{ background: #bfe3d2; border-radius: 99px 2px 2px 99px; }}
+.lv-bar .s2 {{ background: #e7e0d6; }}
+.lv-bar .s3 {{ background: #f6d2b8; border-radius: 2px 99px 99px 2px; }}
+.lv-mark {{ position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fffdf9; border: 3px solid #1d2b44; }}
+.lv-scale {{ display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 1.35; }}
+.lv-scale > span {{ flex: 1; min-width: 0; }}
+.lv-scale > span:nth-child(2) {{ text-align: center; }}
+.lv-scale > span:last-child {{ text-align: right; }}
+@media (max-width: 420px) {{
+  .lv-n {{ margin-left: 0; }}
+}}
 .crumbs {{ color: #fffdf9; font-size: .92rem; }}
 .sub {{ color: #59413c; font-size: .92rem; }}
 .wrap table {{ width: 100%; border-collapse: collapse; margin-top: 12px; }}

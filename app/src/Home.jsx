@@ -10,8 +10,11 @@ import {
   categoryUnit,
   dayMonth,
   displayOffer,
+  dropPercent,
   eur,
-  lowNote,
+  firstOrderLabel,
+  historyGap,
+  levelPosition,
   makeT,
   makeTr,
   oneTimeBeside,
@@ -155,7 +158,7 @@ function cashTagsOf(offer) {
 
 function CashTag({ tag, href, t, tr }) {
   const label = tr(tag.t);
-  const className = "inline-flex items-center rounded-full bg-index px-2.5 py-0.5 text-[11px] font-semibold text-ink";
+  const className = "inline-flex max-w-full items-center rounded-full bg-index px-2.5 py-0.5 text-[11px] font-semibold leading-snug text-ink";
   if (!href) return <span className={className}>{label}</span>;
   return (
     <a
@@ -170,6 +173,48 @@ function CashTag({ tag, href, t, tr }) {
   );
 }
 
+function LevelBar({ level, base, t, lang }) {
+  const pos = levelPosition(level);
+  if (pos == null) return null;
+  const suffix = unitSuffix(base, t);
+  const word = ["low", "typical", "high"].includes(level.level) ? t(`lv_${level.level}`) : "";
+  const now = `${eur(level.cur, base, lang)}/${suffix}`;
+  const low = eur(level.p25, base, lang);
+  const high = eur(level.p75, base, lang);
+  const tagClass = {
+    low: "bg-[#e5f5ee] text-[#0f7a55]",
+    typical: "bg-cream text-bark",
+    high: "bg-[#fff1e2] text-coral",
+  }[level.level] || "bg-cream text-bark";
+  return (
+    <div className="mt-4">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
+        <span className="font-semibold text-bark">{t("lv_now")}</span>
+        {word ? <b className={`rounded-full px-2 py-0.5 text-[11px] ${tagClass}`}>{word}</b> : null}
+        <span className="text-[11px] text-bark sm:ml-auto">{t("lv_n", level.n)}</span>
+      </div>
+      <div
+        className="relative mt-2 flex h-2 gap-0.5"
+        role="img"
+        aria-label={t("lv_aria", now, word, low, high)}
+      >
+        <span className="h-full flex-1 rounded-l-full bg-[#bfe3d2]" />
+        <span className="h-full flex-1 bg-[#e7e0d6]" />
+        <span className="h-full flex-1 rounded-r-full bg-[#f6d2b8]" />
+        <span
+          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink bg-paper shadow"
+          style={{ left: `${(pos * 100).toFixed(1)}%` }}
+        />
+      </div>
+      <div className="mt-1 grid grid-cols-3 gap-2 text-[11px] leading-tight tabular-nums text-bark">
+        <span>{t("lv_scale_low", low)}</span>
+        <span className="text-center">{t("lv_typical")}</span>
+        <span className="text-right">{t("lv_scale_high", high)}</span>
+      </div>
+    </div>
+  );
+}
+
 function ProductCard({ product, lowest, invites, t, tr, lang }) {
   const best = displayOffer(product);
   const oneTime = oneTimeBeside(product, best);
@@ -181,9 +226,14 @@ function ProductCard({ product, lowest, invites, t, tr, lang }) {
   const cashTags = cashTagsOf(best);
   const href = productUrl(product.id);
   const name = tr(product.name);
+  const desc = tr(product.desc);
+  const gap = historyGap(product, best);
+  const drop = dropPercent(product);
+  const firstLabel = firstOrderLabel(best, product.base, lang, t);
+  const hasBadges = Boolean(gap || drop || firstLabel || cashTags.length);
 
   return (
-    <article className="relative rounded-xl bg-paper px-6 py-6 shadow-card">
+    <article className="relative min-w-0 rounded-xl bg-paper px-4 py-5 shadow-card sm:px-6 sm:py-6">
       {lowest ? (
         <span className="absolute -top-2.5 left-6 inline-flex h-5 items-center gap-1.5 rounded-full bg-ribbon px-3 text-[11px] font-bold tracking-[0.05em] text-[#211b00]">
           <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
@@ -207,6 +257,7 @@ function ProductCard({ product, lowest, invites, t, tr, lang }) {
             <h2 className="font-display text-2xl font-bold leading-tight">
               <a href={href} className="hover:text-coral">{name}</a>
             </h2>
+            {desc ? <p className="mt-0.5 text-[13px] font-medium leading-snug text-bark">{desc}</p> : null}
             <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold text-slate">
               {best ? <span>{tr(best.shop)}</span> : t("no_offer")}
               {best ? <span className="font-normal text-bark">·</span> : null}
@@ -223,13 +274,6 @@ function ProductCard({ product, lowest, invites, t, tr, lang }) {
                 <MoneyLine text={tr(shipTag.t)} />
               </p>
             ) : null}
-            {cashTags.length ? (
-              <p className="mt-1.5 flex flex-wrap gap-1.5">
-                {cashTags.map((tag, index) => (
-                  <CashTag key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} href={inviteHref(invites, tag.p)} t={t} tr={tr} />
-                ))}
-              </p>
-            ) : null}
           </div>
         </div>
         <div className="shrink-0 text-right">
@@ -240,6 +284,28 @@ function ProductCard({ product, lowest, invites, t, tr, lang }) {
           {best ? <p className="mt-1.5 text-[11px] font-semibold leading-tight text-bark">{t("total", eur(best.price, "kg", lang))}</p> : null}
         </div>
       </div>
+      {hasBadges ? (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {gap?.kind === "above" ? (
+            <span className="inline-flex items-center rounded-full bg-coral px-2.5 py-0.5 text-[11px] font-semibold text-white">{t("above_low", gap.pct)}</span>
+          ) : null}
+          {gap?.kind === "at_low" ? (
+            <span className="inline-flex items-center rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-semibold text-olive">{t("at_low")}</span>
+          ) : null}
+          {drop ? (
+            <span className="inline-flex items-center rounded-full bg-[#e5f5ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#0f7a55]" title={t("drop_badge", drop)}>
+              {t("drop_pct", drop)}
+            </span>
+          ) : null}
+          {firstLabel ? (
+            <span className="inline-flex items-center rounded-full bg-ribbon px-2.5 py-0.5 text-[11px] font-semibold text-[#211b00]">{firstLabel}</span>
+          ) : null}
+          {cashTags.map((tag, index) => (
+            <CashTag key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} href={inviteHref(invites, tag.p)} t={t} tr={tr} />
+          ))}
+        </div>
+      ) : null}
+      <LevelBar level={product.level} base={product.base} t={t} lang={lang} />
       {best ? (
         <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0 text-[13px] text-bark">
@@ -257,8 +323,6 @@ function ProductCard({ product, lowest, invites, t, tr, lang }) {
                 {eur(oneTime.pb, product.base, lang)}/{suffix}
               </p>
             ) : null}
-            {lowNote(product, best, lang) ? <p className="mt-1">{lowNote(product, best, lang)}</p> : null}
-            {!lowNote(product, best, lang) && product.badge?.text && best?.shop === product.best?.shop ? <p className="mt-1">{tr(product.badge.text)}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a className="text-xs font-semibold text-bark underline-offset-2 hover:text-ink hover:underline" href={href}>
@@ -405,7 +469,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#EAEAEA] text-ink">
       <div className="relative flex min-h-screen w-full flex-col overflow-hidden rounded-bl-[140px] rounded-br-none rounded-tl-none rounded-tr-[140px] bg-[#282828] pb-40 pt-6 sm:pb-64 sm:pt-7">
-        <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-10 md:px-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 sm:px-10 md:px-16">
           <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-paper px-6 py-3.5 shadow-card">
             <a href={import.meta.env.BASE_URL} className="flex min-w-0 items-center gap-2">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-ink font-display text-sm font-bold text-paper">C</span>
