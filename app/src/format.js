@@ -27,6 +27,39 @@ const MON = {
   nl: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
 };
 
+/** 設計稿新增文案。makeT 先查這裡，避免 data.json 裡較舊的同名句子蓋掉。 */
+const MX = {
+  save: ["一年大約 €500", "About €500 a year", "Ongeveer €500 per jaar"],
+  save_s: ["依常見濕食價差估算", "Estimated from typical wet-food price gaps", "Geschat op basis van gangbare prijsverschillen bij natvoer"],
+  share: ["分享", "Share", "Delen"],
+  copied: ["已複製網站連結", "Site link copied", "Link gekopieerd"],
+  low_h: ["歷史新低", "Record lows", "Laagste prijzen ooit"],
+  low_note: ["今天的單價等於歷史最低，或只高出 2% 以內", "Today's price equals the record low, or is within 2% of it", "Prijs van vandaag is gelijk aan of binnen 2% van de laagste prijs ooit"],
+  low_chip: ["歷史新低", "Record low", "Laagste ooit"],
+  low_gap: ["高出歷史最低 {0}%", "{0}% above record low", "{0}% boven laagste ooit"],
+  low_eq: ["等於歷史最低", "Equals record low", "Gelijk aan laagste ooit"],
+  all_h: ["完整比價", "All prices", "Alle prijzen"],
+  ok_s: ["運費已核實", "Shipping verified", "Verzending geverifieerd"],
+  no_s: ["運費未核實", "Shipping not verified", "Verzending niet geverifieerd"],
+  n_shops: ["比較 {0} 家店與價格走勢", "Compare {0} shops & price trend", "Vergelijk {0} winkels & prijsverloop"],
+  hide: ["收起", "Hide", "Verberg"],
+  chart_h: ["{0}最低價走勢", "Lowest price per {0}", "Laagste prijs per {0}"],
+  rank_h: ["店家排名", "Shop ranking", "Winkelranglijst"],
+  full: ["看完整商品頁 ›", "Full product page ›", "Volledige productpagina ›"],
+  filt: ["篩選", "Filters", "Filters"],
+  filt_h: ["篩選與商品", "Filters & products", "Filters & producten"],
+  only_deal: ["只看有折扣或返現", "Deals or cashback only", "Alleen korting of cashback"],
+  show_prod: ["選擇要看的商品", "Choose products to show", "Kies welke producten je ziet"],
+  more_save_h: ["先註冊返現網站，買罐罐再拿回一點錢", "Sign up for a cashback site and get a bit back on every can", "Meld je aan bij een cashbacksite en krijg wat terug op elk blikje"],
+  go_x: ["前往 {0}", "Go to {0}", "Naar {0}"],
+  unit_of: ["單位：{0}", "Unit: {0}", "Eenheid: {0}"],
+  not_nl: ["不寄荷蘭", "Doesn't ship to NL", "Geen verzending naar NL"],
+  oos: ["缺貨", "Out of stock", "Uitverkocht"],
+  today: ["今天", "Today", "Vandaag"],
+  lowest: ["最低", "Lowest", "Laagste"],
+  details: ["詳細資料：價格怎麼算、備註", "Details: how prices are calculated, notes", "Details: berekening, opmerkingen"],
+};
+
 const EXTRA = {
   brand: ["Cat Prices", "Cat Prices", "Cat Prices"],
   lang_label: ["語言", "Language", "Taal"],
@@ -248,7 +281,7 @@ export function writeSort(sort) {
 export function makeT(ui, lang) {
   const index = { zh: 0, en: 1, nl: 2 }[lang] ?? 1;
   return (key, ...args) => {
-    const row = ui?.[key] || EXTRA[key];
+    const row = MX[key] || ui?.[key] || EXTRA[key];
     let text = row ? row[index] || row[0] : key;
     args.forEach((value, i) => {
       text = text.split(`{${i}}`).join(String(value));
