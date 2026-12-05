@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useState } from "react";
 import CatLayer from "./CatLayer.jsx";
 import {
   COUNTRIES,
@@ -40,6 +40,34 @@ import {
 } from "./format.js";
 
 const LANG_NAME = { zh: "中文", en: "English", nl: "Nederlands" };
+
+function useContentTop(lang, wide) {
+  useLayoutEffect(() => {
+    const frame = document.querySelector(".frame");
+    const pickers = document.querySelector(".pickers");
+    if (!frame || !pickers) return undefined;
+    const apply = () => {
+      const frameTop = frame.getBoundingClientRect().top;
+      let bottom = pickers.getBoundingClientRect().bottom;
+      pickers.querySelectorAll(".pick").forEach((pick) => {
+        bottom = Math.max(bottom, pick.getBoundingClientRect().bottom);
+      });
+      frame.style.setProperty("--content-top", `${bottom - frameTop + 12}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(pickers);
+    pickers.querySelectorAll(".pick").forEach((pick) => observer.observe(pick));
+    const header = document.querySelector(".top");
+    if (header) observer.observe(header);
+    window.addEventListener("resize", apply);
+    document.fonts?.ready?.then(apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", apply);
+    };
+  }, [lang, wide]);
+}
 
 function useWide() {
   const query = "(min-width: 900px)";
@@ -562,6 +590,7 @@ function FilterButton({ count, onClick, t }) {
 export default function Home() {
   const wide = useWide();
   const [lang, setLang] = useState(readLang);
+  useContentTop(lang, wide);
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [category, setCategory] = useState("wet");
