@@ -54,7 +54,7 @@ function fallbackHtml() {
       return `<li><a href="product/${esc(product.id)}/">${esc(product.brand)} ${esc(product.name)}</a> <b>${esc(price)}</b>${shop}</li>`;
     })
     .join("");
-  return `<noscript id="static-fallback"><div class="ns"><h1>${esc(data.title || "幼貓飼料比價")}</h1><p>只比較可寄到荷蘭的價格。資料日期 ${esc(data.updated_zh || data.updated || "")}。</p><ul>${items}</ul><p><a href="privacy.html">隱私權</a> · <a href="affiliate-disclosure.html">聯盟揭露</a> · <a href="over-ons.html">關於我們／聯絡</a> · <a href="https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00">贊助一個罐罐</a></p></div></noscript>`;
+  return `<noscript id="static-fallback"><div class="ns"><h1>Cat Prices</h1><p>只比較可寄到荷蘭的價格。資料日期 ${esc(data.updated_zh || data.updated || "")}。</p><ul>${items}</ul><p><a href="privacy.html">隱私權</a> · <a href="affiliate-disclosure.html">聯盟揭露</a> · <a href="over-ons.html">關於我們／聯絡</a> · <a href="https://donate.stripe.com/14A28q0Hk2EweXg6pc1wY00">贊助一個罐罐</a></p></div></noscript>`;
 }
 
 function catSite() {
@@ -68,12 +68,28 @@ function catSite() {
       return html.replace("</body>", `${block}\n</body>`);
     },
     configureServer(server) {
+      const icons = path.resolve(root, "../web/icons");
+      const iconType = {
+        "favicon-32.png": "image/png",
+        "apple-touch-icon.png": "image/png",
+        "favicon.ico": "image/x-icon",
+        "manifest.webmanifest": "application/manifest+json",
+      };
       server.middlewares.use((req, res, next) => {
         const url = req.url || "";
         if (url.startsWith("/cat-food-prices/data.json")) {
           res.setHeader("Content-Type", "application/json; charset=utf-8");
           fs.createReadStream(path.join(docs, "data.json")).pipe(res);
           return;
+        }
+        const icon = url.match(/^\/cat-food-prices\/(favicon-32\.png|favicon\.ico|apple-touch-icon\.png|manifest\.webmanifest)(?:\?|$)/);
+        if (icon) {
+          const file = path.join(icons, icon[1]);
+          if (fs.existsSync(file)) {
+            res.setHeader("Content-Type", iconType[icon[1]]);
+            fs.createReadStream(file).pipe(res);
+            return;
+          }
         }
         const image = url.match(/^\/cat-food-prices\/(assets\/products\/[^?]+)/);
         if (image) {

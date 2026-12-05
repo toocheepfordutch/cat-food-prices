@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import CatLayer from "./CatLayer.jsx";
 import {
   COUNTRIES,
-  HTML_LANG,
   LANGS,
   TIP_URL,
   affUrl,
   assetUrl,
   categoryUnit,
   dayMonth,
+  displayHistory,
   displayOffer,
-  dropPercent,
   eur,
   firstOrderLabel,
   historyGap,
@@ -18,16 +17,21 @@ import {
   levelPosition,
   makeT,
   makeTr,
+  offerUnitPrice,
   oneTimeBeside,
+  previewRanks,
   productUrl,
+  purchaseLine,
+  rankShops,
   readLang,
   readSort,
   readTab,
   sectionsOf,
   shipConfirmed,
-  shipLabel,
   shopRel,
+  shortDay,
   sortProducts,
+  trendSeries,
   unitSuffix,
   variantText,
   writeLang,
@@ -35,115 +39,36 @@ import {
   writeTab,
 } from "./format.js";
 
-function MoneyLine({ text }) {
-  const parts = String(text || "").split(/(€[\d.,]+(?:[–-][\d.,]+)?)/);
-  return parts.map((part, index) =>
-    part.startsWith("€") ? (
-      <span key={index} className="whitespace-nowrap">{part}</span>
-    ) : (
-      <span key={index}>{part}</span>
-    ),
-  );
+const LANG_NAME = { zh: "中文", en: "English", nl: "Nederlands" };
+
+function useWide() {
+  const query = "(min-width: 900px)";
+  const [wide, setWide] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setWide(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  return wide;
 }
 
-function Chevron() {
-  return (
-    <svg viewBox="0 0 8 5" className="h-[5px] w-2" aria-hidden="true">
-      <path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
+function recordLow(product) {
+  const best = displayOffer(product);
+  const rows = displayHistory(product).filter((row) => row.pb != null);
+  if (!best || best.pb == null || new Set(rows.map((row) => row.date)).size < 7) return null;
+  const min = Math.min(...rows.map((row) => row.pb), best.pb);
+  const gap = (best.pb / min - 1) * 100;
+  return gap <= 2 + 1e-9 ? { gap, product, best } : null;
 }
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 10 10" className="h-2.5 w-2.5" aria-hidden="true">
-      <path d="M2 8L8 2M4 2h4v4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
+function recordLows(products) {
+  return products.map(recordLow).filter(Boolean).sort((a, b) => a.gap - b.gap).slice(0, 3);
 }
 
-function Check() {
-  return (
-    <svg viewBox="0 0 13 13" className="h-[13px] w-[13px]" aria-hidden="true">
-      <circle cx="6.5" cy="6.5" r="5.2" fill="none" stroke="#695f28" strokeWidth="1.2" />
-      <path d="M3.8 6.6l1.8 1.8 3.6-3.6" fill="none" stroke="#695f28" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CategoryIcon({ id }) {
-  if (id === "wet") {
-    return (
-      <svg viewBox="0 0 16 16" className="h-[15px] w-[15px]" aria-hidden="true">
-        <path d="M3 6.5h10l-.8 6.2a1 1 0 0 1-1 .8H4.8a1 1 0 0 1-1-.8L3 6.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M5 6.5c0-2 1.2-3.2 3-3.2s3 1.2 3 3.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-    );
-  }
-  if (id === "dry") {
-    return (
-      <svg viewBox="0 0 16 16" className="h-[15px] w-[15px]" aria-hidden="true">
-        <circle cx="5" cy="8" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="10.5" cy="6.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="11" cy="10.2" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-    );
-  }
-  if (id === "litter") {
-    return (
-      <svg viewBox="0 0 16 16" className="h-[15px] w-[15px]" aria-hidden="true">
-        <path d="M3.5 5.5h9v7.2a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V5.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M3 5.5h10M6 5.5V4.2h4V5.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 16 16" className="h-[15px] w-[15px]" aria-hidden="true">
-      <path d="M8 2.5v11M3.2 8h9.6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Menu({ label, value, options, onChange, dot = false }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        className="inline-flex h-7 items-center gap-1.5 rounded-full bg-cream px-3 text-xs font-medium tracking-wide text-ink"
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-label={label}
-        onClick={() => setOpen((current) => !current)}
-      >
-        {dot ? <span className="h-2 w-2 shrink-0 rounded-full bg-coral" /> : null}
-        <span className="truncate">{value}</span>
-        <Chevron />
-      </button>
-      {open ? (
-        <ul role="listbox" className="absolute right-0 z-10 mt-1.5 min-w-[168px] rounded-xl bg-paper p-1.5 shadow-card">
-          {options.map((option) => (
-            <li key={option.id}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={option.selected}
-                aria-disabled={option.disabled || undefined}
-                className="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-ink hover:bg-cream aria-selected:bg-cream disabled:text-bark"
-                onClick={() => {
-                  onChange(option);
-                  setOpen(false);
-                }}
-              >
-                <span>{option.label}</span>
-                {option.hint ? <span className="text-[11px] font-semibold text-bark">{option.hint}</span> : null}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
+function cashTags(offer) {
+  return (offer?.tags || []).filter((tag) => tag?.k === "cash" && tag.t);
 }
 
 function inviteHref(invites, portal) {
@@ -153,278 +78,518 @@ function inviteHref(invites, portal) {
   return hit ? String(hit.url).trim() : "";
 }
 
-function cashTagsOf(offer) {
-  return (offer?.tags || []).filter((tag) => tag?.k === "cash" && tag.t);
+function drop1(product) {
+  const value = Number(product?.drop);
+  return Number.isFinite(value) && value > 0 ? value.toFixed(1) : "";
 }
 
-function CashTag({ tag, href, t, tr }) {
-  const label = tr(tag.t);
-  const className = "inline-flex max-w-full items-center rounded-full bg-index px-2.5 py-0.5 text-[11px] font-semibold leading-snug text-ink";
-  if (!href) return <span className={className}>{label}</span>;
+function productName(product, tr) {
+  return `${product.brand} ${tr(product.name)}`.replace(/^(\S+) \1\b/, "$1");
+}
+
+function descLine(product, tr, lang) {
+  const comma = lang === "zh" ? "，" : ", ";
+  return [tr(product.desc), product.pack ? tr(product.pack) : ""].filter(Boolean).join(comma);
+}
+
+function buyKind(offer, t, lang) {
+  if (purchaseLine(offer).subscription) return t("autoship_badge");
+  if (lang === "en") return "One-time";
+  if (lang === "nl") return "Eenmalig";
+  return "單次購買";
+}
+
+function shipShort(offer, t) {
+  if (!offer?.in_stock) return t("oos");
+  if (String(offer.status || "").includes("not_nl")) return t("not_nl");
+  return shipConfirmed(offer) ? t("ok_s") : t("no_s");
+}
+
+function levelWord(level, t) {
+  return ["low", "typical", "high"].includes(level?.level) ? t(`lv_${level.level}`) : "";
+}
+
+function noteText(item, tr) {
+  if (typeof item === "string") return tr(item);
+  if (item && typeof item === "object") return tr(item.detail || item.text || item.item || "");
+  return "";
+}
+
+function visibleItems(items, state) {
+  return items.filter((product) => {
+    if (state.hidden.has(product.id)) return false;
+    const best = displayOffer(product);
+    if (state.deal && !(product.deal || cashTags(best).length)) return false;
+    if (state.brands.size && !state.brands.has(product.brand)) return false;
+    if (state.age && !(product.age === state.age || product.age === "all" || !product.age)) return false;
+    return true;
+  });
+}
+
+function CatIcon({ id }) {
+  if (id === "wet") {
+    return (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 6.5h10l-.8 6.2a1 1 0 0 1-1 .8H4.8a1 1 0 0 1-1-.8L3 6.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M5 6.5c0-2 1.2-3.2 3-3.2s3 1.2 3 3.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    );
+  }
+  if (id === "dry") {
+    return (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="5" cy="8" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="10.5" cy="6.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="11" cy="10.2" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    );
+  }
+  if (id === "litter") {
+    return (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3.5 5.5h9v7.2a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V5.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M3 5.5h10M6 5.5V4.2h4V5.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    );
+  }
   return (
-    <a
-      className={`${className} underline decoration-coral underline-offset-2 hover:bg-[#c9d7fb]`}
-      href={href}
-      target="_blank"
-      rel={shopRel()}
-      title={t("invite_title", tag.p || "")}
-    >
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 2.5v11M3.2 8h9.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M3 9 9 3M5 3h4v4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 2.2v7.2M5.4 4.8 8 2.2l2.6 2.6M3.2 8.2v4a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 9 6" aria-hidden="true">
+      <path d="M1 1.2 4.5 4.8 8 1.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Check() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.2 6.2 4.8 8.8 9.8 3.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function TrendIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 11l4-4 3 3 5-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function smoothPath(points) {
+  if (points.length < 3) return `M${points.map((point) => point.join(",")).join("L")}`;
+  let path = `M${points[0][0]},${points[0][1]}`;
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const p0 = points[index - 1] || points[index];
+    const p1 = points[index];
+    const p2 = points[index + 1];
+    const p3 = points[index + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    const clampY = (y, a, b) => Math.min(Math.max(y, Math.min(a, b)), Math.max(a, b));
+    path += `C${c1[0].toFixed(1)},${clampY(c1[1], p1[1], p2[1]).toFixed(1)} ${c2[0].toFixed(1)},${clampY(c2[1], p1[1], p2[1]).toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  return path;
+}
+
+function GoButton({ best, primary, small, t, tr }) {
+  const size = small ? " sm" : "";
+  if (best && shipConfirmed(best) && best.url) {
+    return (
+      <a className={`btn gobtn${primary ? " primary" : ""}${size}`} href={affUrl(best.url)} target="_blank" rel={shopRel()}>
+        {t("go_x", tr(best.shop))} <ArrowIcon />
+      </a>
+    );
+  }
+  return <span className={`btn off${size}`}>{t("no_s")}</span>;
+}
+
+function StatusLine({ best, extra, t, tr, lang }) {
+  if (!best) return <p className="st">{t("no_offer")}</p>;
+  const confirmed = shipConfirmed(best);
+  const bits = [];
+  if (!(confirmed && best.url)) bits.push(<span key="shop">{tr(best.shop)}</span>);
+  bits.push(
+    <span key="ship" className={confirmed ? "ok" : undefined}>
+      {confirmed ? <Check /> : null}
+      {shipShort(best, t)}
+    </span>,
+  );
+  bits.push(<span key="kind">{buyKind(best, t, lang)}</span>);
+  if (extra) bits.push(<span key="extra">{extra}</span>);
+  const nodes = [];
+  bits.forEach((bit, index) => {
+    if (index) nodes.push(<span className="sep" key={`sep-${index}`}>·</span>);
+    nodes.push(bit);
+  });
+  return <p className="st">{nodes}</p>;
+}
+
+function CashChip({ tag, invites, t, tr }) {
+  const href = inviteHref(invites, tag.p);
+  const label = tr(tag.t);
+  if (!href) return <span className="chip">{label}</span>;
+  return (
+    <a className="chip cash" href={href} target="_blank" rel={shopRel()} title={t("invite_title", tag.p || "")}>
       {label}
     </a>
   );
 }
 
-function LevelBar({ level, base, t, lang }) {
+function LevelBlock({ product, t, lang }) {
+  const level = product.level;
+  if (!level || level.status !== "ok") return null;
   if (levelIsFlat(level)) {
     return (
-      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="inline-flex items-center rounded-full bg-cream px-2 py-0.5 text-[11px] font-semibold text-bark">{t("lv_stable")}</span>
-        <span className="text-[11px] text-bark">{t("lv_n", level.n)}</span>
+      <div className="lvl">
+        <div className="hd">
+          <span className="chip">{t("lv_stable")}</span>
+          <span className="n">{t("lv_n", level.n)}</span>
+        </div>
       </div>
     );
   }
   const pos = levelPosition(level);
   if (pos == null) return null;
-  const suffix = unitSuffix(base, t);
-  const word = ["low", "typical", "high"].includes(level.level) ? t(`lv_${level.level}`) : "";
-  const now = `${eur(level.cur, base, lang)}/${suffix}`;
-  const low = eur(level.p25, base, lang);
-  const high = eur(level.p75, base, lang);
-  const tagClass = {
-    low: "bg-[#e5f5ee] text-[#0f7a55]",
-    typical: "bg-cream text-bark",
-    high: "bg-[#fff1e2] text-coral",
-  }[level.level] || "bg-cream text-bark";
+  const word = levelWord(level, t);
+  const suffix = unitSuffix(product.base, t);
+  const now = `${eur(level.cur, product.base, lang)}/${suffix}`;
+  const tone = level.level === "low" || level.level === "high" ? `lv-${level.level}` : "";
   return (
-    <div className="mt-4">
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
-        <span className="font-semibold text-bark">{t("lv_now")}</span>
-        {word ? <b className={`rounded-full px-2 py-0.5 text-[11px] ${tagClass}`}>{word}</b> : null}
-        <span className="text-[11px] text-bark sm:ml-auto">{t("lv_n", level.n)}</span>
+    <div className="lvl">
+      <div className="hd">
+        <span>{t("lv_now")}</span>
+        {word ? <span className={`chip ${tone}`}>{word}</span> : null}
+        <span className="n">{t("lv_n", level.n)}</span>
       </div>
-      <div
-        className="relative mt-2 flex h-2 gap-0.5"
-        role="img"
-        aria-label={t("lv_aria", now, word, low, high)}
-      >
-        <span className="h-full flex-1 rounded-l-full bg-[#bfe3d2]" />
-        <span className="h-full flex-1 bg-[#e7e0d6]" />
-        <span className="h-full flex-1 rounded-r-full bg-[#f6d2b8]" />
-        <span
-          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink bg-paper shadow"
-          style={{ left: `${(pos * 100).toFixed(1)}%` }}
-        />
+      <div className="bar" role="img" aria-label={t("lv_aria", now, word, eur(level.p25, product.base, lang), eur(level.p75, product.base, lang))}>
+        <span />
+        <span />
+        <span />
+        <u style={{ left: `${(pos * 100).toFixed(1)}%` }} />
       </div>
-      <div className="mt-1 grid grid-cols-3 gap-2 text-[11px] leading-tight tabular-nums text-bark">
-        <span>{t("lv_scale_low", low)}</span>
-        <span className="text-center">{t("lv_typical")}</span>
-        <span className="text-right">{t("lv_scale_high", high)}</span>
+      <div className="scale">
+        <span>{t("lv_scale_low", eur(level.p25, product.base, lang))}</span>
+        <span>{t("lv_typical")}</span>
+        <span>{t("lv_scale_high", eur(level.p75, product.base, lang))}</span>
       </div>
     </div>
   );
 }
 
-function ProductCard({ product, lowest, invites, t, tr, lang }) {
-  const best = displayOffer(product);
-  const oneTime = oneTimeBeside(product, best);
+function TrendBlock({ product, wide, t, lang }) {
+  const series = trendSeries(product);
   const suffix = unitSuffix(product.base, t);
-  const price = best ? eur(best.pb, product.base, lang) : "—";
-  const ship = shipLabel(best, t);
-  const confirmed = shipConfirmed(best);
-  const shipTag = (best?.tags || []).find((tag) => tag.k === "ship");
-  const cashTags = cashTagsOf(best);
-  const href = productUrl(product.id);
-  const name = tr(product.name);
-  const desc = tr(product.desc);
-  const gap = historyGap(product, best);
-  const drop = dropPercent(product);
-  const firstLabel = firstOrderLabel(best, product.base, lang, t);
-  const hasBadges = Boolean(gap || drop || firstLabel || cashTags.length);
-
+  const drop = drop1(product);
+  const gid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const head = (
+    <div className="hd">
+      <h4><TrendIcon />{t("chart_h", suffix)}</h4>
+      {drop ? <span className="chip blue">{t("drop_badge", drop)}</span> : null}
+    </div>
+  );
+  if (!series.enough) {
+    return (
+      <div className="trend">
+        {head}
+        <p className="wait">{t("trend_one", product.date, "")}</p>
+      </div>
+    );
+  }
+  const width = wide ? 740 : 300;
+  const height = wide ? 96 : 84;
+  const padL = 8;
+  const padR = 8;
+  const padT = 10;
+  const padB = 8;
+  const ms = (date) => Date.parse(`${date}T00:00:00Z`);
+  const start = ms(series.points[0].date);
+  const end = ms(series.points.at(-1).date);
+  const values = series.points.map((point) => point.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = (max - min) * 0.12 || 0.05;
+  const xOf = (point) => padL + ((ms(point.date) - start) / Math.max(1, end - start)) * (width - padL - padR);
+  const yOf = (value) => padT + (height - padT - padB) * (1 - (value - (min - pad)) / ((max + pad) - (min - pad)));
+  const points = series.points.map((point) => [Number(xOf(point).toFixed(1)), Number(yOf(point.value).toFixed(1))]);
+  const path = smoothPath(points);
+  const first = series.points[0];
+  const last = series.points.at(-1);
+  const fmt = (point) => `${shortDay(point.date, lang)}（${eur(point.value, product.base, lang)}）`;
+  const lowMid = series.lowIndex !== 0 && series.lowIndex !== series.points.length - 1;
   return (
-    <article className="relative min-w-0 rounded-xl bg-paper px-4 py-5 shadow-card sm:px-6 sm:py-6">
-      {lowest ? (
-        <span className="absolute -top-2.5 left-6 inline-flex h-5 items-center gap-1.5 rounded-full bg-ribbon px-3 text-[11px] font-bold tracking-[0.05em] text-[#211b00]">
-          <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
-            <circle cx="6" cy="6" r="4.2" fill="none" stroke="#211b00" strokeWidth="1.2" />
-            <path d="M6 3.4v2.8l1.6 1" fill="none" stroke="#211b00" strokeWidth="1.2" strokeLinecap="round" />
-          </svg>
-          {t("lowest_here")}
-        </span>
+    <div className="trend">
+      {head}
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t("trend_aria")}>
+        <defs>
+          <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#4f5d7a" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#4f5d7a" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={`${path}L${points.at(-1)[0]},${height - padB}L${points[0][0]},${height - padB}Z`} fill={`url(#${gid})`} />
+        <path d={path} fill="none" stroke="#4f5d7a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={points[0][0]} cy={points[0][1]} r="3.5" fill="#4f5d7a" />
+        {lowMid ? (
+          <circle cx={points[series.lowIndex][0]} cy={points[series.lowIndex][1]} r="3.5" fill="#f2e39f" stroke="#26221f" strokeWidth="1.4">
+            <title>{t("lowest")} {fmt(series.points[series.lowIndex])}</title>
+          </circle>
+        ) : null}
+        <circle cx={points.at(-1)[0]} cy={points.at(-1)[1]} r="4" fill="#cf442e">
+          <title>{t("today")} {fmt(last)}</title>
+        </circle>
+      </svg>
+      <div className="axis">
+        <b>{fmt(first)}</b>
+        <span>{t("lv_n", series.points.length)}</span>
+        <b className="end">{fmt(last)}</b>
+      </div>
+    </div>
+  );
+}
+
+function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
+  const groups = rankShops(product);
+  if (!groups.length) return null;
+  const suffix = unitSuffix(product.base, t);
+  const preview = previewRanks(groups);
+  const list = open ? groups : preview.shown;
+  return (
+    <div className="rank">
+      <h4>{t("rank_h")}</h4>
+      <ol>
+        {list.map((group) => {
+          const offer = group.offer;
+          const variant = variantText(tr(offer.variant)) || (product.pack ? tr(product.pack) : "");
+          const first = firstOrderLabel(offer, product.base, lang, t);
+          const tags = [];
+          if (group.differentSize) tags.push({ key: "size", text: t("diff_size") });
+          if (first) tags.push({ key: "first", text: first });
+          return (
+            <li key={`${group.shop}-${offer.variant || ""}-${offer.url || ""}`} className={group.confirmed ? undefined : "un"}>
+              <span className={group.rank ? "rk" : "rk none"}>{group.rank ?? "–"}</span>
+              <div>
+                <div className="rk-shop">{tr(group.shop)}</div>
+                <div className="rk-sub">
+                  <b>{eur(group.price, product.base, lang)}/{suffix}</b>
+                  {" · "}
+                  {variant}
+                  {" · "}
+                  {buyKind(offer, t, lang)}
+                </div>
+              </div>
+              <div className="rk-right">
+                <span className={group.confirmed ? "ok" : undefined}>{group.confirmed ? "✓ " : ""}{shipShort(offer, t)}</span>
+                {group.openable ? (
+                  <a className="btn sm" href={affUrl(offer.url)} target="_blank" rel={shopRel()}>{t("go")}</a>
+                ) : null}
+              </div>
+              {tags.length || cashTags(offer).length ? (
+                <div className="rk-tags">
+                  {tags.map((tag) => <span key={tag.key} className="chip first">{tag.text}</span>)}
+                  {cashTags(offer).map((tag, index) => (
+                    <CashChip key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} invites={invites} t={t} tr={tr} />
+                  ))}
+                </div>
+              ) : null}
+              {group.others.length ? (
+                <div className="rk-others">
+                  <b>{t("other_variants")}</b>
+                  {" "}
+                  {group.others.map((item, index) => (
+                    <span key={`${item.variant || item.size || index}`}>
+                      {index ? " ｜ " : ""}
+                      {variantText(tr(item.variant)) || item.size} {eur(offerUnitPrice(item), product.base, lang)}/{suffix}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+      {preview.hidden.length ? (
+        <button type="button" className="link-btn" onClick={onToggle}>
+          {open ? t("show_less") : t("show_rest", preview.hiddenOffers)}
+        </button>
       ) : null}
-      <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="flex items-center gap-4">
-          <a href={href} className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-cream">
-            {product.image ? (
-              <img src={assetUrl(product.image)} alt="" className="h-full w-full object-contain" width="64" height="64" />
-            ) : (
-              <span aria-hidden="true">🐱</span>
-            )}
-          </a>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-bark">{product.brand}</p>
-            <h2 className="font-display text-2xl font-bold leading-tight">
-              <a href={href} className="hover:text-coral">{name}</a>
-            </h2>
-            {desc ? <p className="mt-0.5 text-[13px] font-medium leading-snug text-bark">{desc}</p> : null}
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-semibold text-slate">
-              {best ? <span>{tr(best.shop)}</span> : t("no_offer")}
-              {best ? <span className="font-normal text-bark">·</span> : null}
-              {best ? <span className="font-medium text-bark">{tr(best.basis)}</span> : null}
-            </p>
-            {best ? (
-              <p className={`mt-0.5 flex flex-wrap items-center gap-1.5 text-[13px] font-medium leading-snug ${confirmed ? "text-olive" : "text-bark"}`}>
-                {confirmed ? <Check /> : null}
-                <span>{ship}</span>
-              </p>
-            ) : null}
-            {shipTag ? (
-              <p className="mt-0.5 text-[13px] font-medium leading-snug text-bark">
-                <MoneyLine text={tr(shipTag.t)} />
-              </p>
-            ) : null}
+    </div>
+  );
+}
+
+function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, invites, wide, t, tr, lang }) {
+  const best = displayOffer(product);
+  const suffix = unitSuffix(product.base, t);
+  const oneTime = oneTimeBeside(product, best);
+  const shops = rankShops(product).length;
+  const gap = historyGap(product, best);
+  const drop = drop1(product);
+  const first = best ? firstOrderLabel(best, product.base, lang, t) : "";
+  const word = levelWord(product.level, t);
+  const price = best ? eur(best.pb, product.base, lang) : "—";
+  const href = productUrl(product.id);
+  const go = <GoButton best={best} primary={lowest} t={t} tr={tr} />;
+  return (
+    <article className={open ? "card open" : "card"}>
+      <div className="rowtop">
+        <a className="thumb" href={href} aria-label={product.brand}>
+          {product.image ? <img src={assetUrl(product.image)} alt="" width="40" height="40" /> : "🐱"}
+        </a>
+        <div className="main">
+          <div className="nameline">
+            <h3><a href={href}>{productName(product, tr)}</a></h3>
+            {gap ? <span className="chip gap">{gap.kind === "at_low" ? t("at_low") : t("above_low", gap.pct)}</span> : null}
           </div>
+          <StatusLine best={best} extra={descLine(product, tr, lang)} t={t} tr={tr} lang={lang} />
         </div>
-        <div className="shrink-0 text-right">
-          <p>
-            <strong className="font-display text-[32px] font-bold leading-none tracking-[-0.03em] tabular-nums">{price}</strong>
-            {best ? <span className="text-sm text-bark">/{suffix}</span> : null}
-          </p>
-          {best ? <p className="mt-1.5 text-[11px] font-semibold leading-tight text-bark">{t("total", eur(best.price, "kg", lang))}</p> : null}
+        <div className="price">
+          <b>{price}</b>
+          {best ? <small>/{suffix}</small> : null}
+          {best ? <em>{t("total", eur(best.price, "kg", lang))}</em> : null}
+        </div>
+        {wide ? <div className="godesk">{go}</div> : null}
+        <div className="rowact">
+          <div className="left">
+            <button type="button" className="toggle" aria-expanded={open} onClick={onToggle}>
+              {open ? t("hide") : t("n_shops", shops)} <Chevron />
+            </button>
+            {drop ? <span className="chip drop">{t("drop_pct", drop)}</span> : null}
+            {first ? <span className="chip first">{first}</span> : null}
+            {best ? cashTags(best).map((tag, index) => (
+              <CashChip key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} invites={invites} t={t} tr={tr} />
+            )) : null}
+            {word && !levelIsFlat(product.level) ? <span className={`chip lv-${product.level.level}`}>{t("lv_h")}{lang === "zh" ? "：" : ": "}{word}</span> : null}
+          </div>
+          {wide ? null : <span className="gomobile">{go}</span>}
         </div>
       </div>
-      {hasBadges ? (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {gap?.kind === "above" ? (
-            <span className="inline-flex items-center rounded-full bg-coral px-2.5 py-0.5 text-[11px] font-semibold text-white">{t("above_low", gap.pct)}</span>
-          ) : null}
-          {gap?.kind === "at_low" ? (
-            <span className="inline-flex items-center rounded-full bg-cream px-2.5 py-0.5 text-[11px] font-semibold text-olive">{t("at_low")}</span>
-          ) : null}
-          {drop ? (
-            <span className="inline-flex items-center rounded-full bg-[#e5f5ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#0f7a55]" title={t("drop_badge", drop)}>
-              {t("drop_pct", drop)}
-            </span>
-          ) : null}
-          {firstLabel ? (
-            <span className="inline-flex items-center rounded-full bg-ribbon px-2.5 py-0.5 text-[11px] font-semibold text-[#211b00]">{firstLabel}</span>
-          ) : null}
-          {cashTags.map((tag, index) => (
-            <CashTag key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} href={inviteHref(invites, tag.p)} t={t} tr={tr} />
-          ))}
-        </div>
-      ) : null}
-      <LevelBar level={product.level} base={product.base} t={t} lang={lang} />
-      {best ? (
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
-          <div className="min-w-0 text-[13px] text-bark">
-            <p className="font-mono text-xs font-semibold tracking-wide">
-              {variantText(tr(best.variant))}
-              {product.pack ? ` · ${tr(product.pack)}` : ""}
-            </p>
-            {best.autoship ? <p className="mt-1 font-semibold text-coral">{t("autoship_badge")}</p> : null}
-            {oneTime ? (
-              <p className="mt-1">
-                {t("alt_once")}{" "}
-                <a className="font-semibold text-ink underline decoration-coral/40 underline-offset-2" href={affUrl(oneTime.url)} target="_blank" rel={shopRel()}>
-                  {tr(oneTime.shop)}
-                </a>{" "}
-                {eur(oneTime.pb, product.base, lang)}/{suffix}
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a className="text-xs font-semibold text-bark underline-offset-2 hover:text-ink hover:underline" href={href}>
-              {t("open_product")}
-            </a>
-            <a
-              className={`inline-flex h-10 min-w-[138px] items-center justify-center gap-1.5 rounded-full px-5 text-sm font-semibold ${
-                lowest ? "bg-coral text-white hover:bg-[#b23826]" : "bg-cream text-ink hover:bg-[#f3ecdf]"
-              }`}
-              href={affUrl(best.url)}
-              target="_blank"
-              rel={shopRel()}
-            >
-              {t("go_to", tr(best.shop))} <Arrow />
-            </a>
-          </div>
-        </div>
-      ) : null}
+      {open ? <div className="more">
+        {oneTime ? (
+          <p className="onetime">
+            {t("alt_once")}{" "}
+            <a href={affUrl(oneTime.url)} target="_blank" rel={shopRel()}>{tr(oneTime.shop)}</a>
+            {" "}
+            {eur(oneTime.pb, product.base, lang)}/{suffix}
+          </p>
+        ) : null}
+        <LevelBlock product={product} t={t} lang={lang} />
+        <TrendBlock product={product} wide={wide} t={t} lang={lang} />
+        <RankBlock product={product} open={rankOpen} onToggle={onToggleRank} invites={invites} t={t} tr={tr} lang={lang} />
+        <a className="full" href={href}>{t("full")}</a>
+      </div> : null}
     </article>
   );
 }
 
-function MoneyBlocks({ data, t, tr }) {
-  const promos = data.promos || [];
-  const invites = (data.cashback_invites || []).filter((item) => item?.url && item?.name);
-  if (!promos.length && !invites.length) return null;
+function LowCard({ item, t, tr, lang }) {
+  const { product, best, gap } = item;
+  const suffix = unitSuffix(product.base, t);
   return (
-    <div className="mt-8 flex flex-col gap-4">
-      {promos.length ? (
-        <section aria-labelledby="promos-h" className="rounded-xl bg-paper px-6 py-6 shadow-card">
-          <h2 id="promos-h" className="font-display text-xl font-bold tracking-[-0.03em]">{t("promos_title")}</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {promos.map((promo) => {
-              const href = String(promo.url || "").trim();
-              const shop = promo.shop || "";
-              return (
-                <li key={`${shop}-${promo.text || ""}`} className="rounded-xl bg-cream px-4 py-3">
-                  <p className="font-semibold">
-                    {href ? (
-                      <a className="underline decoration-coral underline-offset-2 hover:text-coral" href={href} target="_blank" rel={shopRel()}>
-                        {shop}
-                      </a>
-                    ) : shop}
-                  </p>
-                  {promo.text ? <p className="mt-1 text-sm leading-relaxed text-bark">{tr(promo.text)}</p> : null}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : null}
-      {invites.length ? (
-        <section aria-labelledby="cb-h" className="rounded-xl bg-paper px-6 py-6 shadow-card">
-          <h2 id="cb-h" className="font-display text-xl font-bold tracking-[-0.03em]">{t("cb_title")}</h2>
-          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-bark">{t("cb_desc")}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {invites.map((item) => (
-              <div key={item.name} className="flex max-w-full flex-col items-start gap-1">
-                <a
-                  className="inline-flex h-11 max-w-full items-center gap-3 rounded-full bg-cream px-4 text-sm font-semibold text-ink hover:bg-[#f3ecdf]"
-                  href={item.url}
-                  target="_blank"
-                  rel={shopRel()}
-                  aria-label={t("cb_aria", item.name)}
-                >
-                  <span>{item.name}</span>
-                  <span className="text-coral">{t("cb_btn")}</span>
-                </a>
-                {String(item.note || "").trim() ? <p className="px-2 text-[11px] leading-snug text-bark">{tr(item.note)}</p> : null}
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-    </div>
+    <article className="low">
+      <div className="tag">
+        <span className="chip rec">{t("low_chip")}</span>
+        <span>{gap < 0.05 ? t("low_eq") : t("low_gap", gap.toFixed(1))}</span>
+      </div>
+      <h3>{productName(product, tr)}</h3>
+      <StatusLine best={best} t={t} tr={tr} lang={lang} />
+      <div className="price">
+        <b>{eur(best.pb, product.base, lang)}</b>
+        <small>/{suffix}</small>
+      </div>
+      <GoButton best={best} small t={t} tr={tr} />
+    </article>
+  );
+}
+
+function CatButtons({ sections, activeId, onPick, t }) {
+  return sections.map((section) => (
+    <button
+      key={section.id}
+      type="button"
+      className="cat-btn"
+      role="tab"
+      aria-selected={section.id === activeId}
+      onClick={() => onPick(section.id)}
+    >
+      <CatIcon id={section.id} />
+      <span>{t(`nav_${section.id}`)}</span>
+      <em>{section.items.length}</em>
+    </button>
+  ));
+}
+
+function SortSelect({ value, onChange, t }) {
+  return (
+    <select className="tb-sel" aria-label={t("sort_label")} value={value} onChange={(event) => onChange(event.target.value)}>
+      <option value="cheap">{t("sort_cheap")}</option>
+      <option value="drop">{t("sort_drop")}</option>
+      <option value="recent">{t("sort_recent")}</option>
+    </select>
+  );
+}
+
+function FilterButton({ count, onClick, t }) {
+  return (
+    <button type="button" className="btn soft" onClick={onClick}>
+      {t("filt")}{count ? ` · ${count}` : ""}
+    </button>
   );
 }
 
 export default function Home() {
+  const wide = useWide();
   const [lang, setLang] = useState(readLang);
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [category, setCategory] = useState("wet");
   const [sort, setSort] = useState(readSort);
-  const [countryNote, setCountryNote] = useState(false);
+  const [deal, setDeal] = useState(false);
+  const [brands, setBrands] = useState(() => new Set());
+  const [age, setAge] = useState("");
+  const [hidden, setHidden] = useState(() => new Set());
+  const [openIds, setOpenIds] = useState(() => new Set());
+  const [rankOpen, setRankOpen] = useState(() => new Set());
+  const [sheet, setSheet] = useState(false);
+  const [toast, setToast] = useState(false);
+  const base = import.meta.env.BASE_URL;
 
   useEffect(() => {
+    document.title = "Cat Prices";
     writeLang(lang);
   }, [lang]);
 
   useEffect(() => {
+    if (!toast) return undefined;
+    const timer = setTimeout(() => setToast(false), 1600);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
     let cancelled = false;
-    fetch(`${import.meta.env.BASE_URL}data.json`)
+    fetch(`${base}data.json`)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();
@@ -432,8 +597,13 @@ export default function Home() {
       .then((json) => {
         if (cancelled) return;
         setData(json);
-        const sections = sectionsOf(json.products || []);
-        setCategory(readTab(sections.map((section) => section.id)));
+        const nextSections = sectionsOf(json.products || []);
+        const saved = readTab(nextSections.map((section) => section.id));
+        const section = nextSections.find((item) => item.id === saved) || nextSections[0];
+        if (!section) return;
+        setCategory(section.id);
+        const first = sortProducts(section.items, readSort())[0];
+        setOpenIds(new Set(first ? [first.id] : []));
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -441,180 +611,357 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [base]);
 
   const t = useMemo(() => makeT(data?.ui, lang), [data, lang]);
   const tr = useMemo(() => makeTr(data?.i18n, lang), [data, lang]);
   const sections = useMemo(() => sectionsOf(data?.products || []), [data]);
   const active = sections.find((section) => section.id === category) || sections[0];
-  const products = useMemo(() => sortProducts(active?.items || [], sort), [active, sort]);
+  const filterState = useMemo(() => ({ hidden, deal, brands, age }), [hidden, deal, brands, age]);
+  const list = useMemo(
+    () => sortProducts(visibleItems(active?.items || [], filterState), sort),
+    [active, filterState, sort],
+  );
+  const lows = useMemo(() => recordLows(data?.products || []), [data]);
   const lowestId = useMemo(() => {
-    const ranked = (active?.items || []).map((product) => ({ product, offer: displayOffer(product) })).filter((item) => item.offer?.pb != null);
+    const ranked = (active?.items || [])
+      .map((product) => ({ product, offer: displayOffer(product) }))
+      .filter((item) => item.offer?.pb != null);
     if (!ranked.length) return null;
     return ranked.reduce((best, item) => (item.offer.pb < best.offer.pb ? item : best)).product.id;
   }, [active]);
-
-  useEffect(() => {
-    if (!data) return;
-    const title = tr(data.title) || t("brand");
-    document.title = `${title}${t("title_suffix")}`;
-    document.documentElement.lang = HTML_LANG[lang];
-  }, [data, lang, t, tr]);
-
+  const invites = (data?.cashback_invites || []).filter((item) => item?.url && item?.name);
+  const activeCount = (deal ? 1 : 0) + brands.size + (age ? 1 : 0) + hidden.size;
   const updated = data ? (lang === "zh" && data.updated_zh ? data.updated_zh : dayMonth(data.updated, lang)) : "";
   const next = data ? (lang === "zh" && data.next_zh ? data.next_zh : dayMonth(data.next, lang)) : "";
-  const country = COUNTRIES[0];
+  const countLabel = !active
+    ? ""
+    : list.length === active.items.length
+      ? t("n_items", active.items.length)
+      : t("n_items_of", list.length, active.items.length);
 
   function chooseCategory(id) {
+    const section = sections.find((item) => item.id === id);
     setCategory(id);
     writeTab(id);
+    setBrands(new Set());
+    setAge("");
+    setHidden(new Set());
+    setDeal(false);
+    setRankOpen(new Set());
+    const first = sortProducts(section?.items || [], sort)[0];
+    setOpenIds(new Set(first ? [first.id] : []));
+    const scroller = document.getElementById("scroll");
+    if (scroller) scroller.scrollTop = 0;
   }
 
-  function chooseSort(id) {
-    setSort(id);
-    writeSort(id);
+  function chooseSort(value) {
+    setSort(value);
+    writeSort(value);
+  }
+
+  function toggleSet(setter, id) {
+    setter((current) => {
+      const nextSet = new Set(current);
+      if (nextSet.has(id)) nextSet.delete(id);
+      else nextSet.add(id);
+      return nextSet;
+    });
+  }
+
+  async function share() {
+    const url = window.location.href.split("#")[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t("brand"), text: t("save"), url });
+      } catch {
+        /* 使用者取消分享 */
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setToast(true);
+    } catch {
+      /* 沒有剪貼簿時不把錯誤送進主控台 */
+    }
+  }
+
+  const brandsInCat = [...new Set((active?.items || []).map((product) => product.brand))];
+  const agesInCat = [...new Set((active?.items || []).map((product) => product.age).filter(Boolean))];
+  const showAge = agesInCat.some((item) => item !== "all") && new Set((active?.items || []).map((product) => product.age)).size > 1;
+  const shopNotes = [];
+  for (const product of data?.products || []) {
+    const offer = (product.offers || []).find((item) => item.detail);
+    if (!offer) continue;
+    shopNotes.push({ product, offer });
+    if (shopNotes.length >= 6) break;
   }
 
   return (
-    <div className="min-h-screen bg-[#EAEAEA] text-ink">
-      <div className="relative flex min-h-screen w-full flex-col overflow-hidden rounded-bl-[140px] rounded-br-none rounded-tl-none rounded-tr-[140px] bg-[#282828] pb-40 pt-6 sm:pb-64 sm:pt-7">
-        <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 sm:px-10 md:px-16">
-          <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-paper px-6 py-3.5 shadow-card">
-            <a href={import.meta.env.BASE_URL} className="flex min-w-0 items-center gap-2">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-ink font-display text-sm font-bold text-paper">C</span>
-              <p className="font-display text-xl font-bold tracking-[-0.03em]">{t("brand")}</p>
-            </a>
-            <div className="flex gap-2">
-              <Menu
-                dot
-                label={t("country_label")}
-                value={t(country.label)}
-                options={COUNTRIES.map((item) => ({
-                  id: item.id,
-                  label: t(item.label),
-                  hint: item.open ? "" : t("country_soon"),
-                  disabled: !item.open,
-                  selected: item.id === "nl",
-                }))}
-                onChange={(option) => {
-                  if (option.id !== "nl") setCountryNote(true);
-                }}
-              />
-              <Menu
-                label={t("lang_label")}
-                value={lang === "zh" ? "中文" : lang === "nl" ? "Nederlands" : "English"}
-                options={LANGS.map((id) => ({
-                  id,
-                  label: id === "zh" ? "中文" : id === "nl" ? "Nederlands" : "English",
-                  selected: id === lang,
-                }))}
-                onChange={(option) => setLang(option.id)}
-              />
-            </div>
-          </header>
+    <div className="frame" data-frame="">
+      <header className="top">
+        <a className="brand" href={base}>
+          <img className="logo" src={`${base}logo/logo-cat-h-dark.svg`} alt="Cat Prices" height="28" />
+        </a>
+        <p className="sub">{t("hero_line")}</p>
+        <div className="pickers">
+          <label className="pick">
+            <i />
+            <span className="val">{t("country_nl")}</span>
+            <select aria-label={t("country_label")} value="nl" onChange={() => {}}>
+              {COUNTRIES.map((item) => (
+                <option key={item.id} value={item.id} disabled={!item.open}>
+                  {t(item.label)}{item.open ? "" : `（${t("country_soon")}）`}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="pick">
+            <span className="val">{LANG_NAME[lang]}</span>
+            <select aria-label={t("lang_label")} value={lang} onChange={(event) => setLang(event.target.value)}>
+              {LANGS.map((id) => <option key={id} value={id}>{LANG_NAME[id]}</option>)}
+            </select>
+          </label>
+        </div>
+      </header>
 
-          {countryNote ? <p className="mt-4 rounded-xl bg-ribbon px-6 py-2.5 text-xs font-medium text-[#211b00]">{t("country_note")}</p> : null}
+      {wide && active ? (
+        <aside className="side" aria-label={t("nav_aria")}>
+          <div className="box">
+            <div role="tablist" aria-label={t("nav_aria")}>
+              <CatButtons sections={sections} activeId={active.id} onPick={chooseCategory} t={t} />
+            </div>
+            <p className="unit">{t("std_units")}：<b>{categoryUnit(active.items, t)}</b></p>
+          </div>
+          <div className="box">
+            <SortSelect value={sort} onChange={chooseSort} t={t} />
+            <FilterButton count={activeCount} onClick={() => setSheet(true)} t={t} />
+          </div>
+          <p className="fresh">{t("updated_on", updated)}<br />{t("next_on", next)}</p>
+        </aside>
+      ) : null}
 
-          <section className="relative mt-4 flex flex-wrap items-end justify-between gap-6 overflow-hidden rounded-xl bg-paper px-6 py-6 shadow-card">
-            <div className="pl-14 md:pl-16">
-              <h1 className="font-display text-2xl font-semibold tracking-[-0.03em]">{data ? tr(data.title) : t("brand")}</h1>
-              <p className="mt-2 max-w-[62ch] text-sm text-bark">{t("hero_line")}</p>
+      <div className="scroll-fade" aria-hidden="true" />
+      <main className="scroll" id="scroll">
+        <div className="scroll-in">
+          <section className="save" aria-label={t("save")}>
+            <div>
+              <b>{t("save")}</b>
+              <small>{t("save_s")}</small>
             </div>
-            <div className="relative z-[1] flex flex-wrap items-center gap-2 pb-0.5">
-              <span className="rounded-full bg-index px-2.5 py-1 text-xs font-medium tracking-wide text-[#0c1b34]">
-                {data ? t("updated_on", updated) : t("loading")}
-              </span>
-              {data ? <span className="font-mono text-xs font-semibold tracking-wide text-bark">{t("next_on", next)}</span> : null}
-            </div>
-            <span className="pointer-events-none absolute -right-4 -top-8 h-24 w-24 rounded-full bg-ribbon/40" />
+            <button type="button" className="btn soft" onClick={share}><ShareIcon />{t("share")}</button>
           </section>
 
-          <div className="mt-4 grid items-start gap-4 lg:grid-cols-[246px_minmax(0,1fr)]">
-            <aside className="rounded-xl bg-paper p-4 shadow-card">
-              <p className="mb-2 flex items-center justify-between text-xs font-bold tracking-[0.05em] text-bark">
-                {t("nav_aria")}
-                <span className="h-2 w-2 rounded-full bg-coral" />
-              </p>
-              <ul className="flex flex-col gap-1.5" role="tablist" aria-label={t("nav_aria")}>
-                {sections.map((section) => {
-                  const selected = section.id === active?.id;
-                  return (
-                    <li key={section.id}>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => chooseCategory(section.id)}
-                        className={`flex w-full items-center justify-between gap-2 rounded-full px-4 ${
-                          selected ? "h-[46px] bg-coral text-lg font-semibold text-white" : "h-10 bg-cream text-base font-medium text-ink hover:bg-[#f3ecdf]"
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <CategoryIcon id={section.id} />
-                          {t(`nav_${section.id}`)}
-                        </span>
-                        {selected ? (
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#fcf9f8]" />
-                        ) : (
-                          <span className="font-mono text-xs font-semibold text-bark">{section.items.length}</span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-4 rounded-lg bg-cream px-3 py-2.5 text-center">
-                <p className="text-xs font-semibold tracking-wide text-bark">{t("std_units")}</p>
-                <p className="mt-0.5 font-display text-sm font-bold">{active ? categoryUnit(active.items, t) : ""}</p>
+          {lows.length ? (
+            <section className="sec" aria-labelledby="low-h">
+              <h2 id="low-h">{t("low_h")}<small>{t("low_note")}</small></h2>
+              <div className="lows">
+                {lows.map((item) => <LowCard key={item.product.id} item={item} t={t} tr={tr} lang={lang} />)}
               </div>
-              <label className="mt-4 block text-xs font-semibold tracking-wide text-bark">
-                {t("sort_label")}
-                <select
-                  className="mt-1.5 h-10 w-full rounded-full bg-cream px-4 text-base font-medium text-ink"
-                  value={sort}
-                  onChange={(event) => chooseSort(event.target.value)}
-                >
-                  <option value="cheap">{t("sort_cheap")}</option>
-                  <option value="drop">{t("sort_drop")}</option>
-                  <option value="recent">{t("sort_recent")}</option>
-                </select>
-              </label>
-            </aside>
-
-            <section aria-label={active ? t(`nav_${active.id}`) : ""} className="flex flex-col gap-3.5 pt-2.5">
-              {error ? <p className="rounded-xl bg-paper px-6 py-6 text-sm shadow-card">{t("load_error")}</p> : null}
-              {!data && !error ? <p className="rounded-xl bg-paper px-6 py-6 text-sm shadow-card">{t("loading")}</p> : null}
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} lowest={product.id === lowestId} invites={data?.cashback_invites} t={t} tr={tr} lang={lang} />
-              ))}
             </section>
-          </div>
+          ) : null}
 
-          {data ? <MoneyBlocks data={data} t={t} tr={tr} /> : null}
+          {active ? (
+            <section className="sec" aria-label={t("all_h")}>
+              {wide ? null : (
+                <div className="cats" role="tablist" aria-label={t("nav_aria")}>
+                  <CatButtons sections={sections} activeId={active.id} onPick={chooseCategory} t={t} />
+                </div>
+              )}
+              <div className="toolbar">
+                <span>{countLabel}</span>
+                <span className="grow" />
+                {wide ? null : (
+                  <span className="m-only">
+                    <SortSelect value={sort} onChange={chooseSort} t={t} />
+                    <FilterButton count={activeCount} onClick={() => setSheet(true)} t={t} />
+                  </span>
+                )}
+              </div>
+              <div className="list">
+                {list.length ? list.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    lowest={product.id === lowestId}
+                    open={openIds.has(product.id)}
+                    rankOpen={rankOpen.has(product.id)}
+                    onToggle={() => toggleSet(setOpenIds, product.id)}
+                    onToggleRank={() => toggleSet(setRankOpen, product.id)}
+                    invites={invites}
+                    wide={wide}
+                    t={t}
+                    tr={tr}
+                    lang={lang}
+                  />
+                )) : <p className="empty">{t("empty_filter")}</p>}
+              </div>
+            </section>
+          ) : (
+            <p className="panel">{error ? t("load_error") : t("loading")}</p>
+          )}
 
-          <footer className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-3 px-1 pt-8 text-xs font-semibold tracking-wide text-white">
-            <div className="max-w-[68ch]">
-              <p className="flex items-start gap-2">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-white" />
-                <span>{t("foot_honest")}</span>
-              </p>
-              {data ? <p className="mt-1 pl-4 font-medium text-white/80">{t("foot1")}</p> : null}
-              {data ? <p className="mt-1 pl-4 font-mono text-[11px] font-medium text-white/70">{t("generated", data.generated_zh || data.updated || "")}</p> : null}
-            </div>
-            <p className="flex flex-wrap gap-x-3 gap-y-2 font-medium">
-              <a className="underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}privacy.html`}>{t("privacy")}</a>
-              <a className="underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}affiliate-disclosure.html`}>{t("affiliate")}</a>
-              <a className="underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}over-ons.html`}>{t("about")}</a>
-              <a className="underline-offset-[3px] hover:text-ribbon" href={TIP_URL} target="_blank" rel="noopener">{t("tip_link")}</a>
-              {data?.feedback_url ? (
-                <a className="underline-offset-[3px] hover:text-ribbon" href={data.feedback_url} target="_blank" rel="noopener">{t("feedback")}</a>
+          {invites.length ? (
+            <section className="panel">
+              <h2>{t("more_save_h")}</h2>
+              <p>{t("cb_desc")}</p>
+              <div className="invites">
+                {invites.map((item) => (
+                  <div key={item.name}>
+                    <a className="inv" href={item.url} target="_blank" rel={shopRel()} aria-label={t("cb_aria", item.name)}>
+                      {item.name}<span>{t("cb_btn")}</span>
+                    </a>
+                    {String(item.note || "").trim() ? <p className="inv-note">{tr(item.note)}</p> : null}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {(data?.promos || []).length ? (
+            <section className="panel">
+              <h2>{t("promos_title")}</h2>
+              <ul className="promos">
+                {data.promos.map((promo) => (
+                  <li key={`${promo.shop}-${promo.text || ""}`}>
+                    <b>{promo.shop}</b>
+                    {tr(promo.text)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {data ? (
+            <details className="d">
+              <summary>{t("details")}</summary>
+              <h3>{t("d_calc")}</h3>
+              <p>{t("foot1")}</p>
+              {data.details?.assumptions ? <p className="gap">{tr(data.details.assumptions)}</p> : null}
+              {(data.details?.promos_other || []).length ? (
+                <>
+                  <h3>{t("d_promos_other")}</h3>
+                  <ul>
+                    {data.details.promos_other.map((item) => (
+                      <li key={`${item.shop}-${item.text || ""}`}>{item.shop}：{tr(item.text)}</li>
+                    ))}
+                  </ul>
+                </>
               ) : null}
-              <a className="underline-offset-[3px] hover:text-ribbon" href={`${import.meta.env.BASE_URL}price-tracker/`}>{t("sister")}</a>
-            </p>
-          </footer>
+              <h3>{t("d_notes")}</h3>
+              <ul>
+                {shopNotes.map(({ product, offer }) => (
+                  <li key={`${product.id}-${offer.shop}`}>{product.brand} · {tr(offer.shop)}：{tr(offer.detail)}</li>
+                ))}
+              </ul>
+              {(data.details?.unverified || []).length ? (
+                <>
+                  <h3>{t("d_unverified")}</h3>
+                  <ul>
+                    {data.details.unverified.slice(0, 5).map((item) => {
+                      const text = noteText(item, tr);
+                      return text ? <li key={text}>{text}</li> : null;
+                    })}
+                  </ul>
+                </>
+              ) : null}
+            </details>
+          ) : null}
+
+          {data ? (
+            <footer className="ft">
+              <p>{t("foot_honest")}</p>
+              <nav>
+                <a href={`${base}privacy.html`}>{t("privacy")}</a>
+                <a href={`${base}affiliate-disclosure.html`}>{t("affiliate")}</a>
+                <a href={`${base}over-ons.html`}>{t("about")}</a>
+                <a href={TIP_URL} target="_blank" rel="noopener">{t("tip_link")}</a>
+                {data.feedback_url ? <a href={data.feedback_url} target="_blank" rel="noopener">{t("feedback")}</a> : null}
+                <a href={`${base}price-tracker/`}>{t("sister")}</a>
+              </nav>
+              <p>{t("generated", data.generated_zh || data.updated || "")}</p>
+            </footer>
+          ) : null}
+          <div className="spacer" aria-hidden="true" />
         </div>
-        <CatLayer />
+      </main>
+
+      <CatLayer />
+
+      <div className={sheet ? "sheet show" : "sheet"} id="sheet">
+        {sheet && active ? (
+          <>
+            <h3>
+              {t("filt_h")}
+              <button type="button" className="x" aria-label={t("close")} onClick={() => setSheet(false)}>✕</button>
+            </h3>
+            <label className="chk">
+              <input type="checkbox" checked={deal} onChange={(event) => setDeal(event.target.checked)} />
+              {t("only_deal")}
+            </label>
+            {brandsInCat.length > 1 ? (
+              <>
+                <h5>{t("f_brand")}</h5>
+                <div className="opts">
+                  {brandsInCat.map((brand) => (
+                    <button key={brand} type="button" className="opt" aria-pressed={brands.has(brand)} onClick={() => toggleSet(setBrands, brand)}>
+                      {brand}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            {showAge ? (
+              <>
+                <h5>{t("f_age")}</h5>
+                <div className="opts">
+                  {["kitten", "adult"].map((id) => (
+                    <button key={id} type="button" className="opt" aria-pressed={age === id} onClick={() => setAge((current) => (current === id ? "" : id))}>
+                      {t(id === "kitten" ? "age_kitten" : "age_adult")}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            <h5>{t("show_prod")}</h5>
+            {active.items.map((product) => (
+              <label className="chk" key={product.id}>
+                <input
+                  type="checkbox"
+                  checked={!hidden.has(product.id)}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    setHidden((current) => {
+                      const nextSet = new Set(current);
+                      if (checked) nextSet.delete(product.id);
+                      else nextSet.add(product.id);
+                      return nextSet;
+                    });
+                  }}
+                />
+                {productName(product, tr)}
+              </label>
+            ))}
+            <div className="row">
+              <button
+                type="button"
+                className="opt"
+                onClick={() => {
+                  setDeal(false);
+                  setBrands(new Set());
+                  setAge("");
+                  setHidden(new Set());
+                }}
+              >
+                {t("f_clear")}
+              </button>
+              <button type="button" className="btn" onClick={() => setSheet(false)}>{t("show_n", list.length)}</button>
+            </div>
+          </>
+        ) : null}
       </div>
+      <div className={toast ? "toast show" : "toast"} id="toast" role="status">{t("copied")}</div>
     </div>
   );
 }
