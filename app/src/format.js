@@ -1,5 +1,20 @@
 import affiliateConfig from "../../affiliate.config.json";
 import { applyAffiliate, shopRel } from "./affiliate.js";
+import { displayOffer, historyGap, nlShipConfirmed } from "./offers.js";
+
+export {
+  RANK_PREVIEW,
+  displayHistory,
+  displayOffer,
+  historyGap,
+  nlShipConfirmed,
+  offerUnitPrice,
+  oneTimeBeside,
+  purchaseLine,
+  previewRanks,
+  rankShops,
+  trendSeries,
+} from "./offers.js";
 
 const LANGS = ["zh", "en", "nl"];
 const HTML_LANG = { zh: "zh-Hant-TW", en: "en", nl: "nl" };
@@ -10,6 +25,39 @@ const VIEW_KEY = "catfood.view.v1";
 const MON = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   nl: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+};
+
+/** 設計稿新增文案。makeT 先查這裡，避免 data.json 裡較舊的同名句子蓋掉。 */
+const MX = {
+  save: ["一年大約 €500", "About €500 a year", "Ongeveer €500 per jaar"],
+  save_s: ["依常見濕食價差估算", "Estimated from typical wet-food price gaps", "Geschat op basis van gangbare prijsverschillen bij natvoer"],
+  share: ["分享", "Share", "Delen"],
+  copied: ["已複製網站連結", "Site link copied", "Link gekopieerd"],
+  low_h: ["歷史新低", "Record lows", "Laagste prijzen ooit"],
+  low_note: ["今天的單價等於歷史最低，或只高出 2% 以內", "Today's price equals the record low, or is within 2% of it", "Prijs van vandaag is gelijk aan of binnen 2% van de laagste prijs ooit"],
+  low_chip: ["歷史新低", "Record low", "Laagste ooit"],
+  low_gap: ["高出歷史最低 {0}%", "{0}% above record low", "{0}% boven laagste ooit"],
+  low_eq: ["等於歷史最低", "Equals record low", "Gelijk aan laagste ooit"],
+  all_h: ["完整比價", "All prices", "Alle prijzen"],
+  ok_s: ["運費已核實", "Shipping verified", "Verzending geverifieerd"],
+  no_s: ["運費未核實", "Shipping not verified", "Verzending niet geverifieerd"],
+  n_shops: ["比較 {0} 家店與價格走勢", "Compare {0} shops & price trend", "Vergelijk {0} winkels & prijsverloop"],
+  hide: ["收起", "Hide", "Verberg"],
+  chart_h: ["{0}最低價走勢", "Lowest price per {0}", "Laagste prijs per {0}"],
+  rank_h: ["店家排名", "Shop ranking", "Winkelranglijst"],
+  full: ["看完整商品頁 ›", "Full product page ›", "Volledige productpagina ›"],
+  filt: ["篩選", "Filters", "Filters"],
+  filt_h: ["篩選與商品", "Filters & products", "Filters & producten"],
+  only_deal: ["只看有折扣或返現", "Deals or cashback only", "Alleen korting of cashback"],
+  show_prod: ["選擇要看的商品", "Choose products to show", "Kies welke producten je ziet"],
+  more_save_h: ["先註冊返現網站，買罐罐再拿回一點錢", "Sign up for a cashback site and get a bit back on every can", "Meld je aan bij een cashbacksite en krijg wat terug op elk blikje"],
+  go_x: ["前往 {0}", "Go to {0}", "Naar {0}"],
+  unit_of: ["單位：{0}", "Unit: {0}", "Eenheid: {0}"],
+  not_nl: ["不寄荷蘭", "Doesn't ship to NL", "Geen verzending naar NL"],
+  oos: ["缺貨", "Out of stock", "Uitverkocht"],
+  today: ["今天", "Today", "Vandaag"],
+  lowest: ["最低", "Lowest", "Laagste"],
+  details: ["詳細資料：價格怎麼算、備註", "Details: how prices are calculated, notes", "Details: berekening, opmerkingen"],
 };
 
 const EXTRA = {
@@ -65,7 +113,22 @@ const EXTRA = {
   ],
   unit_mixed_care: ["每克或每粒", "per gram or capsule", "per gram of capsule"],
   autoship_badge: ["定期配送價", "Subscription price", "Abonnementsprijs"],
-  open_product: ["各店與走勢", "Shops and history", "Winkels en verloop"],
+  open_product: ["看完整商品頁", "See the full product page", "Bekijk de volledige productpagina"],
+  compare_n: ["比較 {0} 家店與價格走勢", "Compare {0} shops & price trend", "Vergelijk {0} winkels & prijsverloop"],
+  trend_title: ["價格走勢", "Price trend", "Prijsverloop"],
+  trend_need: ["紀錄還不夠，無法畫走勢", "Not enough history to draw a trend", "Nog te weinig gegevens om een verloop te tekenen"],
+  trend_chart_aria: ["價格走勢，今天 {0}，最低 {1}", "Price trend, today {0}, lowest {1}", "Prijsverloop, vandaag {0}, laagste {1}"],
+  mark_today: ["今天", "Today", "Vandaag"],
+  mark_low: ["最低", "Lowest", "Laagste"],
+  mark_both: ["今天，也是最低", "Today, and the lowest", "Vandaag, en de laagste"],
+  rank_title: ["店家排名", "Shop ranking", "Winkelranglijst"],
+  diff_size: ["不同規格", "Different size", "Ander formaat"],
+  other_variants: ["其他規格", "Other sizes", "Andere formaten"],
+  once_short: ["單次", "One-time", "Eenmalig"],
+  go_shop: ["前往商店", "Go to shop", "Naar winkel"],
+  data_on: ["資料日期 {0}", "Data date {0}", "Datum {0}"],
+  show_rest: ["顯示其他 {0} 筆", "Show {0} more", "Toon nog {0}"],
+  show_less: ["只顯示前 5 家", "Show the first 5 shops", "Toon de eerste 5 winkels"],
   privacy: ["隱私權", "Privacy", "Privacy"],
   affiliate: ["聯盟揭露", "Affiliate disclosure", "Affiliatevermelding"],
   about: ["關於我們", "About", "Over ons"],
@@ -218,7 +281,7 @@ export function writeSort(sort) {
 export function makeT(ui, lang) {
   const index = { zh: 0, en: 1, nl: 2 }[lang] ?? 1;
   return (key, ...args) => {
-    const row = ui?.[key] || EXTRA[key];
+    const row = MX[key] || ui?.[key] || EXTRA[key];
     let text = row ? row[index] || row[0] : key;
     args.forEach((value, i) => {
       text = text.split(`{${i}}`).join(String(value));
@@ -231,6 +294,10 @@ const SPEC = {
   "礦物結團貓砂・吸味": ["Mineral clumping litter · odour control", "Minerale klontvormende kattenbakvulling · geurcontrole"],
   "貓用蒸乾糧・雞／牛／魚": ["Steam-dried cat food · chicken / beef / fish", "Stoomgedroogd kattenvoer · kip / rund / vis"],
   "本品免運": ["Free shipping on this item", "Gratis verzending voor dit product"],
+  "1x800g Kitten 火雞＋兔肉": ["1x800g Kitten turkey + rabbit", "1x800g Kitten kalkoen + konijn"],
+  "6x200g Kitten 火雞＋兔肉": ["6x200g Kitten turkey + rabbit", "6x200g Kitten kalkoen + konijn"],
+  "折扣": ["Discount", "Korting"],
+  "每月訂閱 -6%": ["Monthly subscription -6%", "Maandelijks abonnement -6%"],
   "運費未核實": ["Shipping not verified", "Verzending niet geverifieerd"],
   "需訂閱定期配送": ["Subscription required", "Abonnement vereist"],
   "需定期配送": ["Autoship required", "Abonnement vereist"],
@@ -304,6 +371,16 @@ export function dayMonth(iso, lang) {
   return `${d} ${MON[lang][m - 1]}`;
 }
 
+export function shortDay(iso, lang) {
+  if (!iso) return "";
+  const [, month, day] = iso.split("-");
+  const m = Number(month);
+  const d = Number(day);
+  if (!m || !d) return "";
+  if (lang === "zh") return `${m}/${d}`;
+  return `${d} ${MON[lang][m - 1]}`;
+}
+
 export function unitPhrase(base, t) {
   return t(BASE_KEY[base] || "per_100g");
 }
@@ -325,88 +402,6 @@ export function affUrl(url) {
 }
 
 export { shopRel };
-
-const SHIP_UNCONFIRMED = /運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳/;
-
-export function nlShipConfirmed(offer) {
-  if (!offer || !offer.in_stock || offer.carried || offer.status !== "verified" || !offer.verified) return false;
-  const text = [...(offer.conditions || []), ...(offer.tags || []).map((tag) => tag.t || "")].join(" ");
-  return !SHIP_UNCONFIRMED.test(text);
-}
-
-export function displayOffer(product) {
-  const offers = product?.offers || [];
-  const confirmed = offers.filter((offer) => nlShipConfirmed(offer) && offer.pb != null);
-  if (confirmed.length) return confirmed.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
-  const fresh = offers.filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
-  if (fresh.length) return fresh.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
-  return product?.best || null;
-}
-
-export function oneTimeBeside(product, best) {
-  if (!best?.autoship) return null;
-  let chosen = null;
-  const consider = (shop, url, price) => {
-    if (price == null || price <= best.pb + 1e-9) return;
-    if (!chosen || price < chosen.pb) chosen = { shop, url, pb: price };
-  };
-  consider(best.shop, best.url, best.one_time_pb);
-  for (const offer of product?.offers || []) {
-    if (!nlShipConfirmed(offer)) continue;
-    consider(offer.shop, offer.url, offer.autoship ? offer.one_time_pb : offer.pb);
-  }
-  return chosen;
-}
-
-function priceKey(value) {
-  return Math.round(Number(value) * 10000);
-}
-
-export function displayHistory(product) {
-  const offers = (product?.offers || []).filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
-  const confirmed = offers.filter((offer) => nlShipConfirmed(offer));
-  const blocked = new Set();
-  if (confirmed.length) {
-    const floor = Math.min(...confirmed.map((offer) => offer.pb));
-    const groups = new Map();
-    for (const offer of offers) {
-      const key = priceKey(offer.pb);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(offer);
-    }
-    for (const [key, list] of groups) {
-      if (list.every((offer) => !nlShipConfirmed(offer)) && list[0].pb < floor - 1e-6) blocked.add(key);
-    }
-  }
-  const rows = (product?.history || [])
-    .filter((row) => row?.pb != null && !(confirmed.length && blocked.has(priceKey(row.pb))))
-    .map((row) => ({ ...row }));
-  const winner = displayOffer(product);
-  if (winner?.pb != null && product?.date) {
-    const point = {
-      date: product.date,
-      pb: winner.pb,
-      unit: winner.unit,
-      per100g: winner.per100g ?? null,
-      one_time_unit: winner.autoship ? winner.one_time_unit : winner.unit,
-    };
-    const index = rows.findIndex((row) => row.date === product.date);
-    if (index >= 0) rows[index] = { ...rows[index], ...point };
-    else rows.push(point);
-    rows.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  }
-  return rows;
-}
-
-export function historyGap(product, offer) {
-  if (!offer || offer.pb == null || !product) return null;
-  const prev = displayHistory(product).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
-  if (!prev.length) return null;
-  const low = Math.min(...prev);
-  const pct = Math.round((offer.pb / low - 1) * 100);
-  if (pct <= 0) return { kind: "at_low", pct: 0 };
-  return { kind: "above", pct };
-}
 
 export function lowNote(product, offer, lang) {
   const gap = historyGap(product, offer);
