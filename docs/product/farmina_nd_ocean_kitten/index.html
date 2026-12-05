@@ -26,8 +26,36 @@ h1 { font-size: 1.45rem; margin: 0; }
 .buy, .go { display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }
 .go { white-space: nowrap; width: max-content; min-width: 5.5rem; flex: none; justify-content: center; }
 .tag { display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }
-a.cash { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }
-a.cash:hover { color: #cf442e; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.badge { display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; }
+.badge.above { background: #cf442e; color: #fff; }
+.badge.at { background: #faf6ee; color: #695f28; }
+.badge.drop { background: #e5f5ee; color: #0f7a55; }
+.badge.first { background: #f2e39f; color: #211b00; }
+.badge.cash, a.cash { display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; background: #d7e2ff; color: #1d2b44; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }
+a.cash:hover { background: #c9d7fb; color: #1d2b44; }
+.level { margin-top: 10px; font-size: 12px; color: #59413c; }
+.lv-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.lv-h { font-weight: 700; }
+.lv-tag { font-size: 12px; padding: 0 8px; border-radius: 999px; }
+.lv-stable .lv-tag { background: #faf6ee; color: #59413c; }
+.lv-low .lv-tag { background: #e5f5ee; color: #0f7a55; }
+.lv-typical .lv-tag { background: #faf6ee; color: #59413c; }
+.lv-high .lv-tag { background: #fff1e2; color: #cf442e; }
+.lv-n { margin-left: auto; font-size: 11px; }
+.lv-bar { position: relative; display: flex; gap: 2px; height: 8px; margin: 8px 0 4px; }
+.lv-bar .s1, .lv-bar .s2, .lv-bar .s3 { flex: 1; }
+.lv-bar .s1 { background: #bfe3d2; border-radius: 99px 2px 2px 99px; }
+.lv-bar .s2 { background: #e7e0d6; }
+.lv-bar .s3 { background: #f6d2b8; border-radius: 2px 99px 99px 2px; }
+.lv-mark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fffdf9; border: 3px solid #1d2b44; }
+.lv-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 1.35; }
+.lv-scale > span { flex: 1; min-width: 0; }
+.lv-scale > span:nth-child(2) { text-align: center; }
+.lv-scale > span:last-child { text-align: right; }
+@media (max-width: 420px) {
+  .lv-n { margin-left: 0; }
+}
 .crumbs { color: #fffdf9; font-size: .92rem; }
 .sub { color: #59413c; font-size: .92rem; }
 .wrap table { width: 100%; border-collapse: collapse; margin-top: 12px; }
@@ -77,7 +105,7 @@ tr.win td:first-child { font-weight: 800; }
       <p class="sub"><span data-zh="海洋魚蝦／雞肉石榴" data-en="Ocean fish &amp; shrimp / chicken &amp; pomegranate" data-nl="Zeevis &amp; garnalen / kip &amp; granaatappel">海洋魚蝦／雞肉石榴</span> · <span data-zh="70g 罐" data-en="70g can" data-nl="70g blik">70g 罐</span></p>
     </div>
   </div>
-  <div class="hero"><p class='lbl'><span data-zh="每 100 克" data-en="per 100g" data-nl="per 100g">每 100 克</span> · <span data-zh="荷蘭最低價" data-en="Lowest price for the Netherlands" data-nl="Laagste prijs voor Nederland">荷蘭最低價</span></p><p class='val'><span data-eur="2.38" data-dec="2">€2.38</span><small>/100g</small></p><p>CutieCat · <span data-zh="24x70g Prime Kitten 雞＋石榴" data-en="24x70g Prime Kitten chicken &amp; pomegranate" data-nl="24x70g Prime Kitten kip &amp; granaatappel">24x70g Prime Kitten 雞＋石榴</span> · <span data-zh="單次購買" data-en="one-off purchase" data-nl="eenmalige aankoop">單次購買</span> · <span data-zh="總價" data-en="Total" data-nl="Totaal">總價</span> <span data-eur="39.99" data-dec="2">€39.99</span></p><p><span data-zh="可寄荷蘭，運費已核實" data-en="Shipping to the Netherlands is verified" data-nl="Verzending naar Nederland is geverifieerd">可寄荷蘭，運費已核實</span></p><p class='tag'><span data-zh="比歷史低價高 68%" data-en="68% above the record low" data-nl="68% boven de laagste prijs">比歷史低價高 68%</span></p><p><span data-zh="近 90 天價格水準" data-en="90-day price level" data-nl="Prijsniveau over 90 dagen">近 90 天價格水準</span>：<span data-zh="偏高" data-en="High" data-nl="Hoog">偏高</span> · <span data-zh="最低" data-en="Low" data-nl="Laag">最低</span> <span data-eur="1.41" data-dec="2">€1.41</span> · <span data-zh="平均" data-en="Average" data-nl="Gemiddeld">平均</span> <span data-eur="2.15" data-dec="2">€2.15</span> · <span data-zh="最高" data-en="High" data-nl="Hoog">最高</span> <span data-eur="2.76" data-dec="2">€2.76</span></p><p><span data-zh="常見免運門檻較高" data-en="free-shipping threshold is often high" data-nl="drempel voor gratis verzending is vaak hoog">常見免運門檻較高</span></p><p><a class='buy' href='https://cutiecat.nl/product/farmina-nd-prime-kitten-natvoer-70g/' target='_blank' rel='sponsored nofollow noopener'><span data-zh="前往商店" data-en="Go to shop" data-nl="Naar winkel">前往商店</span></a></p></div>
+  <div class="hero"><p class='lbl'><span data-zh="每 100 克" data-en="per 100g" data-nl="per 100g">每 100 克</span> · <span data-zh="荷蘭最低價" data-en="Lowest price for the Netherlands" data-nl="Laagste prijs voor Nederland">荷蘭最低價</span></p><p class='val'><span data-eur="2.38" data-dec="2">€2.38</span><small>/100g</small></p><p>CutieCat · <span data-zh="24x70g Prime Kitten 雞＋石榴" data-en="24x70g Prime Kitten chicken &amp; pomegranate" data-nl="24x70g Prime Kitten kip &amp; granaatappel">24x70g Prime Kitten 雞＋石榴</span> · <span data-zh="單次購買" data-en="one-off purchase" data-nl="eenmalige aankoop">單次購買</span> · <span data-zh="總價" data-en="Total" data-nl="Totaal">總價</span> <span data-eur="39.99" data-dec="2">€39.99</span></p><p><span data-zh="可寄荷蘭，運費已核實" data-en="Shipping to the Netherlands is verified" data-nl="Verzending naar Nederland is geverifieerd">可寄荷蘭，運費已核實</span></p><p class='badges'><span class='badge above'><span data-zh="比歷史低價高 68%" data-en="68% above the record low" data-nl="68% boven de laagste prijs">比歷史低價高 68%</span></span></p><div class='level lv-high'><div class='lv-top'><span class='lv-h'><span data-zh="目前價格" data-en="Price now" data-nl="Prijs nu">目前價格</span></span><b class='lv-tag'><span data-zh="偏高" data-en="High" data-nl="Hoog">偏高</span></b><span class='lv-n'><span data-zh="依過去 32 天紀錄" data-en="Based on the last 32 days" data-nl="Op basis van 32 dagen">依過去 32 天紀錄</span></span></div><div class='lv-bar' role='img' aria-label='今日 €2.38/100g，價格偏高；偏低 ≤ €2.00，偏高 ≥ €2.38' data-aria-zh='今日 €2.38/100g，價格偏高；偏低 ≤ €2.00，偏高 ≥ €2.38' data-aria-en='Today €2.38/100g, price is High; low ≤ €2.00, high ≥ €2.38' data-aria-nl='Vandaag €2,38/100g, prijs is Hoog; laag ≤ €2,00, hoog ≥ €2,38'><span class='s1'></span><span class='s2'></span><span class='s3'></span><span class='lv-mark' style='left:66.7%'></span></div><div class='lv-scale'><span><span data-zh="偏低 ≤" data-en="Low ≤" data-nl="Laag ≤">偏低 ≤</span> <span data-eur="2.00" data-dec="2">€2.00</span></span><span><span data-zh="一般" data-en="Typical" data-nl="Normaal">一般</span></span><span><span data-zh="偏高 ≥" data-en="High ≥" data-nl="Hoog ≥">偏高 ≥</span> <span data-eur="2.38" data-dec="2">€2.38</span></span></div></div><p><span data-zh="常見免運門檻較高" data-en="free-shipping threshold is often high" data-nl="drempel voor gratis verzending is vaak hoog">常見免運門檻較高</span></p><p><a class='buy' href='https://cutiecat.nl/product/farmina-nd-prime-kitten-natvoer-70g/' target='_blank' rel='sponsored nofollow noopener'><span data-zh="前往商店" data-en="Go to shop" data-nl="Naar winkel">前往商店</span></a></p></div>
   <p class="sub"><span data-zh="查價日期" data-en="Checked" data-nl="Gecontroleerd">查價日期</span> 2026-12-04 · <span data-zh="資料日期" data-en="Data date" data-nl="Datum">資料日期</span> <span data-zh="2026年12月4日" data-en="4 December 2026" data-nl="4 december 2026">2026年12月4日</span></p>
 </article>
 <section class="card">

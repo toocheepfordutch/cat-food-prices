@@ -40,6 +40,9 @@
     document.querySelectorAll("[data-title-zh]").forEach(function (el) {
       el.setAttribute("title", el.getAttribute("data-title-" + lang) || el.getAttribute("data-title-zh") || "");
     });
+    document.querySelectorAll("[data-aria-zh]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang) || el.getAttribute("data-aria-zh") || "");
+    });
   }
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-lang-btn]");

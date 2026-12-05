@@ -26,8 +26,36 @@ h1 { font-size: 1.45rem; margin: 0; }
 .buy, .go { display: inline-flex; background: #cf442e; color: white; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-weight: 700; }
 .go { white-space: nowrap; width: max-content; min-width: 5.5rem; flex: none; justify-content: center; }
 .tag { display: inline-block; background: #f2e39f; color: #211b00; border-radius: 999px; padding: 2px 8px; }
-a.cash { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }
-a.cash:hover { color: #cf442e; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.badge { display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; }
+.badge.above { background: #cf442e; color: #fff; }
+.badge.at { background: #faf6ee; color: #695f28; }
+.badge.drop { background: #e5f5ee; color: #0f7a55; }
+.badge.first { background: #f2e39f; color: #211b00; }
+.badge.cash, a.cash { display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; background: #d7e2ff; color: #1d2b44; text-decoration: underline; text-decoration-color: #cf442e; text-underline-offset: 2px; }
+a.cash:hover { background: #c9d7fb; color: #1d2b44; }
+.level { margin-top: 10px; font-size: 12px; color: #59413c; }
+.lv-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.lv-h { font-weight: 700; }
+.lv-tag { font-size: 12px; padding: 0 8px; border-radius: 999px; }
+.lv-stable .lv-tag { background: #faf6ee; color: #59413c; }
+.lv-low .lv-tag { background: #e5f5ee; color: #0f7a55; }
+.lv-typical .lv-tag { background: #faf6ee; color: #59413c; }
+.lv-high .lv-tag { background: #fff1e2; color: #cf442e; }
+.lv-n { margin-left: auto; font-size: 11px; }
+.lv-bar { position: relative; display: flex; gap: 2px; height: 8px; margin: 8px 0 4px; }
+.lv-bar .s1, .lv-bar .s2, .lv-bar .s3 { flex: 1; }
+.lv-bar .s1 { background: #bfe3d2; border-radius: 99px 2px 2px 99px; }
+.lv-bar .s2 { background: #e7e0d6; }
+.lv-bar .s3 { background: #f6d2b8; border-radius: 2px 99px 99px 2px; }
+.lv-mark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fffdf9; border: 3px solid #1d2b44; }
+.lv-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 1.35; }
+.lv-scale > span { flex: 1; min-width: 0; }
+.lv-scale > span:nth-child(2) { text-align: center; }
+.lv-scale > span:last-child { text-align: right; }
+@media (max-width: 420px) {
+  .lv-n { margin-left: 0; }
+}
 .crumbs { color: #fffdf9; font-size: .92rem; }
 .sub { color: #59413c; font-size: .92rem; }
 .wrap table { width: 100%; border-collapse: collapse; margin-top: 12px; }
@@ -77,7 +105,7 @@ tr.win td:first-child { font-weight: 800; }
       <p class="sub"><span data-zh="貓狗用 B12＋葉酸膠囊（可灑在食物上）" data-en="B12 + folic acid capsules for cats and dogs (can be sprinkled on food)" data-nl="B12 + foliumzuur capsules voor kat en hond (kan over het eten gestrooid worden)">貓狗用 B12＋葉酸膠囊（可灑在食物上）</span> · <span data-zh="60 顆膠囊" data-en="60 capsules" data-nl="60 capsules">60 顆膠囊</span></p>
     </div>
   </div>
-  <div class="hero"><p class='lbl'><span data-zh="每粒" data-en="per capsule" data-nl="per capsule">每粒</span> · <span data-zh="荷蘭最低價" data-en="Lowest price for the Netherlands" data-nl="Laagste prijs voor Nederland">荷蘭最低價</span></p><p class='val'><span data-eur="0.31" data-dec="2">€0.31</span><small>/<span data-zh="粒" data-en="capsule" data-nl="capsule">粒</span></small></p><p>Pharmapets.be · <span data-zh="Dômes Pharma/TVM60caps regional package; one-time Achat unique" data-en="Dômes Pharma/TVM60caps regional package; one-time Achat unique" data-nl="Dômes Pharma/TVM60caps regional package; one-time Achat unique">Dômes Pharma/TVM60caps regional package; one-time Achat unique</span> · <span data-zh="單次購買" data-en="one-off purchase" data-nl="eenmalige aankoop">單次購買</span> · <span data-zh="總價" data-en="Total" data-nl="Totaal">總價</span> <span data-eur="18.79" data-dec="2">€18.79</span></p><p><span data-zh="可寄荷蘭，運費已核實" data-en="Shipping to the Netherlands is verified" data-nl="Verzending naar Nederland is geverifieerd">可寄荷蘭，運費已核實</span></p><p class='tag'><span data-zh="持平歷史低價" data-en="Matches record low" data-nl="Gelijk aan laagste prijs ooit">持平歷史低價</span></p><p><span data-zh="近 90 天價格水準" data-en="90-day price level" data-nl="Prijsniveau over 90 dagen">近 90 天價格水準</span>：<span data-zh="偏低" data-en="Low" data-nl="Laag">偏低</span> · <span data-zh="最低" data-en="Low" data-nl="Laag">最低</span> <span data-eur="0.31" data-dec="2">€0.31</span> · <span data-zh="平均" data-en="Average" data-nl="Gemiddeld">平均</span> <span data-eur="0.31" data-dec="2">€0.31</span> · <span data-zh="最高" data-en="High" data-nl="Hoog">最高</span> <span data-eur="0.33" data-dec="2">€0.33</span></p><p><span data-zh="NL訪客購物車：單盒18.79＋宅配3.99＝22.78；&lt;39收3.99、≥39免" data-en="NL guest cart: one box 18.79 + delivery 3.99 = 22.78; €3.99 under €39, free from €39" data-nl="NL-gastwinkelwagen: één doos 18,79 + bezorging 3,99 = 22,78; €3,99 onder €39, gratis vanaf €39">NL訪客購物車：單盒18.79＋宅配3.99＝22.78；&lt;39收3.99、≥39免</span></p><p><a class='buy' href='https://www.pharmapets.be/fr/cobalaplex-60-gelules.html' target='_blank' rel='sponsored nofollow noopener'><span data-zh="前往商店" data-en="Go to shop" data-nl="Naar winkel">前往商店</span></a></p></div>
+  <div class="hero"><p class='lbl'><span data-zh="每粒" data-en="per capsule" data-nl="per capsule">每粒</span> · <span data-zh="荷蘭最低價" data-en="Lowest price for the Netherlands" data-nl="Laagste prijs voor Nederland">荷蘭最低價</span></p><p class='val'><span data-eur="0.31" data-dec="2">€0.31</span><small>/<span data-zh="粒" data-en="capsule" data-nl="capsule">粒</span></small></p><p>Pharmapets.be · <span data-zh="Dômes Pharma/TVM60caps regional package; one-time Achat unique" data-en="Dômes Pharma/TVM60caps regional package; one-time Achat unique" data-nl="Dômes Pharma/TVM60caps regional package; one-time Achat unique">Dômes Pharma/TVM60caps regional package; one-time Achat unique</span> · <span data-zh="單次購買" data-en="one-off purchase" data-nl="eenmalige aankoop">單次購買</span> · <span data-zh="總價" data-en="Total" data-nl="Totaal">總價</span> <span data-eur="18.79" data-dec="2">€18.79</span></p><p><span data-zh="可寄荷蘭，運費已核實" data-en="Shipping to the Netherlands is verified" data-nl="Verzending naar Nederland is geverifieerd">可寄荷蘭，運費已核實</span></p><p class='badges'><span class='badge at'><span data-zh="持平歷史低價" data-en="Matches record low" data-nl="Gelijk aan laagste prijs ooit">持平歷史低價</span></span><span class='badge drop' title="比近 30 天高點低 6%" data-title-zh="比近 30 天高點低 6%" data-title-en="6% below its 30-day high" data-title-nl="6% lager dan hoogste prijs (30 dagen)"><span data-zh="降價 6%" data-en="Down 6%" data-nl="6% gedaald">降價 6%</span></span></p><div class='level lv-stable'><div class='lv-top'><b class='lv-tag'><span data-zh="價格穩定" data-en="Price stable" data-nl="Prijs stabiel">價格穩定</span></b><span class='lv-n'><span data-zh="依過去 22 天紀錄" data-en="Based on the last 22 days" data-nl="Op basis van 22 dagen">依過去 22 天紀錄</span></span></div></div><p><span data-zh="NL訪客購物車：單盒18.79＋宅配3.99＝22.78；&lt;39收3.99、≥39免" data-en="NL guest cart: one box 18.79 + delivery 3.99 = 22.78; €3.99 under €39, free from €39" data-nl="NL-gastwinkelwagen: één doos 18,79 + bezorging 3,99 = 22,78; €3,99 onder €39, gratis vanaf €39">NL訪客購物車：單盒18.79＋宅配3.99＝22.78；&lt;39收3.99、≥39免</span></p><p><a class='buy' href='https://www.pharmapets.be/fr/cobalaplex-60-gelules.html' target='_blank' rel='sponsored nofollow noopener'><span data-zh="前往商店" data-en="Go to shop" data-nl="Naar winkel">前往商店</span></a></p></div>
   <p class="sub"><span data-zh="查價日期" data-en="Checked" data-nl="Gecontroleerd">查價日期</span> 2026-12-04 · <span data-zh="資料日期" data-en="Data date" data-nl="Datum">資料日期</span> <span data-zh="2026年12月4日" data-en="4 December 2026" data-nl="4 december 2026">2026年12月4日</span></p>
 </article>
 <section class="card">
