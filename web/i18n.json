@@ -181,6 +181,36 @@
    "High ≥ {0}",
    "Hoog ≥ {0}"
   ],
+  "lv_stable": [
+   "價格穩定",
+   "Price stable",
+   "Prijs stabiel"
+  ],
+  "above_low": [
+   "比歷史低價高 {0}%",
+   "{0}% above the record low",
+   "{0}% boven de laagste prijs"
+  ],
+  "at_low": [
+   "持平歷史低價",
+   "Matches record low",
+   "Gelijk aan laagste prijs ooit"
+  ],
+  "drop_pct": [
+   "降價 {0}%",
+   "Down {0}%",
+   "{0}% gedaald"
+  ],
+  "first_order": [
+   "新客首單價",
+   "New-customer price",
+   "Prijs nieuwe klant"
+  ],
+  "first_price": [
+   "新客首單價 {0}",
+   "New-customer price {0}",
+   "Prijs nieuwe klant {0}"
+  ],
   "img_alt": [
    "{0} 商品圖",
    "{0} product photo",
