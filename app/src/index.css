@@ -52,7 +52,7 @@
   --hw: max(180px, 30vw);
   --hh: calc(var(--hw) * 378 / 388);
   --tw: clamp(400px, 60vw, 840px);
-  --th: calc(var(--tw) * 189 / 890);
+  --th: calc(var(--tw) * 336 / 1070);
   --tb: 16px;
 }
 
