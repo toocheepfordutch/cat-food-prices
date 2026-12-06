@@ -240,8 +240,13 @@ export default function CatLayer() {
         ref={tailRef}
         src={`${base}cat-tail.svg`}
         alt=""
-        className="absolute bottom-4 right-0 h-auto w-[60%] min-w-[360px] min-[421px]:min-w-[400px] max-w-[840px]"
-        style={{ aspectRatio: "1070 / 336", transformOrigin: "100% 100%" }}
+        className="absolute bottom-4 h-auto"
+        style={{
+          width: "var(--tw)",
+          right: "calc(var(--tw) * var(--tx) * -1)",
+          aspectRatio: "1070 / 336",
+          transformOrigin: "100% 100%",
+        }}
       />
     </div>
   );
