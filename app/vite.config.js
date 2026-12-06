@@ -77,12 +77,14 @@ function catSite() {
       };
       server.middlewares.use((req, res, next) => {
         const url = req.url || "";
-        if (url.startsWith("/cat-food-prices/data.json")) {
+        // dev 預覽可能走舊子路徑或新根目錄，兩種都接受（正式建置不受影響）。
+        const stripped = url.replace(/^\/cat-food-prices(?=\/)/, "");
+        if (stripped.startsWith("/data.json")) {
           res.setHeader("Content-Type", "application/json; charset=utf-8");
           fs.createReadStream(path.join(docs, "data.json")).pipe(res);
           return;
         }
-        const icon = url.match(/^\/cat-food-prices\/(favicon-32\.png|favicon\.ico|apple-touch-icon\.png|manifest\.webmanifest)(?:\?|$)/);
+        const icon = stripped.match(/^\/(favicon-32\.png|favicon\.ico|apple-touch-icon\.png|manifest\.webmanifest)(?:\?|$)/);
         if (icon) {
           const file = path.join(icons, icon[1]);
           if (fs.existsSync(file)) {
@@ -91,7 +93,7 @@ function catSite() {
             return;
           }
         }
-        const image = url.match(/^\/cat-food-prices\/(assets\/products\/[^?]+)/);
+        const image = stripped.match(/^\/(assets\/products\/[^?]+)/);
         if (image) {
           const file = path.join(docs, image[1]);
           if (fs.existsSync(file)) {
@@ -108,7 +110,9 @@ function catSite() {
 
 export default defineConfig({
   plugins: [react(), catSite()],
-  base: "/cat-food-prices/",
+  // 相對路徑：同一份建置在 github.io 子路徑、pages.dev 根目錄、將來 /nl/cat/ 都能用。
+  // 站內連結與資源都走 import.meta.env.BASE_URL，會跟著變，不用再寫死前綴。
+  base: "./",
   build: {
     outDir: docs,
     emptyOutDir: false,
