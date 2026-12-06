@@ -51,9 +51,10 @@
   --lh-text: 1.55;
   --hw: max(180px, 30vw);
   --hh: calc(var(--hw) * 378 / 388);
-  --tw: clamp(400px, 60vw, 840px);
+  --tw: clamp(360px, 60vw, 840px);
   --th: calc(var(--tw) * 336 / 1070);
   --tb: 16px;
+  --tx: 0.12; /* Yi 選定 A：右端伸出尾巴寬度的 12% */
 }
 
 @media (min-width: 900px) {
