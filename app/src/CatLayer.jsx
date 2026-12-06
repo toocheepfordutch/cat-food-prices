@@ -1,43 +1,67 @@
 import { useEffect, useRef } from "react";
 
 const FUR = "#343434";
+const EYE = "#E8B954";
 
-function Eye({ socketRef, pupilRef, upperLidRef, lowerLidRef, clipId, src, cx, cy }) {
+// 388×378 畫面原點在 698 SVG 裡的位置。縮放約為 1，眼睛對齊現況。
+const ORIGIN_X = 309.9578;
+const ORIGIN_Y = 320.5099;
+const FACE_W = 388;
+const FACE_H = 378;
+// B：rotate(-45) 之後，本地 +Y 是閉合方向，剩下的細縫是「/」。
+const EYE_ROT = -45;
+
+const EYE_UPPER = {
+  cx: 488.962,
+  cy: 375.0125,
+  d: "M461.754 402.221C478.772 419.24 504.781 420.865 519.798 405.849C534.815 390.832 533.189 364.823 516.17 347.804C499.151 330.785 473.142 329.16 458.126 344.176C443.109 359.193 444.735 385.202 461.754 402.221Z",
+};
+const EYE_LOWER = {
+  cx: 360.962,
+  cy: 493.0125,
+  d: "M333.754 520.221C350.772 537.24 376.781 538.865 391.798 523.849C406.815 508.832 405.189 482.823 388.17 465.804C371.151 448.785 345.142 447.16 330.126 462.176C315.109 477.193 316.735 503.202 333.754 520.221Z",
+};
+
+// SVG 只認一個 transform 屬性。閉合必須寫在同一條字串裡，不能拆成兩個屬性。
+function slitTransform(cx, cy, amount) {
+  const scale = amount >= 1 ? 0 : 1 - amount;
+  return `translate(${cx} ${cy}) rotate(${EYE_ROT}) scale(1 ${scale}) rotate(${-EYE_ROT}) translate(${-cx} ${-cy})`;
+}
+
+function Eye({ socketRef, pupilRef, coverRef, slitRef, clipRef, clipId, src, cx, cy, d }) {
   return (
-    <g transform={`translate(${cx} ${cy})`}>
-      <clipPath id={clipId}>
-        <circle r="42" />
+    <g>
+      <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+        <path ref={clipRef} d={d} />
       </clipPath>
-      <circle ref={socketRef} r="40" fill="transparent" />
-      <g ref={pupilRef} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-        <image href={src} x="-26" y="-25" width="52" height="50" />
-      </g>
+      <circle ref={socketRef} cx={cx} cy={cy} r="40" fill="transparent" />
+      <path ref={coverRef} d={d} fill={FUR} stroke={FUR} strokeWidth="2.5" visibility="hidden" />
+      <path ref={slitRef} d={d} fill={EYE} visibility="hidden" />
       <g clipPath={`url(#${clipId})`}>
-        <rect
-          ref={upperLidRef}
-          x="-44"
-          y="-44"
-          width="88"
-          height="46"
-          fill={FUR}
-          style={{ transformBox: "fill-box", transformOrigin: "center top" }}
-        />
-        <rect
-          ref={lowerLidRef}
-          x="-44"
-          y="-2"
-          width="88"
-          height="46"
-          fill={FUR}
-          style={{ transformBox: "fill-box", transformOrigin: "center bottom" }}
-        />
+        <g transform={`translate(${cx} ${cy})`}>
+          <g ref={pupilRef} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+            <image href={src} x="-26" y="-25" width="52" height="50" />
+          </g>
+        </g>
       </g>
     </g>
   );
 }
 
-function setLid(ref, amount) {
-  if (ref.current) ref.current.style.transform = `scaleY(${amount})`;
+function paintLid(eye, amount) {
+  const open = amount <= 0;
+  const shut = amount >= 1;
+  const transform = slitTransform(eye.cx, eye.cy, amount);
+  if (eye.cover.current) eye.cover.current.setAttribute("visibility", open ? "hidden" : "visible");
+  if (eye.slit.current) {
+    eye.slit.current.setAttribute("visibility", open || shut ? "hidden" : "visible");
+    eye.slit.current.setAttribute("transform", transform);
+  }
+  if (eye.clip.current) {
+    if (open) eye.clip.current.removeAttribute("transform");
+    else eye.clip.current.setAttribute("transform", transform);
+  }
+  if (eye.pupil.current) eye.pupil.current.setAttribute("visibility", shut ? "hidden" : "visible");
 }
 
 export default function CatLayer() {
@@ -45,10 +69,12 @@ export default function CatLayer() {
   const lowerSocket = useRef(null);
   const upperPupil = useRef(null);
   const lowerPupil = useRef(null);
-  const upperLid = useRef(null);
-  const upperLidBottom = useRef(null);
-  const lowerLid = useRef(null);
-  const lowerLidBottom = useRef(null);
+  const upperCover = useRef(null);
+  const lowerCover = useRef(null);
+  const upperSlit = useRef(null);
+  const lowerSlit = useRef(null);
+  const upperClip = useRef(null);
+  const lowerClip = useRef(null);
   const headRef = useRef(null);
   const tailRef = useRef(null);
 
@@ -60,8 +86,24 @@ export default function CatLayer() {
       { x: 0, y: 0 },
     ];
     const eyes = [
-      [upperSocket, upperPupil],
-      [lowerSocket, lowerPupil],
+      {
+        socket: upperSocket,
+        pupil: upperPupil,
+        cover: upperCover,
+        slit: upperSlit,
+        clip: upperClip,
+        cx: EYE_UPPER.cx,
+        cy: EYE_UPPER.cy,
+      },
+      {
+        socket: lowerSocket,
+        pupil: lowerPupil,
+        cover: lowerCover,
+        slit: lowerSlit,
+        clip: lowerClip,
+        cx: EYE_LOWER.cx,
+        cy: EYE_LOWER.cy,
+      },
     ];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
@@ -107,15 +149,17 @@ export default function CatLayer() {
     };
 
     const tick = (time) => {
-      eyes.forEach(([socketRef, pupilRef], index) => {
-        const socket = socketRef.current;
-        const pupil = pupilRef.current;
+      const lids = lidAmount(time);
+      eyes.forEach((eye, index) => {
+        const socket = eye.socket.current;
+        const pupil = eye.pupil.current;
+        paintLid(eye, lids);
         if (!socket || !pupil) return;
         const box = socket.getBoundingClientRect();
-        const pupilBox = pupil.getBoundingClientRect();
         const dx = pointer.x - (box.left + box.width / 2);
         const dy = pointer.y - (box.top + box.height / 2);
-        const pupilRadius = Math.max(pupilBox.width, pupilBox.height) / 2;
+        // 瞳孔圖是 52×50，套在半徑 40 的 socket 上。半閉時 clip 會縮小外框，不能拿被裁過的盒子來算。
+        const pupilRadius = box.width * (26 / 80);
         const max = Math.max(0, box.width / 2 - pupilRadius - 1);
         const distance = Math.hypot(dx, dy) || 1;
         const scale = Math.min(max, distance) / distance;
@@ -124,14 +168,8 @@ export default function CatLayer() {
         const ease = reduced ? 1 : 0.16;
         current[index].x += (nextX - current[index].x) * ease;
         current[index].y += (nextY - current[index].y) * ease;
-        pupil.style.transform = `translate(${current[index].x}px, ${current[index].y}px)`;
+        if (lids < 1) pupil.style.transform = `translate(${current[index].x}px, ${current[index].y}px)`;
       });
-
-      const lids = lidAmount(time);
-      setLid(upperLid, lids);
-      setLid(upperLidBottom, lids);
-      setLid(lowerLid, lids);
-      setLid(lowerLidBottom, lids);
 
       if (headRef.current) {
         const tiltTarget = reduced ? 0 : Math.max(-0.8, Math.min(0.8, Math.sin(time / 3600) * 0.35 + lean.x * 0.4));
@@ -158,44 +196,52 @@ export default function CatLayer() {
   }, []);
 
   const base = import.meta.env.BASE_URL;
+  const pupil = `${base}cat-pupil.svg`;
   return (
     <div className="pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
       <div
         ref={headRef}
-        className="absolute left-0 top-0 w-[30vw] min-w-[180px]"
-        style={{ transformOrigin: "0% 0%" }}
+        className="absolute left-0 top-0 w-[30vw] min-w-[180px] overflow-visible"
+        style={{ aspectRatio: `${FACE_W} / ${FACE_H}`, transformOrigin: "0% 0%" }}
       >
-        <svg viewBox="0 0 388 378" className="block h-auto w-full overflow-visible">
-          <image href={`${base}cat-head.png`} width="388" height="378" />
-          <path d="M164 164c5-3 14 4 17 13c-7 5-18 6-25 1c2-6 4-12 8-14z" fill="#d7a396" />
+        <svg
+          viewBox={`${ORIGIN_X} ${ORIGIN_Y} ${FACE_W} ${FACE_H}`}
+          overflow="visible"
+          className="block h-full w-full overflow-visible"
+        >
+          <image href={`${base}cat-head.svg`} width="698" height="698" x="0" y="0" />
           <Eye
             socketRef={upperSocket}
             pupilRef={upperPupil}
-            upperLidRef={upperLid}
-            lowerLidRef={upperLidBottom}
+            coverRef={upperCover}
+            slitRef={upperSlit}
+            clipRef={upperClip}
             clipId="cat-eye-upper"
-            src={`${base}cat-pupil-upper.png`}
-            cx="179"
-            cy="54.5"
+            src={pupil}
+            cx={EYE_UPPER.cx}
+            cy={EYE_UPPER.cy}
+            d={EYE_UPPER.d}
           />
           <Eye
             socketRef={lowerSocket}
             pupilRef={lowerPupil}
-            upperLidRef={lowerLid}
-            lowerLidRef={lowerLidBottom}
+            coverRef={lowerCover}
+            slitRef={lowerSlit}
+            clipRef={lowerClip}
             clipId="cat-eye-lower"
-            src={`${base}cat-pupil-lower.png`}
-            cx="51"
-            cy="172.5"
+            src={pupil}
+            cx={EYE_LOWER.cx}
+            cy={EYE_LOWER.cy}
+            d={EYE_LOWER.d}
           />
         </svg>
       </div>
       <img
         ref={tailRef}
-        src={`${base}cat-tail.png`}
+        src={`${base}cat-tail.svg`}
         alt=""
-        className="absolute bottom-4 right-0 h-auto w-[60%] min-w-[400px] max-w-[840px]"
-        style={{ aspectRatio: "890 / 189", transformOrigin: "100% 100%" }}
+        className="absolute bottom-4 right-0 h-auto w-[60%] min-w-[360px] min-[421px]:min-w-[400px] max-w-[840px]"
+        style={{ aspectRatio: "1070 / 336", transformOrigin: "100% 100%" }}
       />
     </div>
   );
