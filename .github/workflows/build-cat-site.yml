@@ -23,6 +23,8 @@ on:
 permissions:
   contents: write
 
+# 連推時取消較早的 run，避免多個 job 排隊。
+# 被取消的那次若沒推完，下一次靠完整歷史與下方 rebase/push 重試接上。
 concurrency:
   group: build-cat-site
   cancel-in-progress: true
@@ -33,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -45,7 +49,15 @@ jobs:
           cache-dependency-path: app/package-lock.json
 
       - name: Build data, product pages, and sitemap
-        run: python3 build.py --source data
+        run: |
+          if [ ! -f data/prices.json ]; then
+            {
+              echo "## 本次沒有 data/prices.json，沿用 docs/data.json"
+              echo ""
+              echo "這次沒有 data/prices.json。build.py 會沿用現有 docs/data.json 重算並產生頁面。檢查若是綠燈，也不代表價格已更新。"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 build.py --source data
 
       - name: Build the new homepage
         working-directory: app
@@ -57,10 +69,35 @@ jobs:
           git config user.email "actions@github.com"
           git add docs
           git reset -- docs/price-tracker
+          if ! git diff --cached --quiet -- docs/price-tracker; then
+            echo "拒絕提交：暫存區仍含 docs/price-tracker" >&2
+            exit 1
+          fi
           if git diff --cached --quiet; then
             echo "No changes."
           else
             git commit -m "Rebuild cat food site ($(date -u +%Y-%m-%dT%H:%MZ))"
-            git pull --rebase
-            git push
+            if ! git diff --quiet HEAD~1 HEAD -- docs/price-tracker; then
+              echo "拒絕推送：這個 bot commit 改到了 docs/price-tracker" >&2
+              exit 1
+            fi
+            # 5 次，間隔 5 秒。用盡仍失敗則這個 step 以非 0 結束。
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              git rebase --abort >/dev/null 2>&1 || true
+              if git fetch origin main && git pull --rebase origin main && git push; then
+                echo "已推送（第 ${attempt}/5 次）"
+                pushed=1
+                break
+              fi
+              echo "第 ${attempt}/5 次 fetch、rebase 或 push 失敗" >&2
+              if [ "$attempt" -lt 5 ]; then
+                sleep 5
+              fi
+            done
+            if [ "$pushed" -ne 1 ]; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "fetch / rebase / push 重試 5 次、間隔 5 秒後仍失敗" >&2
+              exit 1
+            fi
           fi
