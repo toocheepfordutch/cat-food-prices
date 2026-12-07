@@ -425,7 +425,7 @@ def gap_badge_html(site, product, best):
         return ""
     if stored.get("kind") == "above" or str(text).startswith("比歷史"):
         kind = "above"
-    elif stored.get("kind") == "at_low":
+    elif stored.get("kind") in ("at_low", "new_low"):
         kind = "at"
     else:
         kind = ""
@@ -497,6 +497,8 @@ def price_vs_low(product, best):
     if not prev or not best or best.get("pb") is None:
         return None
     low = min(prev)
+    if best["pb"] < low - 1e-6:
+        return ("新低價", "New low", "Nieuwe laagste prijs")
     pct = round((best["pb"] / low - 1) * 100)
     if pct <= 0:
         return ("持平歷史低價", "Matches record low", "Gelijk aan laagste prijs ooit")
@@ -920,7 +922,13 @@ def refresh_derived(site):
             product["best"] = best
         note = price_vs_low(product, best or {})
         if note:
-            product["badge"] = {"kind": "above" if str(note[0]).startswith("比歷史") else "at_low", "text": note[0]}
+            if str(note[0]).startswith("比歷史"):
+                kind = "above"
+            elif str(note[0]) == "新低價":
+                kind = "new_low"
+            else:
+                kind = "at_low"
+            product["badge"] = {"kind": kind, "text": note[0]}
         level = level_stats(product, best or {})
         if level:
             product["level"] = level
