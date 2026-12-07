@@ -8,11 +8,15 @@ export function nlShipConfirmed(offer) {
   return !SHIP_UNCONFIRMED.test(text);
 }
 
+/** 有網址就能前往。運費未核實只加註，不拿來關掉按鈕。 */
+export function offerLink(offer) {
+  return offer?.url ? String(offer.url) : "";
+}
+
+/** 最佳價＝有貨＋已核實＋非 carried＋pb 非空的最低 pb。運費未核實只加註、不排除。沒有合格報價才回退 product.best。 */
 export function displayOffer(product) {
   const offers = product?.offers || [];
-  const confirmed = offers.filter((offer) => nlShipConfirmed(offer) && offer.pb != null);
-  if (confirmed.length) return confirmed.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
-  const fresh = offers.filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
+  const fresh = offers.filter((offer) => offer.in_stock && offer.verified && !offer.carried && offer.pb != null);
   if (fresh.length) return fresh.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
   return product?.best || null;
 }
@@ -32,28 +36,10 @@ export function oneTimeBeside(product, best) {
   return chosen;
 }
 
-function priceKey(value) {
-  return Math.round(Number(value) * 10000);
-}
-
+/** 每日走勢原樣保留（含運費未核實但更便宜的點）。今天的點改成卡片最佳價，不從 shops 反推。 */
 export function displayHistory(product) {
-  const offers = (product?.offers || []).filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
-  const confirmed = offers.filter((offer) => nlShipConfirmed(offer));
-  const blocked = new Set();
-  if (confirmed.length) {
-    const floor = Math.min(...confirmed.map((offer) => offer.pb));
-    const groups = new Map();
-    for (const offer of offers) {
-      const key = priceKey(offer.pb);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(offer);
-    }
-    for (const [key, list] of groups) {
-      if (list.every((offer) => !nlShipConfirmed(offer)) && list[0].pb < floor - 1e-6) blocked.add(key);
-    }
-  }
   const rows = (product?.history || [])
-    .filter((row) => row?.pb != null && !(confirmed.length && blocked.has(priceKey(row.pb))))
+    .filter((row) => row?.pb != null)
     .map((row) => ({ ...row }));
   const winner = displayOffer(product);
   if (winner?.pb != null && product?.date) {
@@ -63,6 +49,7 @@ export function displayHistory(product) {
       unit: winner.unit,
       per100g: winner.per100g ?? null,
       one_time_unit: winner.autoship ? winner.one_time_unit : winner.unit,
+      shop: winner.shop,
     };
     const index = rows.findIndex((row) => row.date === product.date);
     if (index >= 0) rows[index] = { ...rows[index], ...point };
@@ -77,6 +64,7 @@ export function historyGap(product, offer) {
   const prev = displayHistory(product).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
   if (!prev.length) return null;
   const low = Math.min(...prev);
+  if (offer.pb < low - 1e-6) return { kind: "new_low", pct: 0 };
   const pct = Math.round((offer.pb / low - 1) * 100);
   if (pct <= 0) return { kind: "at_low", pct: 0 };
   return { kind: "above", pct };
@@ -115,8 +103,9 @@ function cheapest(items) {
 }
 
 /**
- * 一家店一列。列上的價格是該店可排名報價裡最便宜的那個（卡片主價那家就是第一名）。
- * 同店其他規格留在該列下面，不跟主規格拆成另一名。未核實的店排在已核實之後。
+ * 一家店一列。列上的價格是該店可排名報價裡最便宜的那個。
+ * 卡片最佳價那一列永遠排第一，運費未核實也一樣；有網址就可前往。
+ * 同店其他規格留在該列下面。verified 為 false 的店排在後面，不能當第一名。
  */
 export function rankShops(product) {
   const winner = displayOffer(product);
@@ -144,7 +133,7 @@ export function rankShops(product) {
       others,
       price: offerUnitPrice(primary),
       confirmed: nlShipConfirmed(primary),
-      openable: nlShipConfirmed(primary) && Boolean(primary?.url),
+      openable: (Boolean(hit) || nlShipConfirmed(primary)) && Boolean(offerLink(primary)),
       differentSize: Boolean(winnerSize && primary?.size && String(primary.size) !== winnerSize),
     });
   }
@@ -155,16 +144,21 @@ export function rankShops(product) {
   });
   if (winner && offerUnitPrice(winner) != null) {
     const index = groups.findIndex((group) => sameOffer(group.offer, winner));
-    const anyConfirmed = groups.some((group) => group.confirmed);
-    if (index > 0 && (nlShipConfirmed(winner) || !anyConfirmed)) {
+    if (index > 0) {
       const [group] = groups.splice(index, 1);
       groups.unshift(group);
     }
   }
-  return groups.map((group, index) => ({
-    ...group,
-    rank: group.confirmed ? groups.slice(0, index).filter((item) => item.confirmed).length + 1 : null,
-  }));
+  const winnerRow = (group) => Boolean(winner) && sameOffer(group.offer, winner);
+  return groups.map((group, index) => {
+    const ranked = group.confirmed || winnerRow(group);
+    return {
+      ...group,
+      rank: ranked
+        ? groups.slice(0, index).filter((item) => item.confirmed || winnerRow(item)).length + 1
+        : null,
+    };
+  });
 }
 
 export function previewRanks(groups, limit = RANK_PREVIEW) {
@@ -174,7 +168,7 @@ export function previewRanks(groups, limit = RANK_PREVIEW) {
   return { shown, hidden, hiddenOffers };
 }
 
-/** 走勢跟卡片主價同一條歷史：今天的點是畫面上的最低價，而不另計未核實的更低價。 */
+/** 走勢跟卡片主價同一條歷史：今天的點是畫面上的最佳價。 */
 export function trendSeries(product) {
   const points = displayHistory(product)
     .map((row) => ({ date: row?.date, value: offerUnitPrice(row) }))

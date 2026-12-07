@@ -336,7 +336,7 @@ a { color: inherit; }
 
 .chip.gap { background: var(--warn-bg); color: var(--warn); }
 .chip.rec { background: var(--gold); color: #211b00; }
-.chip.drop { background: var(--green-bg); color: var(--green); }
+.chip.drop, .chip.newlow { background: var(--green-bg); color: var(--green); }
 .chip.first { background: var(--gold); color: #211b00; }
 .chip.cash {
   background: var(--blue-bg);

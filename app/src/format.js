@@ -8,6 +8,7 @@ export {
   displayOffer,
   historyGap,
   nlShipConfirmed,
+  offerLink,
   offerUnitPrice,
   oneTimeBeside,
   purchaseLine,
@@ -133,9 +134,9 @@ const EXTRA = {
   affiliate: ["聯盟揭露", "Affiliate disclosure", "Affiliatevermelding"],
   about: ["關於我們", "About", "Over ons"],
   foot_honest: [
-    "最低價只算已核實、可寄荷蘭、而且有庫存的報價。沒核實的店會標明，不會拿來當第一名。",
-    "The lowest price counts only verified, in-stock offers that can ship to the Netherlands. Unverified shops are labeled and are not ranked first.",
-    "De laagste prijs telt alleen geverifieerde aanbiedingen op voorraad die naar Nederland kunnen. Niet-geverifieerde winkels zijn gelabeld en staan niet bovenaan.",
+    "最低價只算已核實、而且有庫存的報價。運費尚未核實會加註，但仍可成為最低價。未核實的店會標明，不會拿來當第一名。",
+    "The lowest price counts only verified, in-stock offers. If shipping is not yet verified, the offer is labeled but can still be the lowest price. Unverified shops are labeled and are not ranked first.",
+    "De laagste prijs telt alleen geverifieerde aanbiedingen op voorraad. Als de verzending nog niet is geverifieerd, wordt dat vermeld, maar de aanbieding kan nog steeds de laagste prijs zijn. Niet-geverifieerde winkels zijn gelabeld en staan niet bovenaan.",
   ],
   generated: ["資料日期 {0}", "Data date {0}", "Datum van de gegevens {0}"],
   loading: ["正在讀取價格…", "Loading prices…", "Prijzen laden…"],
@@ -183,6 +184,7 @@ const EXTRA = {
   lv_stable: ["價格穩定", "Price stable", "Prijs stabiel"],
   above_low: ["比歷史低價高 {0}%", "{0}% above the record low", "{0}% boven de laagste prijs"],
   at_low: ["持平歷史低價", "Matches record low", "Gelijk aan laagste prijs ooit"],
+  new_low: ["新低價", "New low", "Nieuwe laagste prijs"],
   drop_pct: ["降價 {0}%", "Down {0}%", "{0}% gedaald"],
   drop_badge: [
     "比近 30 天高點低 {0}%",
@@ -406,6 +408,9 @@ export { shopRel };
 export function lowNote(product, offer, lang) {
   const gap = historyGap(product, offer);
   if (!gap) return "";
+  if (gap.kind === "new_low") {
+    return lang === "nl" ? "Nieuwe laagste prijs" : lang === "en" ? "New low" : "新低價";
+  }
   if (gap.kind === "at_low") {
     return lang === "nl" ? "Gelijk aan laagste prijs ooit" : lang === "en" ? "Matches record low" : "持平歷史低價";
   }

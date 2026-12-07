@@ -17,6 +17,7 @@ import {
   levelPosition,
   makeT,
   makeTr,
+  offerLink,
   offerUnitPrice,
   oneTimeBeside,
   previewRanks,
@@ -245,9 +246,10 @@ function smoothPath(points) {
 
 function GoButton({ best, primary, small, t, tr }) {
   const size = small ? " sm" : "";
-  if (best && shipConfirmed(best) && best.url) {
+  const href = offerLink(best);
+  if (href) {
     return (
-      <a className={`btn gobtn${primary ? " primary" : ""}${size}`} href={affUrl(best.url)} target="_blank" rel={shopRel()}>
+      <a className={`btn gobtn${primary ? " primary" : ""}${size}`} href={affUrl(href)} target="_blank" rel={shopRel()}>
         {t("go_x", tr(best.shop))} <ArrowIcon />
       </a>
     );
@@ -448,7 +450,7 @@ function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
                   <b>{t("other_variants")}</b>
                   {" "}
                   {group.others.map((item, index) => (
-                    <span key={`${item.variant || item.size || index}`}>
+                    <span key={`${item.variant || item.size || "v"}-${index}`}>
                       {index ? " ｜ " : ""}
                       {variantText(tr(item.variant)) || item.size} {eur(offerUnitPrice(item), product.base, lang)}/{suffix}
                     </span>
@@ -489,7 +491,11 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
         <div className="main">
           <div className="nameline">
             <h3><a href={href}>{productName(product, tr)}</a></h3>
-            {gap ? <span className="chip gap">{gap.kind === "at_low" ? t("at_low") : t("above_low", gap.pct)}</span> : null}
+            {gap ? (
+              <span className={gap.kind === "new_low" ? "chip newlow" : "chip gap"}>
+                {gap.kind === "new_low" ? t("new_low") : gap.kind === "at_low" ? t("at_low") : t("above_low", gap.pct)}
+              </span>
+            ) : null}
           </div>
           <StatusLine best={best} extra={descLine(product, tr, lang)} t={t} tr={tr} lang={lang} />
         </div>

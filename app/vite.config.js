@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { displayOffer } from "./src/offers.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const docs = path.resolve(root, "../docs");
@@ -15,23 +16,6 @@ function esc(value) {
     '"': "&quot;",
     "'": "&#39;",
   }[char]));
-}
-
-const SHIP_UNCONFIRMED = /運費未核實|運費未知|運費未顯示|NL運費未知|不宣稱含運|免運門檻未顯示|未顯示金額|未測結帳/;
-
-function nlShipConfirmed(offer) {
-  if (!offer || !offer.in_stock || offer.carried || offer.status !== "verified" || !offer.verified) return false;
-  const text = [...(offer.conditions || []), ...(offer.tags || []).map((tag) => tag.t || "")].join(" ");
-  return !SHIP_UNCONFIRMED.test(text);
-}
-
-function displayOffer(product) {
-  const offers = product.offers || [];
-  const confirmed = offers.filter((offer) => nlShipConfirmed(offer) && offer.pb != null);
-  if (confirmed.length) return confirmed.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
-  const fresh = offers.filter((offer) => offer.in_stock && !offer.carried && offer.pb != null);
-  if (fresh.length) return fresh.reduce((best, offer) => (offer.pb < best.pb ? offer : best));
-  return product.best || null;
 }
 
 function money(value, base) {
