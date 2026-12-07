@@ -36,6 +36,29 @@ AUTOSHIP_BASES = {"autoship", "herhaalgemak", "herhaal", "subscription"}
 BASE_FACTOR = {"100g": 100.0, "g": 1.0, "kg": 1.0, "L": 1.0, "capsule": 1.0}
 # products.<id>.unit（"€/kg" 等）→ 比價單位；unit_basis 缺漏時的後備
 UNIT_TO_BASE = {"€/100g": "100g", "€/g": "g", "€/kg": "kg", "€/l": "L", "€/capsule": "capsule"}
+# 標準規格（2026-12-07 就地修③：history 只用此規格的報價，同一款不混不同重量／容量）。
+# 以 offer_view 回傳的 size 字串判斷；取 site.config.json pack 內、目前最佳價所用的規格。與本地版同表。
+STANDARD_SIZE = {
+    "rc_kitten_sterilised_gravy": "85g",
+    "macs_kitten": "800g",
+    "mjamjam_kitten": "200g",
+    "farmina_nd_ocean_kitten": "70g",
+    "ziwi_peak_cat_wet": "185g",
+    "orijen_cat_dry_kitten": "1.8kg",
+    "orijen_cat_dry_original": "1.8kg",
+    "orijen_cat_dry_six_fish": "1.8kg",
+    "orijen_cat_dry_regional_red": "1.8kg",
+    "orijen_cat_dry_tundra": "1.8kg",
+    "orijen_cat_dry_fit_trim": "1.8kg",
+    "orijen_cat_dry_guardian8": "1.8kg",
+    "tigerino_tofu_sensitive": "11L",
+    "ever_clean_extra_hygiene_unscented": "10L",
+    "catsan_hygiene_plus": "18L",
+    "ziwi_peak_cat_steam_dried": "2.2kg",
+    "l_mesitran_vet_soft": "250g",
+    "protexin_cobalaplex_60": "60 caps",
+    "protexin_synbiotic_dc_50": "50 caps",
+}
 # 網站分區（依 products.<id>.category）：順序＝濕食、乾飼料、貓砂、護理；未知分類依比價單位推定
 CATEGORIES = ("wet", "dry", "litter", "care")
 BASE_TO_CATEGORY = {"100g": "wet", "kg": "dry", "L": "litter", "g": "care"}
@@ -274,7 +297,8 @@ def one_time_unit(o):
 
 def is_main(o):
     # verified_item_price_*：商品價已核實（例如運費未知），仍可進入候選；*_pending／policy 類不算。
-    # 能不能當荷蘭最低價，還要再過 nl_rankable()：運費寫明未知或未核實的不能當第一名。
+    # 最佳價＝有貨＋verified＋非 carried 的最低單位價（2026-11-18 定版）；運費未核實只加註、不排除，
+    # 不再過 nl_rankable()（2026-12-07 就地修）。
     st = o.get("status") or ""
     return o.get("stock") == "in_stock" and (st == "verified" or st.startswith("verified_item_price_nl_shipping") or st == "verified_nl_policy_and_item_price")
 
@@ -628,40 +652,56 @@ def build(src: Path):
             v["carried"] = True
             cur.append(v)
         cur = [c for c in cur if c["unit"] is not None]
-        cur.sort(key=lambda c: (bool(c.get("carried")), not nl_rankable(c), c["pb"] if c["pb"] is not None else 9e9))
-        confirmed_now = [c for c in cur if nl_rankable(c)]
-        if confirmed_now:
-            best = confirmed_now[0]
-        else:
-            main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
-            best = main[0] if main else None
+        # 最佳價＝有貨＋verified＋非 carried 的最低單位價（2026-11-18 定版）；
+        # 運費未核實只加註、不排除。2026-12-07 就地修：main 無條件先賦值（原只在
+        # else 分支賦值，任一商品當日有可排名報價就崩 UnboundLocalError），排序改回
+        # 以「有貨＋verified」為先，讓 main[0] 即最低單位價（原以 nl_rankable 排序，
+        # 會把運費未核實的最低價排在運費已核實的較高價之後）。
+        cur.sort(key=lambda c: (bool(c.get("carried")), not (c["in_stock"] and c["verified"]), c["pb"] if c["pb"] is not None else 9e9))
+        main = [c for c in cur if c["in_stock"] and c["verified"] and not c.get("carried")]
+        best = main[0] if main else None
 
-        # 價格歷史：只計已核實可寄荷蘭的每日最低價。整項都沒有這種報價時，才退回未核實的價格。
-        daily = []
-        any_confirmed = False
+        # 價格歷史：每日 in_stock+verified、標準規格的最低有效單價
+        # （2026-12-07 就地修：去掉 nl_rankable 偏好，運費未核實的報價一樣計入；
+        # 每筆帶店名並保留各店當日價；同一款只記同一包裝規格。與本地版同邏輯。）
+        hist = []
+        std_size = STANDARD_SIZE.get(pid)
         for d in pdates:
             day = [o for o in pobs if o["date"] == d and is_main(o)]
-            vals = [v for v in (offer_view(o, unit_word, base) for o in day) if v["unit"] is not None]
-            confirmed = [v for v in vals if nl_rankable(v)]
-            if confirmed:
-                any_confirmed = True
-            daily.append((d, confirmed, vals, day))
-        hist = []
-        for d, confirmed, vals, day in daily:
-            use = confirmed if any_confirmed else vals
-            if not use:
+            paired = [(o, offer_view(o, unit_word, base)) for o in day]
+            if std_size:
+                paired = [(o, v) for o, v in paired if v.get("size") == std_size]
+            vals = [v for _, v in paired if v["unit"] is not None]
+            if not vals:
                 continue
-            bv = min(use, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
-            used_raw = [o for o in day if is_main(o)]
-            if any_confirmed:
-                ot = [one_time_unit(o) for o in used_raw if nl_rankable(offer_view(o, unit_word, base))]
-            else:
-                ot = [one_time_unit(o) for o in used_raw]
+            bv = min(vals, key=lambda v: v["pb"] if v["pb"] is not None else 9e9)
+            ot = [one_time_unit(o) for o, v in paired if v["unit"] is not None]
             ot = [x for x in ot if x is not None]
+            # 各店當日該規格的價（不只最便宜那筆）：每店取當日最低 pb 的報價
+            shops = {}
+            for o, v in paired:
+                if v["unit"] is None:
+                    continue
+                s = v.get("shop")
+                if not s:
+                    continue
+                pbv = v["pb"] if v["pb"] is not None else 9e9
+                if s not in shops or pbv < (shops[s][1]["pb"] if shops[s][1]["pb"] is not None else 9e9):
+                    shops[s] = (o, v)
+            shops_out = {}
+            for s, (o, v) in sorted(shops.items(), key=lambda kv: kv[1][1]["pb"] if kv[1][1]["pb"] is not None else 9e9):
+                sot = [one_time_unit(x) for x, y in paired if x.get("shop") == s and y["unit"] is not None]
+                sot = [x for x in sot if x is not None]
+                shops_out[s] = {"unit": round(v["unit"], 3),
+                                "pb": round(v["pb"], 4) if v["pb"] is not None else None,
+                                "per100g": round(v["per100g"], 3) if v["per100g"] else None,
+                                "one_time_unit": round(min(sot), 3) if sot else None}
             hist.append({"date": d, "unit": round(bv["unit"], 3),
                          "per100g": round(bv["per100g"], 3) if bv["per100g"] else None,
                          "pb": round(bv["pb"], 4) if bv["pb"] is not None else None,
-                         "one_time_unit": round(min(ot), 3) if ot else None})
+                         "one_time_unit": round(min(ot), 3) if ot else None,
+                         "shop": bv.get("shop"),
+                         "shops": shops_out})
 
         # 新低價徽章
         badge = None
