@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useState } from "react";
+import CalcCard from "./CalcCard.jsx";
 import CatLayer from "./CatLayer.jsx";
 import {
   COUNTRIES,
@@ -192,14 +193,6 @@ function ArrowIcon() {
   return (
     <svg viewBox="0 0 12 12" aria-hidden="true">
       <path d="M3 9 9 3M5 3h4v4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ShareIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M8 2.2v7.2M5.4 4.8 8 2.2l2.6 2.6M3.2 8.2v4a1 1 0 0 0 1 1h7.6a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -704,24 +697,6 @@ export default function Home() {
     });
   }
 
-  async function share() {
-    const url = window.location.href.split("#")[0];
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: t("brand"), text: t("save"), url });
-      } catch {
-        /* 使用者取消分享 */
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast(true);
-    } catch {
-      /* 沒有剪貼簿時不把錯誤送進主控台 */
-    }
-  }
-
   const brandsInCat = [...new Set((active?.items || []).map((product) => product.brand))];
   const agesInCat = [...new Set((active?.items || []).map((product) => product.age).filter(Boolean))];
   const showAge = agesInCat.some((item) => item !== "all") && new Set((active?.items || []).map((product) => product.age)).size > 1;
@@ -780,13 +755,12 @@ export default function Home() {
       <div className="scroll-fade" aria-hidden="true" />
       <main className="scroll" id="scroll">
         <div className="scroll-in">
-          <section className="save" aria-label={t("save")}>
-            <div>
-              <b>{t("save")}</b>
-              <small>{t("save_s")}</small>
-            </div>
-            <button type="button" className="btn soft" onClick={share}><ShareIcon />{t("share")}</button>
-          </section>
+          <CalcCard
+            products={data?.products || []}
+            lang={lang}
+            t={t}
+            onCopied={() => setToast(true)}
+          />
 
           {lows.length ? (
             <section className="sec" aria-labelledby="low-h">

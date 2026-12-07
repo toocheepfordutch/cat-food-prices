@@ -22,5 +22,6 @@ jobs:
       - name: Python affiliate tests
         run: python3 -m unittest tests/test_affiliate_links.py -v
 
-      - name: JavaScript affiliate and rank tests
-        run: node --test app/src/affiliate.test.js app/src/rank.test.js
+      - name: JavaScript tests
+        working-directory: app
+        run: npm test
