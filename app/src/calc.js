@@ -40,7 +40,7 @@ export function median(values) {
   return (nums[mid - 1] + nums[mid]) / 2;
 }
 
-/** 一款的一般價：運費已核實的 pb，先取各店中位數，再取這些店的中位數。 */
+/** 一款的一般價：運費已核實的 pb。同一家店先取最低價，再取各店中位數。 */
 function productMedian(product) {
   const byShop = new Map();
   for (const offer of product?.offers || []) {
@@ -51,7 +51,9 @@ function productMedian(product) {
     if (!byShop.has(shop)) byShop.set(shop, []);
     byShop.get(shop).push(price);
   }
-  return median([...byShop.values()].map((prices) => median(prices)));
+  const lows = [];
+  for (const prices of byShop.values()) lows.push(Math.min(...prices));
+  return median(lows);
 }
 
 /**
@@ -117,6 +119,13 @@ export function calc({
     daily: year / 365,
     monthly: Math.round(year / 12),
   };
+}
+
+/** 可省為 0 時標題改顯示一年花費，金額由呼叫端傳入。 */
+export function cardTitle(t, { cats, save, amount }) {
+  const one = cats === 1;
+  if (!(Number(save) > 0)) return one ? t("save_year", amount) : t("save_year_many", cats, amount);
+  return one ? t("save", amount) : t("save_many", cats, amount);
 }
 
 export function formatParam(value) {

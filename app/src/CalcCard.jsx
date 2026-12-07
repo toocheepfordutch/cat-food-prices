@@ -3,6 +3,7 @@ import {
   LIMITS,
   STORAGE_KEY,
   calc,
+  cardTitle,
   decode,
   encode,
   formatAmount,
@@ -146,9 +147,11 @@ export default function CalcCard({ products, lang, t, onCopied }) {
   const saveText = result ? formatEuro(result.save, lang) : "";
   const title = !result
     ? t("calc_wait")
-    : model.c === 1
-      ? t("save", saveText)
-      : t("save_many", model.c, saveText);
+    : cardTitle(t, {
+      cats: model.c,
+      save: result.save,
+      amount: result.save > 0 ? saveText : yearText,
+    });
   const subtitle = !result
     ? t("calc_wait_s")
     : t(open ? "save_s_open" : "save_s", yearText);

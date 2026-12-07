@@ -32,6 +32,8 @@ const MON = {
 const MX = {
   save: ["一隻貓一年可省約 {0}", "Save about {0} a year", "Bespaar {0} per jaar"],
   save_many: ["{0} 隻貓一年可省約 {1}", "Save about {1} a year · {0} cats", "Bespaar {1} per jaar · {0} katten"],
+  save_year: ["一隻貓一年花費約 {0}", "About {0} a year", "Ongeveer {0} per jaar"],
+  save_year_many: ["{0} 隻貓一年花費約 {1}", "About {1} a year · {0} cats", "Ongeveer {1} per jaar · {0} katten"],
   save_s: ["一年花費約 {0}・點開自己算", "About {0} a year · open to calculate", "Ongeveer {0} per jaar · reken zelf"],
   save_s_open: ["一年花費約 {0}・點一下收合", "About {0} a year · tap to close", "Ongeveer {0} per jaar · tik om te sluiten"],
   share: ["分享", "Share", "Delen"],

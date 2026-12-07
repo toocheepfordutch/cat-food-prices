@@ -5,6 +5,7 @@ import {
   DEFAULTS,
   STORAGE_KEY,
   calc,
+  cardTitle,
   decode,
   encode,
   formatEuro,
@@ -92,7 +93,7 @@ test("typical prices use every age and are not hardcoded", () => {
   assert.notEqual(typicalPrices(extra).wet, prices.wet);
 });
 
-test("shop median ignores unconfirmed offers and is not the minimum", () => {
+test("same shop uses the lowest confirmed price, then the median of shops", () => {
   const product = {
     category: "wet",
     offers: [
@@ -104,7 +105,61 @@ test("shop median ignores unconfirmed offers and is not the minimum", () => {
       offer(0.02, "Carried", { carried: true }),
     ],
   };
-  assert.equal(typicalPrices([product]).wet, 20);
+  assert.equal(typicalPrices([product]).wet, 10);
+});
+
+test("a higher offer at the same shop does not move the 2026-12-07 totals", () => {
+  const products = dec07().map((product, index) => {
+    if (index !== 0) return product;
+    const [first] = product.offers;
+    return { ...product, offers: [first, offer(first.pb + 5, first.shop)] };
+  });
+  const prices = typicalPrices(products);
+  assert.equal(prices.wet, 1.6667);
+  assert.ok(Math.abs(prices.dry - 20.283325) < 1e-9);
+  const row = calc({
+    cats: 1,
+    kg: 4,
+    ratio: 40,
+    pouchG: 85,
+    savePct: 20,
+    wetPer100g: prices.wet,
+    dryPerKg: prices.dry,
+  });
+  assert.equal(row.year, 765);
+  assert.equal(row.save, 153);
+});
+
+test("zero savings title shows the yearly cost in three languages", () => {
+  const copy = {
+    save_year: ["一隻貓一年花費約 {0}", "About {0} a year", "Ongeveer {0} per jaar"],
+    save_year_many: ["{0} 隻貓一年花費約 {1}", "About {1} a year · {0} cats", "Ongeveer {1} per jaar · {0} katten"],
+    save: ["一隻貓一年可省約 {0}", "Save about {0} a year", "Bespaar {0} per jaar"],
+    save_many: ["{0} 隻貓一年可省約 {1}", "Save about {1} a year · {0} cats", "Bespaar {1} per jaar · {0} katten"],
+  };
+  const t = (lang) => (key, ...args) => {
+    let text = copy[key][["zh", "en", "nl"].indexOf(lang)];
+    args.forEach((value, i) => {
+      text = text.split(`{${i}}`).join(String(value));
+    });
+    return text;
+  };
+  for (const lang of ["zh", "en", "nl"]) {
+    const title = cardTitle(t(lang), { cats: 1, save: 0, amount: "€765" });
+    const many = cardTitle(t(lang), { cats: 2, save: 0, amount: "€1,531" });
+    assert.equal(/可省|Save about|Bespaar/.test(title), false);
+    assert.equal(/可省|Save about|Bespaar/.test(many), false);
+    assert.match(title, /765/);
+    assert.match(many, /1,531|2/);
+  }
+  assert.equal(cardTitle(t("zh"), { cats: 1, save: 0, amount: "€765" }), "一隻貓一年花費約 €765");
+  assert.equal(cardTitle(t("en"), { cats: 1, save: 0, amount: "€765" }), "About €765 a year");
+  assert.equal(cardTitle(t("nl"), { cats: 1, save: 0, amount: "€765" }), "Ongeveer €765 per jaar");
+  assert.equal(cardTitle(t("zh"), { cats: 1, save: 153, amount: "€153" }), "一隻貓一年可省約 €153");
+  const source = readFileSync(new URL("./format.js", import.meta.url), "utf8");
+  assert.match(source, /save_year: \["一隻貓一年花費約 \{0\}", "About \{0\} a year", "Ongeveer \{0\} per jaar"\]/);
+  const card = readFileSync(new URL("./CalcCard.jsx", import.meta.url), "utf8");
+  assert.match(card, /cardTitle\(/);
 });
 
 test("4 kg wet plus dry kcal equals MER at every 5% step", () => {
