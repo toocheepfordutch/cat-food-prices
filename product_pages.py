@@ -128,23 +128,10 @@ def scrub_detail(detail, keep_claim):
 
 
 def adjusted_history(product):
-    """Drop daily lows that are only an unverified-shipping price, and set today to the displayed winner."""
-    offers = [offer for offer in (product.get("offers") or []) if offer.get("in_stock") and not offer.get("carried") and offer.get("pb") is not None]
-    confirmed = [offer for offer in offers if nl_confirmed(offer)]
-    blocked = set()
-    if confirmed:
-        floor = min(offer["pb"] for offer in confirmed)
-        groups = {}
-        for offer in offers:
-            groups.setdefault(round(offer["pb"], 4), []).append(offer)
-        for price, group in groups.items():
-            if price < floor - 1e-6 and all(not nl_confirmed(offer) for offer in group):
-                blocked.add(price)
+    """保留每日走勢，並把今天的點設為顯示的贏家（2026-12-07 就地修：不再擋運費未核實的歷史點）。"""
     rows = []
     for row in product.get("history") or []:
         if row.get("pb") is None:
-            continue
-        if confirmed and round(row["pb"], 4) in blocked:
             continue
         rows.append(dict(row))
     winner = choose_best(product) or {}
@@ -155,6 +142,7 @@ def adjusted_history(product):
             "unit": winner.get("unit"),
             "per100g": winner.get("per100g"),
             "one_time_unit": winner.get("one_time_unit") if winner.get("autoship") else winner.get("unit"),
+            "shop": winner.get("shop"),
         }
         for index, row in enumerate(rows):
             if row.get("date") == product.get("date"):
@@ -176,11 +164,11 @@ def nl_confirmed(offer):
 
 
 def choose_best(product):
+    """最佳價＝有貨＋verified＋非 carried＋pb 非空的最低 pb（2026-11-18 定版；
+    運費未核實只加註、不排除）。2026-12-07 就地修：去掉 nl_confirmed 優先；
+    若無則回傳 product.get("best")。"""
     offers = product.get("offers") or []
-    confirmed = [offer for offer in offers if nl_confirmed(offer) and offer.get("pb") is not None]
-    if confirmed:
-        return min(confirmed, key=lambda offer: offer["pb"])
-    fresh = [offer for offer in offers if offer.get("in_stock") and not offer.get("carried") and offer.get("pb") is not None]
+    fresh = [offer for offer in offers if offer.get("in_stock") and offer.get("verified") and not offer.get("carried") and offer.get("pb") is not None]
     if fresh:
         return min(fresh, key=lambda offer: offer["pb"])
     return product.get("best") or {}
