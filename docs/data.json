@@ -4,7 +4,7 @@
  "updated_zh": "2026年12月7日",
  "next_zh": "12月9日",
  "next": "2026-12-09",
- "generated_zh": "2026-12-07 14:08",
+ "generated_zh": "2026-12-07 18:43",
  "location": "鹿特丹",
  "feedback_url": "",
  "products": [
@@ -2344,40 +2344,6 @@
      "carried": true
     },
     {
-     "shop": "Amianimal.com",
-     "date": "2026-11-17",
-     "variant": "12x85g",
-     "units": 12,
-     "unit_g": 85,
-     "list_price": 15.0,
-     "price": 15.0,
-     "unit": 1.25,
-     "per100g": 1.4706,
-     "pb": 1.4706,
-     "size": "85g",
-     "basis": "單次購買",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "是否寄荷蘭及運費未核實"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "是否寄荷蘭及運費未核實"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": false,
-     "verified": false,
-     "status": "verified_item_price_nl_delivery_pending",
-     "url": "https://amianimal.com/royal-canin-humeda-gatos/8139-royal-canin-sterilised-pate-para-gatos-pack-12-und-9003579007129.html",
-     "detail": "2026-11-17 live browser：12 包 €15.00（每包 €1.25），最少訂購 12 包。原網址 404，現行商品為 Royal Canin Kitten Sterilised en Salsa Pack 12 Sobres（醬汁款，非原標題 pate 肉醬款），新網址 ...-9003579007129.html。是否寄荷蘭及運費仍未核實（免運僅標西班牙半島）；價格與 2026-11-16 相同。",
-     "carried": true
-    },
-    {
      "shop": "Amianimal",
      "date": "2026-11-20",
      "variant": "12x85g",
@@ -2409,6 +2375,40 @@
      "status": "verified_not_nl_eligible",
      "url": "https://amianimal.com/royal-canin-humeda-gatos/8139-royal-canin-sterilised-pate-para-gatos-pack-12-und-9003579007129.html",
      "detail": "2026-11-20 live browser：12x85g €15.00（€1.25／包，最低購買 12 包）有貨，24／48h 到貨；運送條款確認僅寄西班牙本土＋巴利阿里，不寄荷蘭，故不進最佳排名（11-15 未核實清單結案：價格屬實、但不寄荷蘭）。",
+     "carried": true
+    },
+    {
+     "shop": "Amianimal.com",
+     "date": "2026-11-17",
+     "variant": "12x85g",
+     "units": 12,
+     "unit_g": 85,
+     "list_price": 15.0,
+     "price": 15.0,
+     "unit": 1.25,
+     "per100g": 1.4706,
+     "pb": 1.4706,
+     "size": "85g",
+     "basis": "單次購買",
+     "autoship": false,
+     "one_time_unit": null,
+     "one_time_per100g": null,
+     "one_time_pb": null,
+     "conditions": [
+      "是否寄荷蘭及運費未核實"
+     ],
+     "tags": [
+      {
+       "k": "ship",
+       "t": "是否寄荷蘭及運費未核實"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": false,
+     "verified": false,
+     "status": "verified_item_price_nl_delivery_pending",
+     "url": "https://amianimal.com/royal-canin-humeda-gatos/8139-royal-canin-sterilised-pate-para-gatos-pack-12-und-9003579007129.html",
+     "detail": "2026-11-17 live browser：12 包 €15.00（每包 €1.25），最少訂購 12 包。原網址 404，現行商品為 Royal Canin Kitten Sterilised en Salsa Pack 12 Sobres（醬汁款，非原標題 pate 肉醬款），新網址 ...-9003579007129.html。是否寄荷蘭及運費仍未核實（免運僅標西班牙半島）；價格與 2026-11-16 相同。",
      "carried": true
     },
     {
