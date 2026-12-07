@@ -22,6 +22,28 @@ const EYE_LOWER = {
   d: "M333.754 520.221C350.772 537.24 376.781 538.865 391.798 523.849C406.815 508.832 405.189 482.823 388.17 465.804C371.151 448.785 345.142 447.16 330.126 462.176C315.109 477.193 316.735 503.202 333.754 520.221Z",
 };
 
+// 尾巴躲開。距離可見毛色 100px 內往右下讓，離開後慢慢回來。與擺尾寫在同一個 transform。
+const PROXIMITY = 100;
+const DODGE_X_RATIO = 0.09;
+const DODGE_Y = 6;
+const DODGE_ROT = -2;
+const EASE_OUT = 0.22;
+const EASE_RETURN = 0.085;
+const TOUCH_HOLD_MS = 550;
+// cat-tail.svg 實體筆畫（不含陰影）佔 viewBox 的比例，用來算接近距離。
+const INK = { l: 27.018 / 1070, t: 37 / 336, r: 1002.856 / 1070, b: 284.266 / 336 };
+
+function inkDistance(el, x, y) {
+  const rect = el.getBoundingClientRect();
+  const left = rect.left + rect.width * INK.l;
+  const right = rect.left + rect.width * INK.r;
+  const top = rect.top + rect.height * INK.t;
+  const bottom = rect.top + rect.height * INK.b;
+  const dx = Math.max(left - x, 0, x - right);
+  const dy = Math.max(top - y, 0, y - bottom);
+  return Math.hypot(dx, dy);
+}
+
 // SVG 只認一個 transform 屬性。閉合必須寫在同一條字串裡，不能拆成兩個屬性。
 function slitTransform(cx, cy, amount) {
   const scale = amount >= 1 ? 0 : 1 - amount;
@@ -106,18 +128,37 @@ export default function CatLayer() {
       },
     ];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     let frame = 0;
     let tilt = 0;
     let blinking = false;
     let blinkStart = 0;
     let blinkChain = false;
     let nextBlink = performance.now() + 1600 + Math.random() * 1400;
+    let dodge = 0;
+    let pointerInside = true;
+    let lastPointerType = coarse ? "touch" : "mouse";
+    let touchHoldUntil = 0;
 
     const onMove = (event) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       lean.x = event.clientX / window.innerWidth - 0.5;
       lean.y = event.clientY / window.innerHeight - 0.5;
+      pointerInside = true;
+      if (event.pointerType) lastPointerType = event.pointerType;
+    };
+
+    const onDown = (event) => {
+      const touchLike = coarse || event.pointerType === "touch";
+      if (!touchLike || reduced || !tailRef.current) return;
+      if (inkDistance(tailRef.current, event.clientX, event.clientY) <= PROXIMITY) {
+        touchHoldUntil = performance.now() + TOUCH_HOLD_MS;
+      }
+    };
+
+    const onLeave = () => {
+      pointerInside = false;
     };
 
     const lidAmount = (time) => {
@@ -180,18 +221,38 @@ export default function CatLayer() {
       if (tailRef.current) {
         const sway = reduced ? 0 : Math.sin(time / 3200) * 2.4;
         const nudge = reduced ? 0 : lean.x * 0.5;
-        const angle = Math.max(-3, Math.min(3, sway + nudge));
-        tailRef.current.style.transform = `rotate(${angle}deg)`;
+        const wag = Math.max(-3, Math.min(3, sway + nudge));
+        const tail = tailRef.current;
+        const touchLike = coarse || lastPointerType === "touch";
+        let target = 0;
+        if (!reduced && time < touchHoldUntil) {
+          target = 1;
+        } else if (!reduced && pointerInside && !touchLike) {
+          const distance = inkDistance(tail, pointer.x, pointer.y);
+          if (distance < PROXIMITY) {
+            const near = 1 - distance / PROXIMITY;
+            target = near * near * (3 - 2 * near);
+          }
+        }
+        if (reduced) dodge = 0;
+        else dodge += (target - dodge) * (target > dodge ? EASE_OUT : EASE_RETURN);
+        const width = tail.offsetWidth;
+        tail.style.transform = `translate(${dodge * DODGE_X_RATIO * width}px, ${dodge * DODGE_Y}px) rotate(${wag * (1 - dodge * 0.7) + dodge * DODGE_ROT}deg)`;
       }
 
       frame = requestAnimationFrame(tick);
     };
 
     window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerdown", onDown);
+    // pointerleave 不冒泡；離開視窗時事件落在 documentElement。
+    document.documentElement.addEventListener("pointerleave", onLeave);
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
@@ -240,10 +301,11 @@ export default function CatLayer() {
         ref={tailRef}
         src={`${base}cat-tail.svg`}
         alt=""
-        className="absolute bottom-4 h-auto"
+        className="absolute h-auto"
         style={{
           width: "var(--tw)",
           right: "calc(var(--tw) * var(--tx) * -1)",
+          bottom: "var(--tb)",
           aspectRatio: "1070 / 336",
           transformOrigin: "100% 100%",
         }}
