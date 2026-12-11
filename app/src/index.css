@@ -754,7 +754,12 @@ a:focus-visible,
 .toggle:focus-visible,
 .opt:focus-visible,
 .x:focus-visible,
-.link-btn:focus-visible {
+.link-btn:focus-visible,
+.calc-toggle:focus-visible,
+.calc-step button:focus-visible,
+.calc-range:focus-visible,
+.calc input:focus-visible,
+.calc-more summary:focus-visible {
   outline: 2px solid var(--slate);
   outline-offset: 2px;
 }
@@ -937,4 +942,297 @@ a:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .toggle svg { transition: none; }
+}
+
+/* 一年花費計算機。#D9823B 只畫在滑桿軌道上，不用作文字色。 */
+.save.calc {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.calc-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.calc-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calc-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.calc-titles b,
+.calc-titles small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+
+.calc-open .calc-chevron { transform: rotate(180deg); }
+
+.calc-share { flex: none; }
+
+.calc-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.calc-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--hair);
+  min-width: 0;
+}
+
+.calc-out {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.calc-out p { margin: 0; }
+
+.calc-low { color: var(--ink); font-weight: 700; }
+
+.calc-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.calc-bar b {
+  display: block;
+  font-size: var(--fs-name);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.calc-bar p { margin: 0; color: var(--green); }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px var(--s3);
+  min-width: 0;
+}
+
+.calc-span { grid-column: 1 / -1; }
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.calc-field label,
+.calc-field > span {
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calc-field b {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.calc-field small {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  white-space: normal;
+}
+
+.calc-step {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+}
+
+.calc-step button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calc-step button:disabled { color: var(--faint); cursor: default; }
+
+.calc-step output {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--fs-name);
+}
+
+.calc input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.calc-unit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calc-unit input { flex: 1; }
+
+.calc-unit i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.calc-range {
+  --pct: 40%;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.calc-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, #d9823b var(--pct), var(--hair) var(--pct));
+}
+
+.calc-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border: 2px solid #d9823b;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.calc-range::-moz-range-track {
+  height: 6px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--hair);
+}
+
+.calc-range::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: #d9823b;
+}
+
+.calc-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #d9823b;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.calc-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  color: var(--muted);
+  font-size: var(--fs-micro);
+}
+
+.calc-more { min-width: 0; }
+
+.calc-more summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calc-refs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.calc-refs p { margin: 0; }
+
+.calc-more .calc-grid { margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .calc-chevron,
+  .calc-open .calc-chevron {
+    transition: none;
+    transform: none;
+  }
 }
