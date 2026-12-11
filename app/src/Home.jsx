@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import CalcCard from "./CalcCard.jsx";
 import CatLayer from "./CatLayer.jsx";
 import {
@@ -34,13 +34,14 @@ import {
   shopRel,
   shortDay,
   sortProducts,
-  trendSeries,
   unitSuffix,
+  weekdayName,
   variantText,
   writeLang,
   writeSort,
   writeTab,
 } from "./format.js";
+import { calendarDays, chartSeries, priceBand, priceDrop } from "./trend.js";
 
 const LANG_NAME = { zh: "中文", en: "English", nl: "Nederlands" };
 
@@ -109,9 +110,21 @@ function inviteHref(invites, portal) {
   return hit ? String(hit.url).trim() : "";
 }
 
-function drop1(product) {
-  const value = Number(product?.drop);
-  return Number.isFinite(value) && value > 0 ? value.toFixed(1) : "";
+function shownDrop(product) {
+  const best = displayOffer(product);
+  const pct = priceDrop(displayHistory(product), best?.pb, product.date);
+  if (pct == null) return "";
+  const text = pct.toFixed(1);
+  return Number(text) > 0 ? text : "";
+}
+
+function levelNote(product, t) {
+  const level = product.level;
+  const count = Number(level?.n);
+  const days = level?.since && product.date ? calendarDays(level.since, product.date) : 0;
+  if (days > 0 && Number.isFinite(count)) return t("lv_span", days, count);
+  if (Number.isFinite(count)) return t("lv_n", count);
+  return "";
 }
 
 function productName(product, tr) {
@@ -222,22 +235,6 @@ function TrendIcon() {
   );
 }
 
-function smoothPath(points) {
-  if (points.length < 3) return `M${points.map((point) => point.join(",")).join("L")}`;
-  let path = `M${points[0][0]},${points[0][1]}`;
-  for (let index = 0; index < points.length - 1; index += 1) {
-    const p0 = points[index - 1] || points[index];
-    const p1 = points[index];
-    const p2 = points[index + 1];
-    const p3 = points[index + 2] || p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    const clampY = (y, a, b) => Math.min(Math.max(y, Math.min(a, b)), Math.max(a, b));
-    path += `C${c1[0].toFixed(1)},${clampY(c1[1], p1[1], p2[1]).toFixed(1)} ${c2[0].toFixed(1)},${clampY(c2[1], p1[1], p2[1]).toFixed(1)} ${p2[0]},${p2[1]}`;
-  }
-  return path;
-}
-
 function GoButton({ best, primary, small, t, tr }) {
   const size = small ? " sm" : "";
   const href = offerLink(best);
@@ -291,7 +288,7 @@ function LevelBlock({ product, t, lang }) {
       <div className="lvl">
         <div className="hd">
           <span className="chip">{t("lv_stable")}</span>
-          <span className="n">{t("lv_n", level.n)}</span>
+          <span className="n">{levelNote(product, t)}</span>
         </div>
       </div>
     );
@@ -307,7 +304,7 @@ function LevelBlock({ product, t, lang }) {
       <div className="hd">
         <span>{t("lv_now")}</span>
         {word ? <span className={`chip ${tone}`}>{word}</span> : null}
-        <span className="n">{t("lv_n", level.n)}</span>
+        <span className="n">{levelNote(product, t)}</span>
       </div>
       <div className="bar" role="img" aria-label={t("lv_aria", now, word, eur(level.p25, product.base, lang), eur(level.p75, product.base, lang))}>
         <span />
@@ -324,18 +321,39 @@ function LevelBlock({ product, t, lang }) {
   );
 }
 
-function TrendBlock({ product, wide, t, lang }) {
-  const series = trendSeries(product);
+function nearestPoint(clientX, svg, xs, viewWidth) {
+  const rect = svg.getBoundingClientRect();
+  if (!(rect.width > 0)) return 0;
+  const x = ((clientX - rect.left) / rect.width) * viewWidth;
+  let best = 0;
+  let dist = Infinity;
+  xs.forEach((point, index) => {
+    const gap = Math.abs(point - x);
+    if (gap < dist) {
+      dist = gap;
+      best = index;
+    }
+  });
+  return best;
+}
+
+function TrendBlock({ product, wide, t, tr, lang }) {
+  const series = chartSeries(displayHistory(product));
   const suffix = unitSuffix(product.base, t);
-  const drop = drop1(product);
-  const gid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const drop = shownDrop(product);
+  const plotRef = useRef(null);
+  const svgRef = useRef(null);
+  const [active, setActive] = useState(null);
   const head = (
     <div className="hd">
       <h4><TrendIcon />{t("chart_h", suffix)}</h4>
-      {drop ? <span className="chip blue">{t("drop_badge", drop)}</span> : null}
+      <span className="trend-chips">
+        {drop ? <span className="chip blue">{t("drop_badge", drop)}</span> : null}
+        {series.days > 0 ? <span className="chip">{series.full ? t("trend_half") : t("trend_ndays", series.days)}</span> : null}
+      </span>
     </div>
   );
-  if (!series.enough) {
+  if (series.rows.length < 2 || series.min == null || series.max == null) {
     return (
       <div className="trend">
         {head}
@@ -343,56 +361,150 @@ function TrendBlock({ product, wide, t, lang }) {
       </div>
     );
   }
-  const width = wide ? 740 : 300;
-  const height = wide ? 96 : 84;
-  const padL = 8;
-  const padR = 8;
-  const padT = 10;
-  const padB = 8;
-  const ms = (date) => Date.parse(`${date}T00:00:00Z`);
-  const start = ms(series.points[0].date);
-  const end = ms(series.points.at(-1).date);
-  const values = series.points.map((point) => point.value);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const pad = (max - min) * 0.12 || 0.05;
-  const xOf = (point) => padL + ((ms(point.date) - start) / Math.max(1, end - start)) * (width - padL - padR);
-  const yOf = (value) => padT + (height - padT - padB) * (1 - (value - (min - pad)) / ((max + pad) - (min - pad)));
-  const points = series.points.map((point) => [Number(xOf(point).toFixed(1)), Number(yOf(point.value).toFixed(1))]);
-  const path = smoothPath(points);
-  const first = series.points[0];
-  const last = series.points.at(-1);
-  const fmt = (point) => `${shortDay(point.date, lang)}（${eur(point.value, product.base, lang)}）`;
-  const lowMid = series.lowIndex !== 0 && series.lowIndex !== series.points.length - 1;
+  const width = wide ? 740 : 320;
+  const height = wide ? 120 : 104;
+  const padL = 52;
+  const padR = 12;
+  const padT = 16;
+  const padB = 14;
+  const start = Date.parse(`${series.rows[0].date}T00:00:00Z`);
+  const end = Date.parse(`${series.rows.at(-1).date}T00:00:00Z`);
+  const span = Math.max(1, end - start);
+  const values = series.rows.map((row) => row.pb);
+  const yLow = Math.min(series.min, ...values);
+  const yHigh = Math.max(series.max, ...values);
+  const pad = (yHigh - yLow) * 0.18 || Math.max(Math.abs(yLow) * 0.08, 0.05);
+  const y0 = yLow - pad;
+  const y1 = yHigh + pad;
+  const xOf = (date) => padL + ((Date.parse(`${date}T00:00:00Z`) - start) / span) * (width - padL - padR);
+  const yOf = (value) => padT + (height - padT - padB) * (1 - (value - y0) / (y1 - y0));
+  const xs = series.rows.map((row) => Number(xOf(row.date).toFixed(1)));
+  const ys = series.rows.map((row) => Number(yOf(row.pb).toFixed(1)));
+  let yMin = yOf(series.min);
+  let yMax = yOf(series.max);
+  if (Math.abs(yMin - yMax) < 14) {
+    const mid = (yMin + yMax) / 2;
+    yMax = mid - 8;
+    yMin = mid + 8;
+  }
+  const lowText = eur(series.min, product.base, lang);
+  const highText = eur(series.max, product.base, lang);
+  const point = active == null ? null : series.rows[active];
+  const lines = point ? pointText(point, product, suffix, t, tr, lang) : [];
+  const leftPct = point ? (xs[active] / width) * 100 : 0;
+  const topPct = point ? (ys[active] / height) * 100 : 0;
+  const flip = leftPct > 58;
+  const above = topPct > 70;
+
+  function choose(clientX) {
+    if (!svgRef.current) return;
+    setActive(nearestPoint(clientX, svgRef.current, xs, width));
+  }
+
   return (
     <div className="trend">
       {head}
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t("trend_aria")}>
-        <defs>
-          <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#4f5d7a" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#4f5d7a" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={`${path}L${points.at(-1)[0]},${height - padB}L${points[0][0]},${height - padB}Z`} fill={`url(#${gid})`} />
-        <path d={path} fill="none" stroke="#4f5d7a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={points[0][0]} cy={points[0][1]} r="3.5" fill="#4f5d7a" />
-        {lowMid ? (
-          <circle cx={points[series.lowIndex][0]} cy={points[series.lowIndex][1]} r="3.5" fill="#f2e39f" stroke="#26221f" strokeWidth="1.4">
-            <title>{t("lowest")} {fmt(series.points[series.lowIndex])}</title>
-          </circle>
+      <div
+        className="trend-plot"
+        ref={plotRef}
+        tabIndex={0}
+        role="slider"
+        aria-label={t("trend_aria")}
+        aria-valuemin={0}
+        aria-valuemax={series.rows.length - 1}
+        aria-valuenow={active == null ? series.rows.length - 1 : active}
+        aria-valuetext={lines.join(" · ") || t("trend_aria")}
+        aria-keyshortcuts="ArrowLeft ArrowRight"
+        onMouseMove={(event) => choose(event.clientX)}
+        onMouseLeave={() => {
+          if (plotRef.current !== document.activeElement) setActive(null);
+        }}
+        onFocus={() => setActive((current) => (current == null ? series.rows.length - 1 : current))}
+        onBlur={() => setActive(null)}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          setActive((current) => {
+            const index = current == null ? series.rows.length - 1 : current;
+            return event.key === "ArrowLeft" ? Math.max(0, index - 1) : Math.min(series.rows.length - 1, index + 1);
+          });
+        }}
+        onTouchStart={(event) => {
+          const touch = event.changedTouches?.[0];
+          if (touch) choose(touch.clientX);
+        }}
+        onTouchMove={(event) => {
+          const touch = event.touches?.[0];
+          if (touch) choose(touch.clientX);
+        }}
+      >
+        <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+          <rect width={width} height={height} fill="transparent" />
+          <line x1={padL} x2={width - padR} y1={yOf(series.max)} y2={yOf(series.max)} stroke="#c4bbb0" strokeDasharray="3 3" />
+          <line x1={padL} x2={width - padR} y1={yOf(series.min)} y2={yOf(series.min)} stroke="#c4bbb0" strokeDasharray="3 3" />
+          <text x={padL - 6} y={yMax} textAnchor="end" dominantBaseline="middle" fill="#6b635b" fontSize="10">{highText}</text>
+          <text x={padL - 6} y={yMin} textAnchor="end" dominantBaseline="middle" fill="#6b635b" fontSize="10">{lowText}</text>
+          {series.segments.map((segment) => (
+            <line
+              key={`${segment.from}-${segment.to}`}
+              x1={xs[segment.from]}
+              y1={ys[segment.from]}
+              x2={xs[segment.to]}
+              y2={ys[segment.to]}
+              stroke="#4f5d7a"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={segment.dashed ? "4 3" : undefined}
+            />
+          ))}
+          {series.rows.map((row, index) => row.outlier ? (
+            <circle key={`${row.date}-${index}`} cx={xs[index]} cy={ys[index]} r="4" fill="#fffdfa" stroke="#4f5d7a" strokeWidth="1.4" strokeDasharray="2 1.5" />
+          ) : null)}
+          <circle cx={xs.at(-1)} cy={ys.at(-1)} r="3.5" fill="#cf442e" />
+          {point ? (
+            <>
+              <line x1={xs[active]} x2={xs[active]} y1={padT} y2={height - padB} stroke="#26221f" strokeDasharray="2 2" />
+              <circle cx={xs[active]} cy={ys[active]} r="5.5" fill="#fff" stroke="#26221f" strokeWidth="1.6" />
+            </>
+          ) : null}
+        </svg>
+        {point ? (
+          <div
+            className="trend-tip"
+            aria-hidden="true"
+            style={{
+              left: `${leftPct}%`,
+              top: `${topPct}%`,
+              transform: `${flip ? "translateX(calc(-100% - 10px))" : "translateX(10px)"} ${above ? "translateY(-110%)" : "translateY(12px)"}`,
+            }}
+          >
+            {lines.map((line, index) => (
+              index === 0
+                ? <b key={index}>{line}</b>
+                : <span key={index} className={line === t("outlier_note") ? "spike" : undefined}>{line}</span>
+            ))}
+          </div>
         ) : null}
-        <circle cx={points.at(-1)[0]} cy={points.at(-1)[1]} r="4" fill="#cf442e">
-          <title>{t("today")} {fmt(last)}</title>
-        </circle>
-      </svg>
+      </div>
       <div className="axis">
-        <b>{fmt(first)}</b>
-        <span>{t("lv_n", series.points.length)}</span>
-        <b className="end">{fmt(last)}</b>
+        <span>{shortDay(series.rows[0].date, lang)}</span>
+        <span>{shortDay(series.rows.at(-1).date, lang)}</span>
+      </div>
+      <div className="trend-note">
+        <span>{t("trend_records", series.count)}</span>
+        <span>{t("trend_only")}</span>
       </div>
     </div>
   );
+}
+
+function pointText(row, product, suffix, t, tr, lang) {
+  const when = [shortDay(row.date, lang), weekdayName(row.date, lang)].filter(Boolean).join(" ");
+  const lines = [`${when}${row.date === product.date ? ` ${t("today")}` : ""}`];
+  lines.push(`${eur(row.pb, product.base, lang)}/${suffix}`);
+  if (row.shop) lines.push(tr(row.shop));
+  if (row.outlier) lines.push(t("outlier_note"));
+  return lines;
 }
 
 function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
@@ -464,15 +576,43 @@ function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
   );
 }
 
+function RangeBlock({ product, t, lang }) {
+  const best = displayOffer(product);
+  const today = best?.pb;
+  const band = priceBand(displayHistory(product), today);
+  if (!band) return null;
+  if (band.flat || band.position == null) return <p className="range-flat">{t("range_flat")}</p>;
+  const low = eur(band.min, product.base, lang);
+  const high = eur(band.max, product.base, lang);
+  const now = eur(today, product.base, lang);
+  return (
+    <div className="range">
+      <div className="range-top">
+        <span>{t("range_h", band.days)}</span>
+        <span>{t("range_today", now)}</span>
+      </div>
+      <div className="bar" role="img" aria-label={t("range_aria", band.days, low, high, now)}>
+        <span />
+        <span />
+        <span />
+        <u style={{ left: `${(band.position * 100).toFixed(1)}%` }} />
+      </div>
+      <div className="range-ends">
+        <span>{t("range_min", low)}</span>
+        <span>{t("range_max", high)}</span>
+      </div>
+    </div>
+  );
+}
+
 function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, invites, wide, t, tr, lang }) {
   const best = displayOffer(product);
   const suffix = unitSuffix(product.base, t);
   const oneTime = oneTimeBeside(product, best);
   const shops = rankShops(product).length;
   const gap = historyGap(product, best);
-  const drop = drop1(product);
+  const drop = shownDrop(product);
   const first = best ? firstOrderLabel(best, product.base, lang, t) : "";
-  const word = levelWord(product.level, t);
   const price = best ? eur(best.pb, product.base, lang) : "—";
   const href = productUrl(product.id);
   const go = <GoButton best={best} primary={lowest} t={t} tr={tr} />;
@@ -480,7 +620,7 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
     <article className={open ? "card open" : "card"}>
       <div className="rowtop">
         <a className="thumb" href={href} aria-label={product.brand}>
-          {product.image ? <img src={assetUrl(product.image)} alt="" width="40" height="40" /> : "🐱"}
+          {product.image ? <img src={assetUrl(product.image)} alt="" width="52" height="52" /> : "🐱"}
         </a>
         <div className="main">
           <div className="nameline">
@@ -499,6 +639,7 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
           {best ? <em>{t("total", eur(best.price, "kg", lang))}</em> : null}
         </div>
         {wide ? <div className="godesk">{go}</div> : null}
+        <RangeBlock product={product} t={t} lang={lang} />
         <div className="rowact">
           <div className="left">
             <button type="button" className="toggle" aria-expanded={open} onClick={onToggle}>
@@ -509,7 +650,6 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
             {best ? cashTags(best).map((tag, index) => (
               <CashChip key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} invites={invites} t={t} tr={tr} />
             )) : null}
-            {word && !levelIsFlat(product.level) ? <span className={`chip lv-${product.level.level}`}>{t("lv_h")}{lang === "zh" ? "：" : ": "}{word}</span> : null}
           </div>
           {wide ? null : <span className="gomobile">{go}</span>}
         </div>
@@ -524,7 +664,7 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
           </p>
         ) : null}
         <LevelBlock product={product} t={t} lang={lang} />
-        <TrendBlock product={product} wide={wide} t={t} lang={lang} />
+        <TrendBlock product={product} wide={wide} t={t} tr={tr} lang={lang} />
         <RankBlock product={product} open={rankOpen} onToggle={onToggleRank} invites={invites} t={t} tr={tr} lang={lang} />
         <a className="full" href={href}>{t("full")}</a>
       </div> : null}
@@ -702,8 +842,6 @@ export default function Home() {
         const section = nextSections.find((item) => item.id === saved) || nextSections[0];
         if (!section) return;
         setCategory(section.id);
-        const first = sortProducts(section.items, readSort())[0];
-        setOpenIds(new Set(first ? [first.id] : []));
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -741,7 +879,6 @@ export default function Home() {
       : t("n_items_of", list.length, active.items.length);
 
   function chooseCategory(id) {
-    const section = sections.find((item) => item.id === id);
     setCategory(id);
     writeTab(id);
     setBrands(new Set());
@@ -749,8 +886,7 @@ export default function Home() {
     setHidden(new Set());
     setDeal(false);
     setRankOpen(new Set());
-    const first = sortProducts(section?.items || [], sort)[0];
-    setOpenIds(new Set(first ? [first.id] : []));
+    setOpenIds(new Set());
     const scroller = document.getElementById("scroll");
     if (scroller) scroller.scrollTop = 0;
   }
