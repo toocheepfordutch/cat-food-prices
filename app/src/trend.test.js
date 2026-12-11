@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   calendarDays,
+  chartSeries,
   isSingleDayOutlier,
   outlierFlags,
   priceBand,
+  priceDrop,
   rangeIsFlat,
   rangePosition,
   rowsInWindow,
@@ -107,4 +109,51 @@ test("a tiny spread is flat and does not draw a position", () => {
   assert.equal(band.position, null);
   assert.equal(priceBand([], 1), null);
   assert.equal(priceBand([row("2026-12-11", 1)], null), null);
+});
+
+test("a full 180-day reach is half a year, a shorter history is not", () => {
+  const full = chartSeries([
+    row("2026-06-13", 1),
+    row("2026-06-14", 2),
+    row("2026-12-11", 3),
+  ]);
+  assert.equal(full.full, true);
+  assert.deepEqual(full.rows.map((item) => item.date), ["2026-06-14", "2026-12-11"]);
+  const short = chartSeries([row("2026-11-01", 1), row("2026-12-12", 2)]);
+  assert.equal(short.full, false);
+  assert.equal(short.days, 42);
+  assert.equal(short.count, 2);
+});
+
+test("the line skips a single-day spike and dashes a gap over 3 days", () => {
+  const chart = chartSeries([
+    row("2026-12-01", 1),
+    row("2026-12-02", 2),
+    row("2026-12-03", 1),
+    row("2026-12-06", 1.1),
+    row("2026-12-11", 1.2),
+  ]);
+  assert.deepEqual(chart.rows.map((item) => item.outlier), [false, true, false, false, false]);
+  assert.deepEqual(chart.segments, [
+    { from: 0, to: 2, dashed: false },
+    { from: 2, to: 3, dashed: false },
+    { from: 3, to: 4, dashed: true },
+  ]);
+  assert.equal(chart.segments.some((segment) => segment.from === 1 || segment.to === 1), false);
+  assert.equal(chart.max, 1.2);
+  assert.equal(chart.min, 1);
+});
+
+test("the price drop ignores a single-day spike in the past 30 days", () => {
+  const rows = [
+    row("2026-11-10", 30),
+    row("2026-11-20", 19.2694),
+    row("2026-11-21", 22.4944),
+    row("2026-11-22", 18.8833),
+    row("2026-12-11", 16.661),
+  ];
+  const pct = priceDrop(rows, 16.661, "2026-12-11");
+  assert.equal(pct.toFixed(1), "13.5");
+  assert.equal(priceDrop(rows, 19.2694, "2026-12-11"), null);
+  assert.equal(priceDrop(rows, 16.661, null), null);
 });

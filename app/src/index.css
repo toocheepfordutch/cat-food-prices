@@ -722,11 +722,52 @@ a.low:focus-visible {
 
 .trend { background: var(--sunk); border-radius: var(--r-md); padding: var(--s3); }
 .trend .hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.trend-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .trend h4,
 .rank h4 { margin: 0; font-size: var(--fs-name); font-weight: 600; line-height: 1.3; }
-.trend > svg { display: block; width: 100%; max-width: 760px; height: auto; margin-top: var(--s2); }
+.trend-plot { position: relative; margin-top: var(--s2); touch-action: pan-y; outline: none; }
+.trend-plot:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; border-radius: 8px; }
+.trend-plot svg { display: block; width: 100%; max-width: 760px; height: auto; }
 .trend h4 svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
 .trend .wait { margin: 6px 0 2px; font-size: var(--fs-meta); color: var(--muted); }
+.trend-tip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: max-content;
+  max-width: 180px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(38, 34, 31, 0.12);
+  font-size: var(--fs-micro);
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+}
+.trend-tip b { font-size: var(--fs-meta); font-weight: 700; }
+.trend-tip .spike { color: var(--warn); }
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--ink);
+}
+.trend-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-size: var(--fs-micro);
+  color: var(--muted);
+}
 
 .rank { margin-top: var(--s4); }
 .rank ol { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -979,7 +1020,6 @@ a:focus-visible,
 }
 
 @media (max-width: 899px) {
-  .axis span { display: none; }
   .rk-right { flex-direction: column; align-items: flex-end; gap: 4px; }
   .btn,
   .btn.sm,

@@ -1,6 +1,8 @@
 /** 收合層價格區間，以及之後半年走勢圖，共用的純計算。不改歷史、不改 data.json。 */
 
 export const RANGE_WINDOW_DAYS = 180;
+export const DROP_WINDOW_DAYS = 30;
+export const GAP_DASH_DAYS = 3;
 export const RANGE_POS_MIN = 0.03;
 export const RANGE_POS_MAX = 0.97;
 
@@ -109,4 +111,72 @@ export function priceBand(rows, todayPb, days = RANGE_WINDOW_DAYS) {
     count: window.length,
     outlierDates: window.filter((_, index) => flags[index]).map((row) => row.date),
   };
+}
+
+/**
+ * 半年走勢。異常點用整段歷史的前後筆判斷，再裁進視窗。
+ * 滿半年：最早一筆落在「最後一筆往回 180 天」或更早。
+ * 直線只連沒被標成異常的點；跳過之後相鄰兩筆相差超過 3 天就用虛線。
+ */
+export function chartSeries(rows, days = RANGE_WINDOW_DAYS) {
+  const sorted = datedRows(rows);
+  const flags = outlierFlags(sorted);
+  const marked = sorted.map((row, index) => ({ ...row, outlier: flags[index] }));
+  if (!marked.length) return { rows: [], segments: [], full: false, days: 0, min: null, max: null, count: 0 };
+  const end = dayNumber(marked.at(-1).date);
+  const cutoff = end == null ? null : end - days * DAY_MS;
+  const window = cutoff == null
+    ? []
+    : marked.filter((row) => {
+      const ms = dayNumber(row.date);
+      return ms != null && ms >= cutoff;
+    });
+  const kept = [];
+  window.forEach((row, index) => {
+    if (!row.outlier) kept.push(index);
+  });
+  const segments = [];
+  for (let index = 1; index < kept.length; index += 1) {
+    const from = kept[index - 1];
+    const to = kept[index];
+    const gap = Math.round((dayNumber(window[to].date) - dayNumber(window[from].date)) / DAY_MS);
+    segments.push({ from, to, dashed: gap > GAP_DASH_DAYS });
+  }
+  const source = kept.length ? kept.map((index) => window[index]) : window;
+  const values = source.map((row) => row.pb);
+  return {
+    rows: window,
+    segments,
+    full: cutoff != null && marked.some((row) => dayNumber(row.date) <= cutoff),
+    days: window.length ? calendarDays(window[0].date, window.at(-1).date) : 0,
+    min: values.length ? Math.min(...values) : null,
+    max: values.length ? Math.max(...values) : null,
+    count: window.length,
+  };
+}
+
+/**
+ * 今天最佳價比「過去 30 天、不含今天、排除單日異常點」裡的最高價低多少。
+ * 不高於那個高點就回 null。排序選單仍用 product.drop，不走這個函式。
+ */
+export function priceDrop(rows, todayPb, todayDate, days = DROP_WINDOW_DAYS) {
+  if (todayPb == null || todayPb === "" || !todayDate) return null;
+  const today = Number(todayPb);
+  if (!Number.isFinite(today) || !(today > 0)) return null;
+  const sorted = datedRows(rows);
+  if (!sorted.length) return null;
+  const flags = outlierFlags(sorted);
+  const end = dayNumber(todayDate);
+  if (end == null) return null;
+  const cutoff = end - days * DAY_MS;
+  const pool = sorted.filter((row, index) => {
+    if (flags[index] || String(row.date) >= String(todayDate)) return false;
+    const ms = dayNumber(row.date);
+    return ms != null && ms >= cutoff;
+  });
+  if (!pool.length) return null;
+  const peak = Math.max(...pool.map((row) => row.pb));
+  if (!(peak > today)) return null;
+  const pct = ((peak - today) / peak) * 100;
+  return pct > 0 ? pct : null;
 }

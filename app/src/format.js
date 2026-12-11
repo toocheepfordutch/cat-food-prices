@@ -208,7 +208,17 @@ const EXTRA = {
   lv_typical: ["一般", "Typical", "Normaal"],
   lv_high: ["偏高", "High", "Hoog"],
   lv_now: ["目前價格", "Price now", "Prijs nu"],
-  lv_n: ["依過去 {0} 天紀錄", "Based on the last {0} days", "Op basis van {0} dagen"],
+  lv_n: ["{0} 筆紀錄", "{0} records", "{0} metingen"],
+  lv_span: ["近 {0} 天 · {1} 筆", "Last {0} days · {1} records", "Laatste {0} dagen · {1} metingen"],
+  trend_half: ["近半年", "Last 6 months", "Laatste halfjaar"],
+  trend_ndays: ["近 {0} 天", "Last {0} days", "Laatste {0} dagen"],
+  trend_records: ["{0} 筆紀錄", "{0} records", "{0} metingen"],
+  trend_only: ["只顯示最近 180 天", "Only the last 180 days", "Alleen de laatste 180 dagen"],
+  outlier_note: [
+    "單日異常，未算進最低／最高",
+    "One-day spike, left out of the low and high",
+    "Eendagspiek, niet meegeteld in laag en hoog",
+  ],
   lv_aria: [
     "今日 {0}，價格{1}；偏低 ≤ {2}，偏高 ≥ {3}",
     "Today {0}, price is {1}; low ≤ {2}, high ≥ {3}",
@@ -421,6 +431,19 @@ export function dayMonth(iso, lang) {
   const d = Number(day);
   if (lang === "zh") return `${m}月${d}日`;
   return `${d} ${MON[lang][m - 1]}`;
+}
+
+const WEEK = {
+  zh: ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  nl: ["zo", "ma", "di", "wo", "do", "vr", "za"],
+};
+
+export function weekdayName(iso, lang) {
+  const ms = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(ms)) return "";
+  const names = WEEK[lang] || WEEK.en;
+  return names[new Date(ms).getUTCDay()] || "";
 }
 
 export function shortDay(iso, lang) {
