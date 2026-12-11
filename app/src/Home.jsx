@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import CalcCard from "./CalcCard.jsx";
 import CatLayer from "./CatLayer.jsx";
 import {
@@ -16,6 +16,7 @@ import {
   historyGap,
   levelIsFlat,
   levelPosition,
+  lowChipKind,
   makeT,
   makeTr,
   offerLink,
@@ -531,23 +532,94 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
   );
 }
 
+function LowArrow() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function LowCard({ item, t, tr, lang }) {
   const { product, best, gap } = item;
   const suffix = unitSuffix(product.base, t);
+  const name = productName(product, tr);
+  const href = offerLink(best);
+  const shop = tr(best?.shop || "");
+  const comma = lang === "zh" ? "，" : ", ";
+  const label = href ? `${name}${comma}${t("go_x", shop)}` : name;
+  const near = lowChipKind(gap) === "near";
+  const subscription = purchaseLine(best).subscription;
+  const body = (
+    <>
+      <div className="low-photo">
+        {product.image ? <img src={assetUrl(product.image)} alt={name} width="72" height="72" /> : "🐱"}
+      </div>
+      <div className="low-copy">
+        <h3 title={name}>{name}</h3>
+        <div className="tag">
+          <span className={near ? "chip near" : "chip rec"}>{near ? t("low_near") : t("low_chip")}</span>
+          {subscription ? <span className="low-sub">{t("autoship_badge")}</span> : null}
+        </div>
+        <div className="low-foot">
+          <div className="price">
+            <b>{eur(best.pb, product.base, lang)}</b>
+            <small>/{suffix}</small>
+          </div>
+          {href ? <span className="low-go" aria-hidden="true"><LowArrow /></span> : null}
+        </div>
+      </div>
+    </>
+  );
+  if (href) {
+    return (
+      <a className="low" href={affUrl(href)} target="_blank" rel={shopRel()} aria-label={label}>
+        {body}
+      </a>
+    );
+  }
+  return <article className="low" aria-label={label}>{body}</article>;
+}
+
+function LowGrid({ items, t, tr, lang }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const grid = ref.current;
+    if (!grid) return undefined;
+    let lastWidth = -1;
+    const measure = () => {
+      const cards = [...grid.children];
+      if (!cards.length) return;
+      for (const card of cards) card.style.minHeight = "";
+      const max = Math.max(...cards.map((card) => card.getBoundingClientRect().height));
+      if (!(max > 0)) return;
+      const next = `${max}px`;
+      for (const card of cards) card.style.minHeight = next;
+    };
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect?.width ?? 0;
+      if (Math.abs(width - lastWidth) < 0.5) return;
+      lastWidth = width;
+      measure();
+    });
+    observer.observe(grid);
+    measure();
+    let cancel = false;
+    document.fonts?.ready?.then(() => {
+      if (!cancel) {
+        lastWidth = -1;
+        measure();
+      }
+    });
+    return () => {
+      cancel = true;
+      observer.disconnect();
+    };
+  }, [items, lang]);
   return (
-    <article className="low">
-      <div className="tag">
-        <span className="chip rec">{t("low_chip")}</span>
-        <span>{gap < 0.05 ? t("low_eq") : t("low_gap", gap.toFixed(1))}</span>
-      </div>
-      <h3>{productName(product, tr)}</h3>
-      <StatusLine best={best} t={t} tr={tr} lang={lang} />
-      <div className="price">
-        <b>{eur(best.pb, product.base, lang)}</b>
-        <small>/{suffix}</small>
-      </div>
-      <GoButton best={best} small t={t} tr={tr} />
-    </article>
+    <div className="lows" ref={ref}>
+      {items.map((item) => <LowCard key={item.product.id} item={item} t={t} tr={tr} lang={lang} />)}
+    </div>
   );
 }
 
@@ -765,9 +837,7 @@ export default function Home() {
           {lows.length ? (
             <section className="sec" aria-labelledby="low-h">
               <h2 id="low-h">{t("low_h")}<small>{t("low_note")}</small></h2>
-              <div className="lows">
-                {lows.map((item) => <LowCard key={item.product.id} item={item} t={t} tr={tr} lang={lang} />)}
-              </div>
+              <LowGrid items={lows} t={t} tr={tr} lang={lang} />
             </section>
           ) : null}
 

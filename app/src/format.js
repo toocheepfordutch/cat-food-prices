@@ -1,4 +1,4 @@
-import affiliateConfig from "../../affiliate.config.json";
+import affiliateConfig from "../../affiliate.config.json" with { type: "json" };
 import { applyAffiliate, shopRel } from "./affiliate.js";
 import { displayOffer, historyGap, nlShipConfirmed } from "./offers.js";
 
@@ -70,7 +70,8 @@ const MX = {
   calc_s_note: ["這是假設，用來估算可省多少。", "This percentage is an assumption for the estimate.", "Dit percentage is een aanname voor de schatting."],
   low_h: ["歷史新低", "Record lows", "Laagste prijzen ooit"],
   low_note: ["今天的單價等於歷史最低，或只高出 2% 以內", "Today's price equals the record low, or is within 2% of it", "Prijs van vandaag is gelijk aan of binnen 2% van de laagste prijs ooit"],
-  low_chip: ["歷史新低", "Record low", "Laagste ooit"],
+  low_chip: ["歷史新低", "Lowest so far", "Laagste tot nu toe"],
+  low_near: ["接近歷史低價", "Near the low", "Bijna laagste prijs"],
   low_gap: ["高出歷史最低 {0}%", "{0}% above record low", "{0}% boven laagste ooit"],
   low_eq: ["等於歷史最低", "Equals record low", "Gelijk aan laagste ooit"],
   all_h: ["完整比價", "All prices", "Alle prijzen"],
@@ -324,6 +325,11 @@ export function makeT(ui, lang) {
     });
     return text;
   };
+}
+
+/** 歷史新低卡片的標籤。gap < 0.05 是黃標，其餘（已通過 2% 准入的）是綠標。 */
+export function lowChipKind(gap) {
+  return Number(gap) < 0.05 ? "low" : "near";
 }
 
 const SPEC = {
