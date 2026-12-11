@@ -41,6 +41,7 @@ import {
   writeSort,
   writeTab,
 } from "./format.js";
+import { priceBand } from "./trend.js";
 
 const LANG_NAME = { zh: "中文", en: "English", nl: "Nederlands" };
 
@@ -464,6 +465,35 @@ function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
   );
 }
 
+function RangeBlock({ product, t, lang }) {
+  const best = displayOffer(product);
+  const today = best?.pb;
+  const band = priceBand(displayHistory(product), today);
+  if (!band) return null;
+  if (band.flat || band.position == null) return <p className="range-flat">{t("range_flat")}</p>;
+  const low = eur(band.min, product.base, lang);
+  const high = eur(band.max, product.base, lang);
+  const now = eur(today, product.base, lang);
+  return (
+    <div className="range">
+      <div className="range-top">
+        <span>{t("range_h", band.days)}</span>
+        <span>{t("range_today", now)}</span>
+      </div>
+      <div className="bar" role="img" aria-label={t("range_aria", band.days, low, high, now)}>
+        <span />
+        <span />
+        <span />
+        <u style={{ left: `${(band.position * 100).toFixed(1)}%` }} />
+      </div>
+      <div className="range-ends">
+        <span>{t("range_min", low)}</span>
+        <span>{t("range_max", high)}</span>
+      </div>
+    </div>
+  );
+}
+
 function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, invites, wide, t, tr, lang }) {
   const best = displayOffer(product);
   const suffix = unitSuffix(product.base, t);
@@ -472,7 +502,6 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
   const gap = historyGap(product, best);
   const drop = drop1(product);
   const first = best ? firstOrderLabel(best, product.base, lang, t) : "";
-  const word = levelWord(product.level, t);
   const price = best ? eur(best.pb, product.base, lang) : "—";
   const href = productUrl(product.id);
   const go = <GoButton best={best} primary={lowest} t={t} tr={tr} />;
@@ -480,7 +509,7 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
     <article className={open ? "card open" : "card"}>
       <div className="rowtop">
         <a className="thumb" href={href} aria-label={product.brand}>
-          {product.image ? <img src={assetUrl(product.image)} alt="" width="40" height="40" /> : "🐱"}
+          {product.image ? <img src={assetUrl(product.image)} alt="" width="52" height="52" /> : "🐱"}
         </a>
         <div className="main">
           <div className="nameline">
@@ -499,6 +528,7 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
           {best ? <em>{t("total", eur(best.price, "kg", lang))}</em> : null}
         </div>
         {wide ? <div className="godesk">{go}</div> : null}
+        <RangeBlock product={product} t={t} lang={lang} />
         <div className="rowact">
           <div className="left">
             <button type="button" className="toggle" aria-expanded={open} onClick={onToggle}>
@@ -509,7 +539,6 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
             {best ? cashTags(best).map((tag, index) => (
               <CashChip key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} invites={invites} t={t} tr={tr} />
             )) : null}
-            {word && !levelIsFlat(product.level) ? <span className={`chip lv-${product.level.level}`}>{t("lv_h")}{lang === "zh" ? "：" : ": "}{word}</span> : null}
           </div>
           {wide ? null : <span className="gomobile">{go}</span>}
         </div>
@@ -702,8 +731,6 @@ export default function Home() {
         const section = nextSections.find((item) => item.id === saved) || nextSections[0];
         if (!section) return;
         setCategory(section.id);
-        const first = sortProducts(section.items, readSort())[0];
-        setOpenIds(new Set(first ? [first.id] : []));
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -741,7 +768,6 @@ export default function Home() {
       : t("n_items_of", list.length, active.items.length);
 
   function chooseCategory(id) {
-    const section = sections.find((item) => item.id === id);
     setCategory(id);
     writeTab(id);
     setBrands(new Set());
@@ -749,8 +775,7 @@ export default function Home() {
     setHidden(new Set());
     setDeal(false);
     setRankOpen(new Set());
-    const first = sortProducts(section?.items || [], sort)[0];
-    setOpenIds(new Set(first ? [first.id] : []));
+    setOpenIds(new Set());
     const scroller = document.getElementById("scroll");
     if (scroller) scroller.scrollTop = 0;
   }
