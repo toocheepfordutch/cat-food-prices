@@ -4,7 +4,7 @@
  "updated_zh": "2026年12月11日",
  "next_zh": "12月13日",
  "next": "2026-12-13",
- "generated_zh": "2026-12-11 22:26",
+ "generated_zh": "2026-12-11 23:45",
  "location": "鹿特丹",
  "feedback_url": "",
  "products": [
@@ -25192,40 +25192,6 @@
      "carried": true
     },
     {
-     "shop": "Pawz Deli",
-     "date": "2026-11-07",
-     "variant": "VET Soft honey gel 250g（不是Ointment）",
-     "units": 1,
-     "unit_g": 250,
-     "list_price": 49.99,
-     "price": 49.99,
-     "unit": 49.99,
-     "per100g": null,
-     "pb": 0.2,
-     "size": "250g",
-     "basis": "單次購買",
-     "autoship": false,
-     "one_time_unit": null,
-     "one_time_per100g": null,
-     "one_time_pb": null,
-     "conditions": [
-      "NL非冷凍品€6.99，€89免運；有貨才3工作日內寄出"
-     ],
-     "tags": [
-      {
-       "k": "ship",
-       "t": "NL非冷凍品€6.99，€89免運"
-      }
-     ],
-     "new_customer": null,
-     "in_stock": false,
-     "verified": false,
-     "status": "verified_price_stock_pending",
-     "url": "https://www.pawzdeli.eu/a-89008113/l-mesitran-wondzalf-honingzalf/l-mesitran-vet-soft-250g-grote-verpakking-honing-gel/",
-     "detail": "含稅；較€50.95商品價低€0.96，但商品頁未有可讀庫存，不更新有效最低",
-     "carried": true
-    },
-    {
      "shop": "Pawz Deli (BE)",
      "date": "2026-11-09",
      "variant": "250g",
@@ -25257,6 +25223,40 @@
      "status": "partly_verified",
      "url": "https://www.pawzdeli.eu/a-89008113/l-mesitran-wondzalf-honingzalf/l-mesitran-vet-soft-250g-grote-verpakking-honing-gel/",
      "detail": "5件；實際商家BorneNL。沒有EUR或匯率證據，未換匯；NL運費未讀，待核；2026-11-09 頁面價 €49.99（含 BTW）；頁面未顯示庫存 → stock=unknown、status=partly_verified，不計入新低；商品價 €0.19996/g 略低於 Dierapotheker €0.2038，但含運較高",
+     "carried": true
+    },
+    {
+     "shop": "Pawz Deli",
+     "date": "2026-11-07",
+     "variant": "VET Soft honey gel 250g（不是Ointment）",
+     "units": 1,
+     "unit_g": 250,
+     "list_price": 49.99,
+     "price": 49.99,
+     "unit": 49.99,
+     "per100g": null,
+     "pb": 0.2,
+     "size": "250g",
+     "basis": "單次購買",
+     "autoship": false,
+     "one_time_unit": null,
+     "one_time_per100g": null,
+     "one_time_pb": null,
+     "conditions": [
+      "NL非冷凍品€6.99，€89免運；有貨才3工作日內寄出"
+     ],
+     "tags": [
+      {
+       "k": "ship",
+       "t": "NL非冷凍品€6.99，€89免運"
+      }
+     ],
+     "new_customer": null,
+     "in_stock": false,
+     "verified": false,
+     "status": "verified_price_stock_pending",
+     "url": "https://www.pawzdeli.eu/a-89008113/l-mesitran-wondzalf-honingzalf/l-mesitran-vet-soft-250g-grote-verpakking-honing-gel/",
+     "detail": "含稅；較€50.95商品價低€0.96，但商品頁未有可讀庫存，不更新有效最低",
      "carried": true
     },
     {
