@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const FUR = "#343434";
 const EYE = "#E8B954";
+const FUR = { dark: "#1a1a1a", light: "#f3ebdf" };
 
 // 388×378 畫面原點在 698 SVG 裡的位置。縮放約為 1，眼睛對齊現況。
 const ORIGIN_X = 309.9578;
@@ -50,14 +50,14 @@ function slitTransform(cx, cy, amount) {
   return `translate(${cx} ${cy}) rotate(${EYE_ROT}) scale(1 ${scale}) rotate(${-EYE_ROT}) translate(${-cx} ${-cy})`;
 }
 
-function Eye({ socketRef, pupilRef, coverRef, slitRef, clipRef, clipId, src, cx, cy, d }) {
+function Eye({ socketRef, pupilRef, coverRef, slitRef, clipRef, clipId, src, cx, cy, d, fur }) {
   return (
     <g>
       <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
         <path ref={clipRef} d={d} />
       </clipPath>
       <circle ref={socketRef} cx={cx} cy={cy} r="40" fill="transparent" />
-      <path ref={coverRef} d={d} fill={FUR} stroke={FUR} strokeWidth="2.5" visibility="hidden" />
+      <path ref={coverRef} d={d} fill={fur} stroke={fur} strokeWidth="2.5" visibility="hidden" />
       <path ref={slitRef} d={d} fill={EYE} visibility="hidden" />
       <g clipPath={`url(#${clipId})`}>
         <g transform={`translate(${cx} ${cy})`}>
@@ -86,7 +86,7 @@ function paintLid(eye, amount) {
   if (eye.pupil.current) eye.pupil.current.setAttribute("visibility", shut ? "hidden" : "visible");
 }
 
-export default function CatLayer() {
+export default function CatLayer({ theme = "dark" }) {
   const upperSocket = useRef(null);
   const lowerSocket = useRef(null);
   const upperPupil = useRef(null);
@@ -258,11 +258,15 @@ export default function CatLayer() {
 
   const base = import.meta.env.BASE_URL;
   const pupil = `${base}cat-pupil.svg`;
+  const light = theme === "light";
+  const fur = light ? FUR.light : FUR.dark;
+  const head = `${base}${light ? "cat-head-light.svg" : "cat-head.svg"}`;
+  const tail = `${base}${light ? "cat-tail-light.svg" : "cat-tail.svg"}`;
   return (
     <div className="pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
       <div
         ref={headRef}
-        className="absolute left-0 top-0 w-[30vw] min-w-[180px] overflow-visible"
+        className="cat-head absolute overflow-visible"
         style={{ aspectRatio: `${FACE_W} / ${FACE_H}`, transformOrigin: "0% 0%" }}
       >
         <svg
@@ -270,7 +274,7 @@ export default function CatLayer() {
           overflow="visible"
           className="block h-full w-full overflow-visible"
         >
-          <image href={`${base}cat-head.svg`} width="698" height="698" x="0" y="0" />
+          <image href={head} width="698" height="698" x="0" y="0" />
           <Eye
             socketRef={upperSocket}
             pupilRef={upperPupil}
@@ -282,6 +286,7 @@ export default function CatLayer() {
             cx={EYE_UPPER.cx}
             cy={EYE_UPPER.cy}
             d={EYE_UPPER.d}
+            fur={fur}
           />
           <Eye
             socketRef={lowerSocket}
@@ -294,12 +299,13 @@ export default function CatLayer() {
             cx={EYE_LOWER.cx}
             cy={EYE_LOWER.cy}
             d={EYE_LOWER.d}
+            fur={fur}
           />
         </svg>
       </div>
       <img
         ref={tailRef}
-        src={`${base}cat-tail.svg`}
+        src={tail}
         alt=""
         className="absolute h-auto"
         style={{

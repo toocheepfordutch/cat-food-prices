@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import CalcCard from "./CalcCard.jsx";
 import CatLayer from "./CatLayer.jsx";
 import {
@@ -7,7 +7,8 @@ import {
   TIP_URL,
   affUrl,
   assetUrl,
-  categoryUnit,
+  cleanShopName,
+  cleanSpec,
   dayMonth,
   displayHistory,
   displayOffer,
@@ -20,7 +21,6 @@ import {
   makeT,
   makeTr,
   offerLink,
-  offerUnitPrice,
   oneTimeBeside,
   previewRanks,
   productUrl,
@@ -29,6 +29,7 @@ import {
   readLang,
   readSort,
   readTab,
+  readTheme,
   sectionsOf,
   shipConfirmed,
   shopRel,
@@ -36,10 +37,10 @@ import {
   sortProducts,
   unitSuffix,
   weekdayName,
-  variantText,
   writeLang,
   writeSort,
   writeTab,
+  writeTheme,
 } from "./format.js";
 import { calendarDays, chartSeries, priceBand, priceDrop } from "./trend.js";
 
@@ -52,11 +53,9 @@ function useContentTop(lang, wide) {
     if (!frame || !pickers) return undefined;
     const apply = () => {
       const frameTop = frame.getBoundingClientRect().top;
-      let bottom = pickers.getBoundingClientRect().bottom;
-      pickers.querySelectorAll(".pick").forEach((pick) => {
-        bottom = Math.max(bottom, pick.getBoundingClientRect().bottom);
-      });
-      frame.style.setProperty("--content-top", `${bottom - frameTop + 12}px`);
+      const header = document.querySelector(".top");
+      const bottom = header ? header.getBoundingClientRect().bottom : pickers.getBoundingClientRect().bottom;
+      frame.style.setProperty("--content-top", `${Math.ceil(bottom - frameTop + 12)}px`);
     };
     apply();
     const observer = new ResizeObserver(apply);
@@ -131,11 +130,6 @@ function productName(product, tr) {
   return `${product.brand} ${tr(product.name)}`.replace(/^(\S+) \1\b/, "$1");
 }
 
-function descLine(product, tr, lang) {
-  const comma = lang === "zh" ? "，" : ", ";
-  return [tr(product.desc), product.pack ? tr(product.pack) : ""].filter(Boolean).join(comma);
-}
-
 function buyKind(offer, t, lang) {
   if (purchaseLine(offer).subscription) return t("autoship_badge");
   if (lang === "en") return "One-time";
@@ -173,34 +167,61 @@ function visibleItems(items, state) {
 function CatIcon({ id }) {
   if (id === "wet") {
     return (
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M3 6.5h10l-.8 6.2a1 1 0 0 1-1 .8H4.8a1 1 0 0 1-1-.8L3 6.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M5 6.5c0-2 1.2-3.2 3-3.2s3 1.2 3 3.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.6 8.4h8.8l-.7 8.6a1.8 1.8 0 0 1-1.8 1.6H10a1.8 1.8 0 0 1-1.8-1.6l-.6-8.6Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+        <path d="M6.6 8.4h10.8" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M9.4 8.4c.2-2 1.4-3.2 2.6-3.2 1 0 1.8.7 2.2 1.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M9.3 12.5h5.4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
       </svg>
     );
   }
   if (id === "dry") {
     return (
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="5" cy="8" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="10.5" cy="6.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="11" cy="10.2" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.2 11.4c.9 4.8 3.6 7 7.8 7s6.9-2.2 7.8-7H4.2Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+        <path d="M8 11.4V9.8c0-1.5 1.7-2.6 4-2.6s4 1.1 4 2.6v1.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        <circle cx="10.2" cy="14" r="1" fill="currentColor" />
+        <circle cx="13.7" cy="14.4" r="0.85" fill="currentColor" />
       </svg>
     );
   }
   if (id === "litter") {
     return (
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M3.5 5.5h9v7.2a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V5.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M3 5.5h10M6 5.5V4.2h4V5.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.4 11h10.6v5.2a1.6 1.6 0 0 1-1.6 1.6H5a1.6 1.6 0 0 1-1.6-1.6V11Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+        <path d="M5.8 11V9.1h6.2V11" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14.8 15.8 19.8 7.4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        <circle cx="14.2" cy="16.6" r="1.85" fill="none" stroke="currentColor" strokeWidth="1.75" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M8 2.5v11M3.2 8h9.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19.2 6.1 13.1a3.5 3.5 0 0 1 5-5L12 9.2l.9-1.1a3.5 3.5 0 0 1 5 5L12 19.2Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M12 11.3v3.5M10.2 13h3.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   );
+}
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M12 4.2v2.1M12 17.7v2.1M4.2 12h2.1M17.7 12h2.1M6.4 6.4l1.5 1.5M16.1 16.1l1.5 1.5M17.6 6.4l-1.5 1.5M7.9 16.1l-1.5 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15.2 4.6a7.2 7.2 0 1 0 4.4 12.6A7.4 7.4 0 0 1 15.2 4.6Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function shopLabel(name, tr) {
+  return cleanShopName(tr(name || ""));
 }
 
 function ArrowIcon() {
@@ -241,32 +262,33 @@ function GoButton({ best, primary, small, t, tr }) {
   if (href) {
     return (
       <a className={`btn gobtn${primary ? " primary" : ""}${size}`} href={affUrl(href)} target="_blank" rel={shopRel()}>
-        {t("go_x", tr(best.shop))} <ArrowIcon />
+        <span>{t("go_x", shopLabel(best.shop, tr))}</span>
+        <ArrowIcon />
       </a>
     );
   }
   return <span className={`btn off${size}`}>{t("no_s")}</span>;
 }
 
-function StatusLine({ best, extra, t, tr, lang }) {
-  if (!best) return <p className="st">{t("no_offer")}</p>;
+function FactLines({ product, best, t, tr, lang }) {
+  if (!best) return <div className="facts"><p>{t("no_offer")}</p></div>;
   const confirmed = shipConfirmed(best);
-  const bits = [];
-  if (!(confirmed && best.url)) bits.push(<span key="shop">{tr(best.shop)}</span>);
-  bits.push(
-    <span key="ship" className={confirmed ? "ok" : undefined}>
-      {confirmed ? <Check /> : null}
-      {shipShort(best, t)}
-    </span>,
+  const desc = tr(product.desc);
+  const pack = product.pack ? cleanSpec(tr(product.pack)) : "";
+  return (
+    <div className="facts">
+      <p>
+        <span className={confirmed ? "ok" : undefined}>
+          {confirmed ? <Check /> : null}
+          {shipShort(best, t)}
+        </span>
+        <span className="sep">·</span>
+        <span>{buyKind(best, t, lang)}</span>
+      </p>
+      {desc ? <p>{desc}</p> : null}
+      {pack ? <p>{pack}</p> : null}
+    </div>
   );
-  bits.push(<span key="kind">{buyKind(best, t, lang)}</span>);
-  if (extra) bits.push(<span key="extra">{extra}</span>);
-  const nodes = [];
-  bits.forEach((bit, index) => {
-    if (index) nodes.push(<span className="sep" key={`sep-${index}`}>·</span>);
-    nodes.push(bit);
-  });
-  return <p className="st">{nodes}</p>;
 }
 
 function CashChip({ tag, invites, t, tr }) {
@@ -338,6 +360,7 @@ function nearestPoint(clientX, svg, xs, viewWidth) {
 }
 
 function TrendBlock({ product, wide, t, tr, lang }) {
+  const gradId = useId().replace(/:/g, "");
   const series = chartSeries(displayHistory(product));
   const suffix = unitSuffix(product.base, t);
   const drop = shownDrop(product);
@@ -362,18 +385,18 @@ function TrendBlock({ product, wide, t, tr, lang }) {
     );
   }
   const width = wide ? 740 : 320;
-  const height = wide ? 120 : 104;
-  const padL = 52;
-  const padR = 12;
-  const padT = 16;
-  const padB = 14;
+  const height = wide ? 96 : 88;
+  const padL = 46;
+  const padR = 8;
+  const padT = 8;
+  const padB = 8;
   const start = Date.parse(`${series.rows[0].date}T00:00:00Z`);
   const end = Date.parse(`${series.rows.at(-1).date}T00:00:00Z`);
   const span = Math.max(1, end - start);
   const values = series.rows.map((row) => row.pb);
   const yLow = Math.min(series.min, ...values);
   const yHigh = Math.max(series.max, ...values);
-  const pad = (yHigh - yLow) * 0.18 || Math.max(Math.abs(yLow) * 0.08, 0.05);
+  const pad = (yHigh - yLow) * 0.12 || Math.max(Math.abs(yLow) * 0.06, 0.04);
   const y0 = yLow - pad;
   const y1 = yHigh + pad;
   const xOf = (date) => padL + ((Date.parse(`${date}T00:00:00Z`) - start) / span) * (width - padL - padR);
@@ -439,7 +462,17 @@ function TrendBlock({ product, wide, t, tr, lang }) {
         }}
       >
         <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+          <defs>
+            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4f5d7a" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#4f5d7a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           <rect width={width} height={height} fill="transparent" />
+          <path
+            d={`M ${xs[0]} ${height - padB} ${xs.map((x, index) => `L ${x} ${ys[index]}`).join(" ")} L ${xs.at(-1)} ${height - padB} Z`}
+            fill={`url(#${gradId})`}
+          />
           <line x1={padL} x2={width - padR} y1={yOf(series.max)} y2={yOf(series.max)} stroke="#c4bbb0" strokeDasharray="3 3" />
           <line x1={padL} x2={width - padR} y1={yOf(series.min)} y2={yOf(series.min)} stroke="#c4bbb0" strokeDasharray="3 3" />
           <text x={padL - 6} y={yMax} textAnchor="end" dominantBaseline="middle" fill="#6b635b" fontSize="10">{highText}</text>
@@ -452,15 +485,13 @@ function TrendBlock({ product, wide, t, tr, lang }) {
               x2={xs[segment.to]}
               y2={ys[segment.to]}
               stroke="#4f5d7a"
-              strokeWidth="2"
+              strokeWidth="1.75"
               strokeLinecap="round"
+              strokeLinejoin="round"
               strokeDasharray={segment.dashed ? "4 3" : undefined}
             />
           ))}
-          {series.rows.map((row, index) => row.outlier ? (
-            <circle key={`${row.date}-${index}`} cx={xs[index]} cy={ys[index]} r="4" fill="#fffdfa" stroke="#4f5d7a" strokeWidth="1.4" strokeDasharray="2 1.5" />
-          ) : null)}
-          <circle cx={xs.at(-1)} cy={ys.at(-1)} r="3.5" fill="#cf442e" />
+          <circle cx={xs.at(-1)} cy={ys.at(-1)} r="3.2" fill="#cf442e" />
           {point ? (
             <>
               <line x1={xs[active]} x2={xs[active]} y1={padT} y2={height - padB} stroke="#26221f" strokeDasharray="2 2" />
@@ -479,9 +510,7 @@ function TrendBlock({ product, wide, t, tr, lang }) {
             }}
           >
             {lines.map((line, index) => (
-              index === 0
-                ? <b key={index}>{line}</b>
-                : <span key={index} className={line === t("outlier_note") ? "spike" : undefined}>{line}</span>
+              index === 0 ? <b key={index}>{line}</b> : <span key={index}>{line}</span>
             ))}
           </div>
         ) : null}
@@ -502,39 +531,43 @@ function pointText(row, product, suffix, t, tr, lang) {
   const when = [shortDay(row.date, lang), weekdayName(row.date, lang)].filter(Boolean).join(" ");
   const lines = [`${when}${row.date === product.date ? ` ${t("today")}` : ""}`];
   lines.push(`${eur(row.pb, product.base, lang)}/${suffix}`);
-  if (row.shop) lines.push(tr(row.shop));
-  if (row.outlier) lines.push(t("outlier_note"));
+  if (row.shop) lines.push(shopLabel(row.shop, tr));
   return lines;
 }
 
-function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
+function RankBlock({ product, open, onToggle, invites, t, tr, lang, productHref }) {
   const groups = rankShops(product);
-  if (!groups.length) return null;
   const suffix = unitSuffix(product.base, t);
-  const preview = previewRanks(groups);
+  const preview = groups.length ? previewRanks(groups) : { shown: [], hidden: [] };
   const list = open ? groups : preview.shown;
+  const foot = (
+    <div className="rank-foot">
+      {preview.hidden.length ? (
+        <button type="button" className="link-btn" onClick={onToggle}>
+          {open ? t("show_less") : t("show_rest", preview.hidden.length)}
+        </button>
+      ) : <span />}
+      <a className="full" href={productHref}>{t("full")}</a>
+    </div>
+  );
+  if (!groups.length) return foot;
   return (
     <div className="rank">
       <h4>{t("rank_h")}</h4>
       <ol>
         {list.map((group) => {
           const offer = group.offer;
-          const variant = variantText(tr(offer.variant)) || (product.pack ? tr(product.pack) : "");
+          const variant = cleanSpec(tr(offer.variant)) || (product.pack ? cleanSpec(tr(product.pack)) : "");
           const first = firstOrderLabel(offer, product.base, lang, t);
-          const tags = [];
-          if (group.differentSize) tags.push({ key: "size", text: t("diff_size") });
-          if (first) tags.push({ key: "first", text: first });
           return (
             <li key={`${group.shop}-${offer.variant || ""}-${offer.url || ""}`} className={group.confirmed ? undefined : "un"}>
               <span className={group.rank ? "rk" : "rk none"}>{group.rank ?? "–"}</span>
               <div>
-                <div className="rk-shop">{tr(group.shop)}</div>
+                <div className="rk-shop">{shopLabel(group.shop, tr)}</div>
                 <div className="rk-sub">
                   <b>{eur(group.price, product.base, lang)}/{suffix}</b>
-                  {" · "}
-                  {variant}
-                  {" · "}
-                  {buyKind(offer, t, lang)}
+                  {variant ? ` · ${variant}` : ""}
+                  {` · ${buyKind(offer, t, lang)}`}
                 </div>
               </div>
               <div className="rk-right">
@@ -543,23 +576,11 @@ function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
                   <a className="btn sm" href={affUrl(offer.url)} target="_blank" rel={shopRel()}>{t("go")}</a>
                 ) : null}
               </div>
-              {tags.length || cashTags(offer).length ? (
+              {first || cashTags(offer).length ? (
                 <div className="rk-tags">
-                  {tags.map((tag) => <span key={tag.key} className="chip first">{tag.text}</span>)}
+                  {first ? <span className="chip first">{first}</span> : null}
                   {cashTags(offer).map((tag, index) => (
                     <CashChip key={`${tag.p || ""}-${tag.t}-${index}`} tag={tag} invites={invites} t={t} tr={tr} />
-                  ))}
-                </div>
-              ) : null}
-              {group.others.length ? (
-                <div className="rk-others">
-                  <b>{t("other_variants")}</b>
-                  {" "}
-                  {group.others.map((item, index) => (
-                    <span key={`${item.variant || item.size || "v"}-${index}`}>
-                      {index ? " ｜ " : ""}
-                      {variantText(tr(item.variant)) || item.size} {eur(offerUnitPrice(item), product.base, lang)}/{suffix}
-                    </span>
                   ))}
                 </div>
               ) : null}
@@ -567,11 +588,7 @@ function RankBlock({ product, open, onToggle, invites, t, tr, lang }) {
           );
         })}
       </ol>
-      {preview.hidden.length ? (
-        <button type="button" className="link-btn" onClick={onToggle}>
-          {open ? t("show_less") : t("show_rest", preview.hiddenOffers)}
-        </button>
-      ) : null}
+      {foot}
     </div>
   );
 }
@@ -631,20 +648,24 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
               </span>
             ) : null}
           </div>
-          <StatusLine best={best} extra={descLine(product, tr, lang)} t={t} tr={tr} lang={lang} />
         </div>
-        <div className="price">
-          <b>{price}</b>
-          {best ? <small>/{suffix}</small> : null}
-          {best ? <em>{t("total", eur(best.price, "kg", lang))}</em> : null}
+        <div className="buy">
+          <div className="price">
+            <b>{price}</b>
+            {best ? <small>/{suffix}</small> : null}
+            {best ? <em>{t("total", eur(best.price, "kg", lang))}</em> : null}
+          </div>
+          {wide ? <div className="godesk">{go}</div> : null}
         </div>
-        {wide ? <div className="godesk">{go}</div> : null}
-        <RangeBlock product={product} t={t} lang={lang} />
+        <FactLines product={product} best={best} t={t} tr={tr} lang={lang} />
+        <div className="range-col">
+          <RangeBlock product={product} t={t} lang={lang} />
+        </div>
         <div className="rowact">
+          <button type="button" className="toggle" aria-expanded={open} onClick={onToggle}>
+            {open ? t("hide") : t("n_shops", shops)} <Chevron />
+          </button>
           <div className="left">
-            <button type="button" className="toggle" aria-expanded={open} onClick={onToggle}>
-              {open ? t("hide") : t("n_shops", shops)} <Chevron />
-            </button>
             {drop ? <span className="chip drop">{t("drop_pct", drop)}</span> : null}
             {first ? <span className="chip first">{first}</span> : null}
             {best ? cashTags(best).map((tag, index) => (
@@ -658,15 +679,23 @@ function ProductCard({ product, lowest, open, rankOpen, onToggle, onToggleRank, 
         {oneTime ? (
           <p className="onetime">
             {t("alt_once")}{" "}
-            <a href={affUrl(oneTime.url)} target="_blank" rel={shopRel()}>{tr(oneTime.shop)}</a>
+            <a href={affUrl(oneTime.url)} target="_blank" rel={shopRel()}>{shopLabel(oneTime.shop, tr)}</a>
             {" "}
             {eur(oneTime.pb, product.base, lang)}/{suffix}
           </p>
         ) : null}
         <LevelBlock product={product} t={t} lang={lang} />
         <TrendBlock product={product} wide={wide} t={t} tr={tr} lang={lang} />
-        <RankBlock product={product} open={rankOpen} onToggle={onToggleRank} invites={invites} t={t} tr={tr} lang={lang} />
-        <a className="full" href={href}>{t("full")}</a>
+        <RankBlock
+          product={product}
+          open={rankOpen}
+          onToggle={onToggleRank}
+          invites={invites}
+          t={t}
+          tr={tr}
+          lang={lang}
+          productHref={href}
+        />
       </div> : null}
     </article>
   );
@@ -684,41 +713,36 @@ function LowCard({ item, t, tr, lang }) {
   const { product, best, gap } = item;
   const suffix = unitSuffix(product.base, t);
   const name = productName(product, tr);
-  const href = offerLink(best);
-  const shop = tr(best?.shop || "");
-  const comma = lang === "zh" ? "，" : ", ";
-  const label = href ? `${name}${comma}${t("go_x", shop)}` : name;
+  const href = productUrl(product.id);
+  const shop = shopLabel(best?.shop, tr);
+  const spec = cleanSpec(tr(best?.variant || "")) || (product.pack ? cleanSpec(tr(product.pack)) : "");
   const near = lowChipKind(gap) === "near";
   const subscription = purchaseLine(best).subscription;
-  const body = (
-    <>
+  const meta = [shop, spec].filter(Boolean).join(" · ");
+  return (
+    <a className="low" href={href} aria-label={name}>
       <div className="low-photo">
-        {product.image ? <img src={assetUrl(product.image)} alt={name} width="72" height="72" /> : "🐱"}
+        {product.image ? <img src={assetUrl(product.image)} alt="" width="72" height="72" /> : "🐱"}
       </div>
       <div className="low-copy">
-        <h3 title={name}>{name}</h3>
-        <div className="tag">
+        <div className="low-name">
+          <h3 title={name}>{name}</h3>
           <span className={near ? "chip near" : "chip rec"}>{near ? t("low_near") : t("low_chip")}</span>
-          {subscription ? <span className="low-sub">{t("autoship_badge")}</span> : null}
         </div>
+        <p className="low-meta">
+          {meta}
+          {subscription ? <span className="low-sub">{t("autoship_badge")}</span> : null}
+        </p>
         <div className="low-foot">
           <div className="price">
             <b>{eur(best.pb, product.base, lang)}</b>
             <small>/{suffix}</small>
           </div>
-          {href ? <span className="low-go" aria-hidden="true"><LowArrow /></span> : null}
+          <span className="low-go" aria-hidden="true"><LowArrow /></span>
         </div>
       </div>
-    </>
+    </a>
   );
-  if (href) {
-    return (
-      <a className="low" href={affUrl(href)} target="_blank" rel={shopRel()} aria-label={label}>
-        {body}
-      </a>
-    );
-  }
-  return <article className="low" aria-label={label}>{body}</article>;
 }
 
 function LowGrid({ items, t, tr, lang }) {
@@ -801,6 +825,7 @@ function FilterButton({ count, onClick, t }) {
 export default function Home() {
   const wide = useWide();
   const [lang, setLang] = useState(readLang);
+  const [theme, setTheme] = useState(readTheme);
   useContentTop(lang, wide);
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
@@ -820,6 +845,10 @@ export default function Home() {
     document.title = "Cat Prices";
     writeLang(lang);
   }, [lang]);
+
+  useEffect(() => {
+    writeTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -920,7 +949,7 @@ export default function Home() {
     <div className="frame" data-frame="">
       <header className="top">
         <a className="brand" href={base}>
-          <img className="logo" src={`${base}logo/logo-cat-h-dark.svg`} alt="Cat Prices" height="28" />
+          <img className="logo" src={`${base}logo/logo-cat-h-${theme === "light" ? "light" : "dark"}.svg`} alt="Cat Prices" height="28" />
         </a>
         <p className="sub">{t("hero_line")}</p>
         <div className="pickers">
@@ -941,6 +970,15 @@ export default function Home() {
               {LANGS.map((id) => <option key={id} value={id}>{LANG_NAME[id]}</option>)}
             </select>
           </label>
+          <button
+            type="button"
+            className="theme-btn"
+            aria-pressed={theme === "dark"}
+            aria-label={theme === "dark" ? t("theme_to_light") : t("theme_to_dark")}
+            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+          >
+            {theme === "dark" ? <MoonIcon /> : <SunIcon />}
+          </button>
         </div>
       </header>
 
@@ -950,13 +988,7 @@ export default function Home() {
             <div role="tablist" aria-label={t("nav_aria")}>
               <CatButtons sections={sections} activeId={active.id} onPick={chooseCategory} t={t} />
             </div>
-            <p className="unit">{t("std_units")}：<b>{categoryUnit(active.items, t)}</b></p>
           </div>
-          <div className="box">
-            <SortSelect value={sort} onChange={chooseSort} t={t} />
-            <FilterButton count={activeCount} onClick={() => setSheet(true)} t={t} />
-          </div>
-          <p className="fresh">{t("updated_on", updated)}<br />{t("next_on", next)}</p>
         </aside>
       ) : null}
 
@@ -980,19 +1012,19 @@ export default function Home() {
           {active ? (
             <section className="sec" aria-label={t("all_h")}>
               {wide ? null : (
-                <div className="cats" role="tablist" aria-label={t("nav_aria")}>
+                <div className="cats-box" role="tablist" aria-label={t("nav_aria")}>
                   <CatButtons sections={sections} activeId={active.id} onPick={chooseCategory} t={t} />
                 </div>
               )}
               <div className="toolbar">
-                <span>{countLabel}</span>
-                <span className="grow" />
-                {wide ? null : (
-                  <span className="m-only">
-                    <SortSelect value={sort} onChange={chooseSort} t={t} />
-                    <FilterButton count={activeCount} onClick={() => setSheet(true)} t={t} />
-                  </span>
-                )}
+                <div className="tb-title">
+                  <b>{t(`nav_${active.id}`)}</b>
+                  <span>{countLabel}</span>
+                </div>
+                <span className="tb-tools">
+                  <SortSelect value={sort} onChange={chooseSort} t={t} />
+                  <FilterButton count={activeCount} onClick={() => setSheet(true)} t={t} />
+                </span>
               </div>
               <div className="list">
                 {list.length ? list.map((product) => (
@@ -1040,7 +1072,7 @@ export default function Home() {
               <ul className="promos">
                 {data.promos.map((promo) => (
                   <li key={`${promo.shop}-${promo.text || ""}`}>
-                    <b>{promo.shop}</b>
+                    <b>{shopLabel(promo.shop, tr)}</b>
                     {tr(promo.text)}
                   </li>
                 ))}
@@ -1059,7 +1091,7 @@ export default function Home() {
                   <h3>{t("d_promos_other")}</h3>
                   <ul>
                     {data.details.promos_other.map((item) => (
-                      <li key={`${item.shop}-${item.text || ""}`}>{item.shop}：{tr(item.text)}</li>
+                      <li key={`${item.shop}-${item.text || ""}`}>{shopLabel(item.shop, tr)}：{tr(item.text)}</li>
                     ))}
                   </ul>
                 </>
@@ -1067,7 +1099,7 @@ export default function Home() {
               <h3>{t("d_notes")}</h3>
               <ul>
                 {shopNotes.map(({ product, offer }) => (
-                  <li key={`${product.id}-${offer.shop}`}>{product.brand} · {tr(offer.shop)}：{tr(offer.detail)}</li>
+                  <li key={`${product.id}-${offer.shop}`}>{product.brand} · {shopLabel(offer.shop, tr)}：{tr(offer.detail)}</li>
                 ))}
               </ul>
               {(data.details?.unverified || []).length ? (
@@ -1096,13 +1128,14 @@ export default function Home() {
                 <a href={`${base}price-tracker/`}>{t("sister")}</a>
               </nav>
               <p>{t("generated", data.generated_zh || data.updated || "")}</p>
+              <p className="fresh">{t("updated_on", updated)}<br />{t("next_on", next)}</p>
             </footer>
           ) : null}
           <div className="spacer" aria-hidden="true" />
         </div>
       </main>
 
-      <CatLayer />
+      <CatLayer theme={theme} />
 
       <div className={sheet ? "sheet show" : "sheet"} id="sheet">
         {sheet && active ? (

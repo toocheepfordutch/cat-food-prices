@@ -65,6 +65,55 @@ function ShareIcon() {
   );
 }
 
+function CatFaceIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="13.2" r="6" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M7.4 8.4 5.6 5M16.6 8.4 18.4 5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="9.7" cy="12.6" r="0.85" fill="currentColor" />
+      <circle cx="14.3" cy="12.6" r="0.85" fill="currentColor" />
+      <path d="M12 14v1.15" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ScaleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4.2v11.2M8.2 19.8h7.6M5.2 8.2h13.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <path d="M5.2 8.2 7.6 12.6H2.8L5.2 8.2ZM18.8 8.2l2.4 4.4h-4.8l2.4-4.4Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function BowlIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4.6 10.6h14.8c-.7 4.8-3.5 7.2-7.4 7.2s-6.7-2.4-7.4-7.2Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M8.2 10.6c.4-2 1.7-3.2 3.8-3.2s3.4 1.2 3.8 3.2" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CanIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 8.2h8l-.7 9.8a1.6 1.6 0 0 1-1.6 1.5h-3.4a1.6 1.6 0 0 1-1.6-1.5L8 8.2Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M7.2 8.2h9.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SlidersIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2.2 4.5h11.6M2.2 11.5h11.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="6" cy="4.5" r="1.7" fill="var(--paper, #fff)" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="10.4" cy="11.5" r="1.7" fill="var(--paper, #fff)" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
 function foodLine(result, t, lang) {
   const pouches = formatAmount(result.pouches, 1, lang);
   const dry = formatAmount(result.dryG, 0, lang);
@@ -81,6 +130,7 @@ export default function CalcCard({ products, lang, t, onCopied }) {
   const [open, setOpen] = useState(startOpen);
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [live, setLive] = useState("");
+  const [dragging, setDragging] = useState(false);
   const modelRef = useRef(model);
   modelRef.current = model;
 
@@ -137,7 +187,6 @@ export default function CalcCard({ products, lang, t, onCopied }) {
     };
   }
 
-  const kgField = bind("kg", { ...LIMITS.kg, integer: false, allowEmpty: false });
   const pouchField = bind("p", { ...LIMITS.pouch, integer: true, allowEmpty: false });
   const pwField = bind("pw", { ...LIMITS.pouchPrice, integer: false, allowEmpty: true });
   const pdField = bind("pd", { ...LIMITS.dryPrice, integer: false, allowEmpty: true });
@@ -194,6 +243,13 @@ export default function CalcCard({ products, lang, t, onCopied }) {
   }
 
   const usualPouch = ready ? (prices.wet * model.p) / 100 : null;
+  function stepKg(delta) {
+    const next = Math.round((model.kg + delta) * 10) / 10;
+    const value = Math.min(LIMITS.kg.max, Math.max(LIMITS.kg.min, Number(next.toFixed(1))));
+    commit({ kg: value });
+    setDraft((current) => ({ ...current, kg: formatParam(value) }));
+  }
+
   const ratioId = `${uid}-ratio`;
   const kgId = `${uid}-kg`;
   const catsId = `${uid}-cats`;
@@ -223,24 +279,24 @@ export default function CalcCard({ products, lang, t, onCopied }) {
       {open ? (
         <div className="calc-body">
           {result ? (
-            <div className="calc-out">
-              <p>{t("calc_split", formatEuro(result.daily, lang, 2), formatEuro(result.monthly, lang))}</p>
-              <p>{foodLine(result, t, lang)}</p>
-              {model.s > 0 ? (
-                <div className="calc-bar">
-                  <b>{t("calc_bar", saveText)}</b>
-                  <p>{t("calc_save_why", model.s)}</p>
-                </div>
-              ) : null}
-              <p className="calc-low">{t("calc_low", formatEuro(result.lowYear, lang))}</p>
+            <div className="calc-results">
+              <div className="calc-est">
+                <b>{t("calc_low", formatEuro(result.lowYear, lang))}</b>
+                <p>{t("calc_split", formatEuro(result.daily, lang, 2), formatEuro(result.monthly, lang))}</p>
+                <p>{foodLine(result, t, lang)}</p>
+              </div>
+              <div className={model.s > 0 ? "calc-bar" : "calc-bar quiet"}>
+                <b>{model.s > 0 ? t("calc_bar", saveText) : yearText}</b>
+                <p>{model.s > 0 ? t("calc_save_why", model.s) : t("calc_s_note")}</p>
+              </div>
             </div>
           ) : (
             <p className="calc-out">{t("calc_wait_s")}</p>
           )}
 
-          <div className="calc-grid">
-            <div className="calc-field">
-              <span id={catsId}>{t("calc_cats")}</span>
+          <div className="calc-steps">
+            <div className="step-card">
+              <span className="step-label" id={catsId}><CatFaceIcon />{t("calc_cats")}</span>
               <div className="calc-step" role="group" aria-labelledby={catsId}>
                 <button
                   type="button"
@@ -261,31 +317,54 @@ export default function CalcCard({ products, lang, t, onCopied }) {
                 </button>
               </div>
             </div>
-            <div className="calc-field">
-              <label htmlFor={kgId}>{t("calc_kg")}</label>
-              <input id={kgId} type="number" inputMode="decimal" step="0.1" min={LIMITS.kg.min} max={LIMITS.kg.max} autoComplete="off" {...kgField} />
+            <div className="step-card">
+              <span className="step-label" id={kgId}><ScaleIcon />{t("calc_kg")}</span>
+              <div className="calc-step" role="group" aria-labelledby={kgId}>
+                <button
+                  type="button"
+                  aria-label={t("calc_less")}
+                  disabled={model.kg <= LIMITS.kg.min + 1e-9}
+                  onClick={() => stepKg(-0.1)}
+                >
+                  −
+                </button>
+                <output>{formatParam(model.kg)}<i>kg</i></output>
+                <button
+                  type="button"
+                  aria-label={t("calc_more")}
+                  disabled={model.kg >= LIMITS.kg.max - 1e-9}
+                  onClick={() => stepKg(0.1)}
+                >
+                  +
+                </button>
+              </div>
             </div>
-            <div className="calc-field calc-span">
-              <label htmlFor={ratioId}>
-                {t("calc_slider")} <b>{model.r}%</b>
-              </label>
-              <input
-                id={ratioId}
-                className="calc-range"
-                type="range"
-                min="0"
-                max="100"
-                step="5"
-                value={model.r}
-                aria-valuetext={t("calc_slider_value", model.r)}
-                style={{ "--pct": `${model.r}%` }}
-                onChange={(event) => commit({ r: Number(event.target.value) })}
-              />
-              <span className="calc-ends">
-                <span>{t("calc_dry_end")}</span>
-                <span>{t("calc_wet_end")}</span>
-              </span>
-            </div>
+          </div>
+
+          <div className="calc-field">
+            <label htmlFor={ratioId}>
+              {t("calc_slider")} <b>{model.r}%</b>
+            </label>
+            <input
+              id={ratioId}
+              className={dragging ? "calc-range is-drag" : "calc-range"}
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value={model.r}
+              aria-valuetext={t("calc_slider_value", model.r)}
+              style={{ "--pct": `${model.r}%` }}
+              onChange={(event) => commit({ r: Number(event.target.value) })}
+              onPointerDown={() => setDragging(true)}
+              onPointerUp={() => setDragging(false)}
+              onPointerCancel={() => setDragging(false)}
+              onBlur={() => setDragging(false)}
+            />
+            <span className="calc-ends">
+              <span><BowlIcon />{t("calc_dry_end")}</span>
+              <span>{t("calc_wet_end")}<CanIcon /></span>
+            </span>
           </div>
 
           <details
@@ -293,7 +372,13 @@ export default function CalcCard({ products, lang, t, onCopied }) {
             open={adjustOpen}
             onToggle={(event) => setAdjustOpen(event.currentTarget.open)}
           >
-            <summary>{t("calc_adjust")}</summary>
+            <summary>
+              <SlidersIcon />
+              <span>{t("calc_adjust")}</span>
+              <svg className="calc-chevron" viewBox="0 0 9 6" width="12" height="8" aria-hidden="true">
+                <path d="M1 1.2 4.5 4.8 8 1.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
             {ready ? (
               <div className="calc-refs">
                 <p>{t("calc_typical_wet", formatUnitPrice(prices.wet, lang))}</p>
