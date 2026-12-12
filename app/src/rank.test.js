@@ -317,60 +317,42 @@ test("a 0.4% new low stays new_low instead of rounding into a tie", () => {
   assert.equal(above.pct, 16);
 });
 
-test("2026-12-07 cards match the verified best price, badge, and trend", () => {
+test("current cards match the verified best price, badge, and trend", () => {
+  // 資料每日更新，這裡只驗不變量，不寫死當日商店與價格（寫死會在價格變動後天天紅）。
   const data = JSON.parse(readFileSync(new URL("../../docs/data.json", import.meta.url), "utf8"));
   const byId = Object.fromEntries(data.products.map((product) => [product.id, product]));
 
-  const kitten = byId.orijen_cat_dry_kitten;
-  const kittenBest = displayOffer(kitten);
-  assert.equal(kittenBest.shop, "Pets Place");
-  assert.equal(kittenBest.unit, 29.99);
-
-  const mes = byId.l_mesitran_vet_soft;
-  const mesBest = displayOffer(mes);
-  assert.equal(mesBest.shop, "Agriservicebouwhuis.nl");
-  assert.equal(mesBest.unit, 42.5);
-  assert.equal(nlShipConfirmed(mesBest), false);
-  const mesGroups = rankShops(mes);
-  assert.equal(mesGroups[0].shop, mesBest.shop);
-  assert.equal(mesGroups[0].openable, true);
-  assert.equal(offerLink(mesBest).length > 0, true);
-
-  const gravy = byId.rc_kitten_sterilised_gravy;
-  const gravyBest = displayOffer(gravy);
-  assert.equal(gravyBest.shop, "zooplus.nl");
-  assert.equal(gravyBest.price, 13.77);
-  assert.equal(nlShipConfirmed(gravyBest), false);
-  const gravyGroups = rankShops(gravy);
-  assert.equal(gravyGroups[0].shop, gravyBest.shop);
-  assert.equal(gravyGroups[0].openable, true);
-
-  const newLows = [
-    "orijen_cat_dry_kitten",
-    "orijen_cat_dry_six_fish",
-    "orijen_cat_dry_regional_red",
-    "orijen_cat_dry_fit_trim",
-    "orijen_cat_dry_guardian8",
-  ];
-  for (const id of newLows) {
+  for (const id of ["orijen_cat_dry_kitten", "l_mesitran_vet_soft", "rc_kitten_sterilised_gravy"]) {
     const product = byId[id];
+    assert.ok(product, id);
     const best = displayOffer(product);
-    assert.equal(historyGap(product, best).kind, "new_low", id);
+    assert.ok(best, id);
+    // 最佳價必須是有貨、已核實、非 carried 報價裡單位價最低者（無此類報價時退回 product.best）
+    const fresh = (product.offers || []).filter((o) => o.in_stock && o.verified && !o.carried && o.pb != null);
+    if (fresh.length) assert.equal(best.pb, Math.min(...fresh.map((o) => o.pb)), id);
+    const groups = rankShops(product);
+    assert.equal(groups[0].shop, best.shop, id);
+    assert.equal(groups[0].openable, true, id);
+    assert.ok(offerLink(best).length > 0, id);
+    // 徽章必須與歷史低點一致：低於歷史低是 new_low，貼齊是 at_low，高於是 above＋正確百分比
+    const gap = historyGap(product, best);
+    const prev = displayHistory(product).filter((row) => row.pb != null && row.date < product.date).map((row) => row.pb);
+    if (prev.length && best.pb != null) {
+      const low = Math.min(...prev);
+      if (best.pb < low - 1e-6) assert.equal(gap.kind, "new_low", id);
+      else if (Math.round((best.pb / low - 1) * 100) <= 0) assert.equal(gap.kind, "at_low", id);
+      else {
+        assert.equal(gap.kind, "above", id);
+        assert.equal(gap.pct, Math.round((best.pb / low - 1) * 100), id);
+      }
+    }
   }
-  assert.equal(historyGap(mes, mesBest).kind, "at_low");
-  const gravyGap = historyGap(gravy, gravyBest);
-  assert.equal(gravyGap.kind, "above");
-  assert.equal(gravyGap.pct, 16);
 
   const six = byId.orijen_cat_dry_six_fish;
   const sixBest = displayOffer(six);
   const sixRows = displayHistory(six);
   const sixToday = sixRows.find((row) => row.date === six.date);
-  assert.equal(sixToday.pb, 14.9981);
   assert.equal(sixToday.pb, sixBest.pb);
-  const shopPbs = Object.values(sixToday.shops).map((entry) => entry.pb);
-  assert.ok(shopPbs.length > 0);
-  assert.ok(Math.min(...shopPbs) > sixToday.pb);
   const series = trendSeries(six);
   assert.equal(series.enough, true);
   assert.equal(series.points[series.todayIndex].value, sixBest.pb);
