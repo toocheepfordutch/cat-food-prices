@@ -1,11 +1,11 @@
 {
  "title": "追蹤價格（其他）",
  "site_sub": "空氣清淨機・寄送鹿特丹・每天更新",
- "updated": "2026-12-10",
- "updated_zh": "2026年12月10日",
- "next": "2026-12-11",
- "next_zh": "12月11日",
- "generated_zh": "2026-12-11 03:44",
+ "updated": "2026-12-11",
+ "updated_zh": "2026年12月11日",
+ "next": "2026-12-12",
+ "next_zh": "12月12日",
+ "generated_zh": "2026-12-12 03:36",
  "location": "鹿特丹",
  "products": [
   {
@@ -14,12 +14,12 @@
    "name": "Core 400S Smart WiFi 空氣清淨機",
    "desc": "EAN 0810043373685・CADR 400・適用 83 m²",
    "image": "images/levoit-core-400s.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
     "shop": "Galaxus.nl",
     "seller": "Galaxus",
     "variant": "Core 400S（EAN 0810043373685）",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "url": "https://www.galaxus.nl/en/s2/product/levoit-core-400s-83-m-air-purifier-21641268",
     "price": 241.58,
     "shipping": "0",
@@ -27,7 +27,7 @@
     "net": 241.58,
     "verified": true,
     "verified_text": "yes",
-    "note": "下跌：€279→€241.58（-€37.42），重回 12/05 價位、今日 400S 最低價；可訂購非現貨（available in a few days），送達 12/15–12/18 不變；Woolsocks 6% 返現後實付約 €229.60；即時瀏覽器開頁核實（文字爬取一致）",
+    "note": "不變：仍€241.58；庫存改善：現貨 8 件（昨可訂購非現貨），送達 Tue 12/15（昨 12/15–12/18）；今日 400S 最低價；Woolsocks 6% 返現後實付約 €229.60；文字爬取開頁核實",
     "tags": [
      {
       "k": "ship",
@@ -46,11 +46,11 @@
    },
    "level": {
     "status": "ok",
-    "n": 33,
+    "n": 34,
     "level": "high",
     "cur": 241.58,
     "min": 183.92,
-    "p25": 212.81,
+    "p25": 214.61,
     "p75": 241.58,
     "max": 259.0
    },
@@ -187,6 +187,10 @@
     {
      "date": "2026-12-10",
      "net": 241.58
+    },
+    {
+     "date": "2026-12-11",
+     "net": 241.58
     }
    ],
    "offers": [
@@ -194,7 +198,7 @@
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
      "variant": "Core 400S（EAN 0810043373685）",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.galaxus.nl/en/s2/product/levoit-core-400s-83-m-air-purifier-21641268",
      "price": 241.58,
      "shipping": "0",
@@ -202,7 +206,7 @@
      "net": 241.58,
      "verified": true,
      "verified_text": "yes",
-     "note": "下跌：€279→€241.58（-€37.42），重回 12/05 價位、今日 400S 最低價；可訂購非現貨（available in a few days），送達 12/15–12/18 不變；Woolsocks 6% 返現後實付約 €229.60；即時瀏覽器開頁核實（文字爬取一致）",
+     "note": "不變：仍€241.58；庫存改善：現貨 8 件（昨可訂購非現貨），送達 Tue 12/15（昨 12/15–12/18）；今日 400S 最低價；Woolsocks 6% 返現後實付約 €229.60；文字爬取開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -218,7 +222,7 @@
      "shop": "bol.com",
      "seller": "De Online Retailer",
      "variant": "Core 400S",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.bol.com/nl/nl/p/levoit-core-400s-smart-hepa-luchtreiniger/9300000052331904/",
      "price": 259.0,
      "shipping": "0",
@@ -226,7 +230,7 @@
      "net": 259.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€259；有貨，15:00前下單明日 12/11 到貨；含運、由 De Online Retailer 出貨；文字爬取開頁核實",
+     "note": "不變：仍€259；Op voorraad 有貨，15:00前下單明日到貨；含運、由 De Online Retailer 出貨；文字爬取開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -246,7 +250,7 @@
      "shop": "Proshop.nl",
      "seller": "Proshop",
      "variant": "Core 400S",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.proshop.nl/Klimaat-ventilator-en-airconditioning/Levoit-Core-400S-Smart-HEPA-Air-Purifier/3512638",
      "price": null,
      "shipping": "",
@@ -254,7 +258,7 @@
      "net": null,
      "verified": true,
      "verified_text": "yes",
-     "note": "不再供貨：頁面明示「Het product is niet meer leverbaar」；JSON-LD 殘留 €249 PreOrder 屬舊資料，不採為現價；昨日 €249＋運€6.99＝€255.99 已無貨；文字爬取開頁核實",
+     "note": "不變：仍不再供貨，頁面明示「Het product is niet meer leverbaar」；JSON-LD 殘留 €249 PreOrder 不採為現價；文字爬取開頁核實",
      "tags": [],
      "purchasable": false,
      "blocked_reason": "",
@@ -489,6 +493,77 @@
     }
    ],
    "rows": [
+    {
+     "shop": "Galaxus.nl",
+     "seller": "Galaxus",
+     "variant": "Core 400S（EAN 0810043373685）",
+     "date": "2026-12-11",
+     "url": "https://www.galaxus.nl/en/s2/product/levoit-core-400s-83-m-air-purifier-21641268",
+     "price": 241.58,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 241.58,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€241.58；庫存改善：現貨 8 件（昨可訂購非現貨），送達 Tue 12/15（昨 12/15–12/18）；今日 400S 最低價；Woolsocks 6% 返現後實付約 €229.60；文字爬取開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Proshop.nl",
+     "seller": "Proshop",
+     "variant": "Core 400S",
+     "date": "2026-12-11",
+     "url": "https://www.proshop.nl/Klimaat-ventilator-en-airconditioning/Levoit-Core-400S-Smart-HEPA-Air-Purifier/3512638",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍不再供貨，頁面明示「Het product is niet meer leverbaar」；JSON-LD 殘留 €249 PreOrder 不採為現價；文字爬取開頁核實",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "無報價",
+     "carried": false
+    },
+    {
+     "shop": "bol.com",
+     "seller": "De Online Retailer",
+     "variant": "Core 400S",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/levoit-core-400s-smart-hepa-luchtreiniger/9300000052331904/",
+     "price": 259.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 259.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€259；Op voorraad 有貨，15:00前下單明日到貨；含運、由 De Online Retailer 出貨；文字爬取開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      },
+      {
+       "k": "cond",
+       "t": "含運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
     {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
@@ -3139,7 +3214,7 @@
      "carried": false
     }
    ],
-   "record_count": 106,
+   "record_count": 109,
    "shop_count": 2,
    "main_count": 2
   },
@@ -3149,12 +3224,12 @@
    "name": "AC3033/10（Series 3000i）空氣清淨機",
    "desc": "EAN 8720389002069・勿混 AC3039",
    "image": "images/philips-ac3033.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
     "shop": "bol.com",
     "seller": "—（由 bol 出貨）",
     "variant": "AC3033/10（EAN 8720389002069）",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "url": "https://www.bol.com/nl/nl/p/philips-luchtzuiveraar-zuivert-de-lucht-in-ruimten-tot-135-m/9200000115917234/",
     "price": 349.0,
     "shipping": "0",
@@ -3162,7 +3237,7 @@
     "net": 349.0,
     "verified": true,
     "verified_text": "yes",
-    "note": "不變：仍€349；有貨，15:00前下單明日 12/11 到貨；頁面顯示由 bol 出貨，賣家名與灰白／純白變體未能在爬取文字中區分，即時瀏覽器被 bol Access blocked 未能再確認（昨日賣家 CHEAPOLOCO）；今日 AC3033 唯一可買 offer、為今日最佳價；文字爬取開頁核實",
+    "note": "不變：仍€349；Op voorraad 有貨，15:00前下單明日到貨；由 bol 出貨，賣家名與灰白／純白變體未能在爬取文字中區分；今日 AC3033 唯一可買 offer、為今日最佳價；文字爬取開頁核實",
     "tags": [
      {
       "k": "ship",
@@ -3184,7 +3259,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 23,
+    "n": 24,
     "level": "typical",
     "cur": 349.0,
     "min": 349.0,
@@ -3285,6 +3360,10 @@
     {
      "date": "2026-12-10",
      "net": 349.0
+    },
+    {
+     "date": "2026-12-11",
+     "net": 349.0
     }
    ],
    "offers": [
@@ -3292,7 +3371,7 @@
      "shop": "bol.com",
      "seller": "—（由 bol 出貨）",
      "variant": "AC3033/10（EAN 8720389002069）",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.bol.com/nl/nl/p/philips-luchtzuiveraar-zuivert-de-lucht-in-ruimten-tot-135-m/9200000115917234/",
      "price": 349.0,
      "shipping": "0",
@@ -3300,7 +3379,7 @@
      "net": 349.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€349；有貨，15:00前下單明日 12/11 到貨；頁面顯示由 bol 出貨，賣家名與灰白／純白變體未能在爬取文字中區分，即時瀏覽器被 bol Access blocked 未能再確認（昨日賣家 CHEAPOLOCO）；今日 AC3033 唯一可買 offer、為今日最佳價；文字爬取開頁核實",
+     "note": "不變：仍€349；Op voorraad 有貨，15:00前下單明日到貨；由 bol 出貨，賣家名與灰白／純白變體未能在爬取文字中區分；今日 AC3033 唯一可買 offer、為今日最佳價；文字爬取開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -3320,7 +3399,7 @@
      "shop": "MediaMarkt NL",
      "seller": "MediaMarkt自營",
      "variant": "AC3033/10",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.mediamarkt.nl/nl/product/_philips-3000i-series-ac303310-wit-grijs-1752626.html",
      "price": 349.99,
      "shipping": "",
@@ -3328,7 +3407,7 @@
      "net": 349.99,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€349.99標價，無貨不可訂購（Helaas geen bezorging mogelijk，取貨亦不可，無加入購物車按鈕）；即時瀏覽器開頁核實",
+     "note": "不變：仍€349.99標價，無貨不可訂購（Helaas geen bezorging mogelijk，取貨亦不可）；即時瀏覽器開頁核實",
      "tags": [],
      "purchasable": false,
      "blocked_reason": "",
@@ -3339,7 +3418,7 @@
      "shop": "Philips 官方NL商店",
      "seller": "",
      "variant": "AC3033/10",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.philips.nl/c-p/AC3033_10/3000i-series-luchtreiniger",
      "price": null,
      "shipping": "",
@@ -3347,7 +3426,7 @@
      "net": null,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍404下架（原網址轉址至 home-appliances.philips/nl/nl/p/AC3033_10，顯示 Oeps! 404 pagina niet gevonden）；即時瀏覽器開頁核實",
+     "note": "不變：仍404下架（轉址至 home-appliances.philips/nl/nl/p/AC3033_10，顯示 Oeps! 404 pagina niet gevonden）；即時瀏覽器開頁核實",
      "tags": [],
      "purchasable": false,
      "blocked_reason": "",
@@ -3497,6 +3576,72 @@
     }
    ],
    "rows": [
+    {
+     "shop": "bol.com",
+     "seller": "—（由 bol 出貨）",
+     "variant": "AC3033/10（EAN 8720389002069）",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/philips-luchtzuiveraar-zuivert-de-lucht-in-ruimten-tot-135-m/9200000115917234/",
+     "price": 349.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 349.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€349；Op voorraad 有貨，15:00前下單明日到貨；由 bol 出貨，賣家名與灰白／純白變體未能在爬取文字中區分；今日 AC3033 唯一可買 offer、為今日最佳價；文字爬取開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      },
+      {
+       "k": "cond",
+       "t": "含運（由 bol 出貨）"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "MediaMarkt NL",
+     "seller": "MediaMarkt自營",
+     "variant": "AC3033/10",
+     "date": "2026-12-11",
+     "url": "https://www.mediamarkt.nl/nl/product/_philips-3000i-series-ac303310-wit-grijs-1752626.html",
+     "price": 349.99,
+     "shipping": "",
+     "shipping_label": "",
+     "net": 349.99,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€349.99標價，無貨不可訂購（Helaas geen bezorging mogelijk，取貨亦不可）；即時瀏覽器開頁核實",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "缺貨／不可訂",
+     "carried": false
+    },
+    {
+     "shop": "Philips 官方NL商店",
+     "seller": "",
+     "variant": "AC3033/10",
+     "date": "2026-12-11",
+     "url": "https://www.philips.nl/c-p/AC3033_10/3000i-series-luchtreiniger",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍404下架（轉址至 home-appliances.philips/nl/nl/p/AC3033_10，顯示 Oeps! 404 pagina niet gevonden）；即時瀏覽器開頁核實",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "無報價",
+     "carried": false
+    },
     {
      "shop": "bol.com",
      "seller": "—（由 bol 出貨）",
@@ -5690,7 +5835,7 @@
      "carried": false
     }
    ],
-   "record_count": 97,
+   "record_count": 100,
    "shop_count": 1,
    "main_count": 1
   },
@@ -5700,28 +5845,24 @@
    "name": "Zero S 空氣清淨機（白）",
    "desc": "EAN 8809490584234・CADR 410 m³/h・約 99–100 m²・勿混 Zero／Zero Pro",
    "image": "images/winix-zero-s.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
-    "shop": "bol.com",
-    "seller": "WINIX Europe B.V.",
-    "variant": "Zero S 白（410 m³/h）",
-    "date": "2026-12-10",
-    "url": "https://www.bol.com/nl/nl/p/winix-luchtreiniger-zero-s-luchtreiniger-met-hepa-filter-en-plasmawave-technologie-410m3-h/9300000144873227/",
-    "price": 149.0,
+    "shop": "Galaxus.nl",
+    "seller": "Galaxus",
+    "variant": "Zero S 白",
+    "date": "2026-12-11",
+    "url": "https://www.galaxus.nl/en/s2/product/winix-zero-s-99-m-air-purifier-34854869",
+    "price": 202.35,
     "shipping": "0",
     "shipping_label": "免運",
-    "net": 149.0,
+    "net": 202.35,
     "verified": true,
     "verified_text": "yes",
-    "note": "不變：仍€149（410 m³/h），最晚 12/14 到貨（昨最晚 12/11，到貨日延後）；由 WINIX Europe B.V. 出貨、含運；今日 Zero S 最低價；390 m³/h 款：JSON-LD 顯示 €129–149 區間但未顯示庫存，即時瀏覽器被 bol 封鎖未能確認，不列為現價；文字爬取開頁核實",
+    "note": "微跌：€202.91→€202.35（-€0.56，原價 €213.79 -5%）；到貨窗延後至 12/29–12/31（昨 12/28–12/30）；More than 10 items ordered；Woolsocks 6% 返現後實付約 €192.32；即時瀏覽器開頁核實",
     "tags": [
      {
       "k": "ship",
       "t": "免運"
-     },
-     {
-      "k": "cond",
-      "t": "含運"
      }
     ],
     "purchasable": true,
@@ -5730,20 +5871,21 @@
     "carried": false
    },
    "badge": {
-    "kind": "at_low",
-    "text": "持平歷史低價"
+    "kind": "above",
+    "text": "比歷史低價高 36%",
+    "prev": 149.0
    },
    "level": {
     "status": "ok",
-    "n": 32,
-    "level": "low",
-    "cur": 149.0,
+    "n": 33,
+    "level": "typical",
+    "cur": 202.35,
     "min": 149.0,
     "p25": 239.0,
     "p75": 239.0,
     "max": 307.91
    },
-   "drop": 40.2,
+   "drop": 18.7,
    "history": [
     {
      "date": "2026-11-08",
@@ -5872,50 +6014,26 @@
     {
      "date": "2026-12-10",
      "net": 149.0
+    },
+    {
+     "date": "2026-12-11",
+     "net": 202.35
     }
    ],
    "offers": [
     {
-     "shop": "bol.com",
-     "seller": "WINIX Europe B.V.",
-     "variant": "Zero S 白（410 m³/h）",
-     "date": "2026-12-10",
-     "url": "https://www.bol.com/nl/nl/p/winix-luchtreiniger-zero-s-luchtreiniger-met-hepa-filter-en-plasmawave-technologie-410m3-h/9300000144873227/",
-     "price": 149.0,
-     "shipping": "0",
-     "shipping_label": "免運",
-     "net": 149.0,
-     "verified": true,
-     "verified_text": "yes",
-     "note": "不變：仍€149（410 m³/h），最晚 12/14 到貨（昨最晚 12/11，到貨日延後）；由 WINIX Europe B.V. 出貨、含運；今日 Zero S 最低價；390 m³/h 款：JSON-LD 顯示 €129–149 區間但未顯示庫存，即時瀏覽器被 bol 封鎖未能確認，不列為現價；文字爬取開頁核實",
-     "tags": [
-      {
-       "k": "ship",
-       "t": "免運"
-      },
-      {
-       "k": "cond",
-       "t": "含運"
-      }
-     ],
-     "purchasable": true,
-     "blocked_reason": "",
-     "status_text": "",
-     "carried": false
-    },
-    {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
      "variant": "Zero S 白",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.galaxus.nl/en/s2/product/winix-zero-s-99-m-air-purifier-34854869",
-     "price": 202.91,
+     "price": 202.35,
      "shipping": "0",
      "shipping_label": "免運",
-     "net": 202.91,
+     "net": 202.35,
      "verified": true,
      "verified_text": "yes",
-     "note": "下跌：€209.58→€202.91（-€6.67）；到貨窗延後至 12/28–12/30（昨 12/23–12/28）；available in a few weeks；More than 10 items ordered；Woolsocks 6% 返現後實付約 €192.85；即時瀏覽器開頁核實（文字爬取一致）",
+     "note": "微跌：€202.91→€202.35（-€0.56，原價 €213.79 -5%）；到貨窗延後至 12/29–12/31（昨 12/28–12/30）；More than 10 items ordered；Woolsocks 6% 返現後實付約 €192.32；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -5931,7 +6049,7 @@
      "shop": "Coolblue",
      "seller": "Coolblue",
      "variant": "Zero S 白",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.coolblue.nl/product/916681/winix-zero-s.html",
      "price": 239.0,
      "shipping": "0",
@@ -5939,7 +6057,7 @@
      "net": 239.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€239免費送貨，Op voorraad 有貨可訂；送貨時間可自選、可到店取貨；即時瀏覽器開頁核實（文字爬取為 2024 舊副本未採用）",
+     "note": "不變：仍€239免費送貨，Op voorraad 有貨可訂、可到店取貨；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -5949,6 +6067,34 @@
      "purchasable": true,
      "blocked_reason": "",
      "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "bol.com",
+     "seller": "WINIX Europe B.V.",
+     "variant": "Zero S 白（410 m³/h）",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/winix-luchtreiniger-zero-s-luchtreiniger-met-hepa-filter-en-plasmawave-technologie-410m3-h/9300000144873227/",
+     "price": 149.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 149.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€149（410 m³/h），最晚 12/15 到貨（昨最晚 12/14）；由 WINIX Europe B.V. 出貨、含運；今日 Zero S 最低價；390 m³/h 款（Winix Zero，非 Zero S）今日確認 €129 可訂、同賣家含運、最晚 12/15 到貨，分開列不計入 Zero S 最佳價；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      },
+      {
+       "k": "cond",
+       "t": "含運"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "不計入最佳價",
+     "status_text": "不計入最佳價",
      "carried": false
     },
     {
@@ -6100,6 +6246,82 @@
     }
    ],
    "rows": [
+    {
+     "shop": "Galaxus.nl",
+     "seller": "Galaxus",
+     "variant": "Zero S 白",
+     "date": "2026-12-11",
+     "url": "https://www.galaxus.nl/en/s2/product/winix-zero-s-99-m-air-purifier-34854869",
+     "price": 202.35,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 202.35,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "微跌：€202.91→€202.35（-€0.56，原價 €213.79 -5%）；到貨窗延後至 12/29–12/31（昨 12/28–12/30）；More than 10 items ordered；Woolsocks 6% 返現後實付約 €192.32；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "bol.com",
+     "seller": "WINIX Europe B.V.",
+     "variant": "Zero S 白（410 m³/h）",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/winix-luchtreiniger-zero-s-luchtreiniger-met-hepa-filter-en-plasmawave-technologie-410m3-h/9300000144873227/",
+     "price": 149.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 149.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€149（410 m³/h），最晚 12/15 到貨（昨最晚 12/14）；由 WINIX Europe B.V. 出貨、含運；今日 Zero S 最低價；390 m³/h 款（Winix Zero，非 Zero S）今日確認 €129 可訂、同賣家含運、最晚 12/15 到貨，分開列不計入 Zero S 最佳價；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      },
+      {
+       "k": "cond",
+       "t": "含運"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "不計入最佳價",
+     "status_text": "不計入最佳價",
+     "carried": false
+    },
+    {
+     "shop": "Coolblue",
+     "seller": "Coolblue",
+     "variant": "Zero S 白",
+     "date": "2026-12-11",
+     "url": "https://www.coolblue.nl/product/916681/winix-zero-s.html",
+     "price": 239.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 239.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€239免費送貨，Op voorraad 有貨可訂、可到店取貨；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
     {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
@@ -8549,9 +8771,9 @@
      "carried": false
     }
    ],
-   "record_count": 102,
-   "shop_count": 3,
-   "main_count": 3
+   "record_count": 105,
+   "shop_count": 2,
+   "main_count": 2
   },
   {
    "id": "philips-ac4221",
@@ -8559,20 +8781,20 @@
    "name": "PureProtect Pro 4200 AC4221/11（金屬黑）",
    "desc": "EAN 8720389039379（Beslist 刊載）・156 m²・54 W・勿混 AC4220/12 銀色／AC4221/11R1",
    "image": "images/philips-ac4221.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
     "shop": "Galaxus.nl",
     "seller": "Galaxus",
     "variant": "AC4221/11 金屬黑",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
-    "price": 399.79,
+    "price": 397.86,
     "shipping": "0",
     "shipping_label": "免運",
-    "net": 399.79,
+    "net": 397.86,
     "verified": true,
     "verified_text": "yes",
-    "note": "下跌：€400.89→€399.79（-€1.10）；供應商現貨 7 件不變，到貨 2027-01-14–01-21 不變；今日 AC4221 最低價；Woolsocks 6% 返現後實付約 €379.97；即時瀏覽器開頁核實（文字爬取一致）",
+    "note": "下跌：€399.79→€397.86（-€1.93，略高於 12/08 的 €397.79，非新低）；供應商現貨 10 件以上（昨 7 件），到貨 2027-01-16–01-22（昨 01-14–01-21）；今日 AC4221 最低價；Woolsocks 6% 返現後實付約 €378.13；即時瀏覽器開頁核實",
     "tags": [
      {
       "k": "ship",
@@ -8591,15 +8813,15 @@
    },
    "level": {
     "status": "ok",
-    "n": 22,
+    "n": 23,
     "level": "low",
-    "cur": 399.79,
+    "cur": 397.86,
     "min": 384.34,
-    "p25": 400.05,
+    "p25": 398.83,
     "p75": 452.2,
     "max": 513.06
    },
-   "drop": 22.1,
+   "drop": 22.5,
    "history": [
     {
      "date": "2026-11-18",
@@ -8688,6 +8910,10 @@
     {
      "date": "2026-12-10",
      "net": 399.79
+    },
+    {
+     "date": "2026-12-11",
+     "net": 397.86
     }
    ],
    "offers": [
@@ -8695,15 +8921,15 @@
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
      "variant": "AC4221/11 金屬黑",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
-     "price": 399.79,
+     "price": 397.86,
      "shipping": "0",
      "shipping_label": "免運",
-     "net": 399.79,
+     "net": 397.86,
      "verified": true,
      "verified_text": "yes",
-     "note": "下跌：€400.89→€399.79（-€1.10）；供應商現貨 7 件不變，到貨 2027-01-14–01-21 不變；今日 AC4221 最低價；Woolsocks 6% 返現後實付約 €379.97；即時瀏覽器開頁核實（文字爬取一致）",
+     "note": "下跌：€399.79→€397.86（-€1.93，略高於 12/08 的 €397.79，非新低）；供應商現貨 10 件以上（昨 7 件），到貨 2027-01-16–01-22（昨 01-14–01-21）；今日 AC4221 最低價；Woolsocks 6% 返現後實付約 €378.13；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -8713,6 +8939,72 @@
      "purchasable": true,
      "blocked_reason": "",
      "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Philips 官網 DE",
+     "seller": "Philips (Versuni DE)",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-11",
+     "url": "https://www.home-appliances.philips/de/de/p/AC4221_11",
+     "price": 411.25,
+     "shipping": "DE境內滿€40免運",
+     "shipping_label": "DE境內滿€40免運",
+     "net": 411.25,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€411.25，原價€499.99；可訂購，配送 2-3 工作天；只寄德國為先前 AGB 核實，不列可下單至荷蘭；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "DE境內滿€40免運"
+      },
+      {
+       "k": "deal",
+       "t": "頁面顯示優惠碼 XMAS20DE「20% Rabatt」，未套用、未驗證適用性"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "僅寄德國・不寄荷蘭",
+     "status_text": "僅寄德國・不寄荷蘭",
+     "carried": false
+    },
+    {
+     "shop": "Kaufland.nl",
+     "seller": "—",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-11",
+     "url": "https://www.kaufland.nl/product/515643659/",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」硬封鎖，重載仍被擋、無驗證框可點；昨日 Shopyourproduct €541.95 免運不作今日價、不沿用",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
+     "carried": false
+    },
+    {
+     "shop": "Amazon",
+     "seller": "Amazon.nl",
+     "variant": "AC4221/11",
+     "date": "2026-12-11",
+     "url": "https://www.amazon.nl/dp/B0D3VCF5P2",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "Amazon.nl本日未直接開頁重查（已知全站錯誤）；Beslist刊載 Amazon Partners €410.10（未核實）",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
      "carried": false
     },
     {
@@ -8737,50 +9029,7 @@
      "purchasable": true,
      "blocked_reason": "",
      "status_text": "",
-     "carried": false
-    },
-    {
-     "shop": "Philips 官網 DE",
-     "seller": "Philips (Versuni DE)",
-     "variant": "AC4221/11 金屬黑",
-     "date": "2026-12-10",
-     "url": "https://www.home-appliances.philips/de/de/p/AC4221_11",
-     "price": 411.25,
-     "shipping": "DE境內滿€40免運",
-     "shipping_label": "DE境內滿€40免運",
-     "net": 411.25,
-     "verified": true,
-     "verified_text": "yes",
-     "note": "不變：仍€411.25，原價€499.99；可訂購，配送 2-3 工作天；只寄德國為先前 AGB 核實，不列可下單至荷蘭；即時瀏覽器開頁核實（文字爬取為 11/25 舊副本未採用）",
-     "tags": [
-      {
-       "k": "ship",
-       "t": "DE境內滿€40免運"
-      }
-     ],
-     "purchasable": false,
-     "blocked_reason": "僅寄德國・不寄荷蘭",
-     "status_text": "僅寄德國・不寄荷蘭",
-     "carried": false
-    },
-    {
-     "shop": "Amazon",
-     "seller": "Amazon.nl",
-     "variant": "AC4221/11",
-     "date": "2026-12-10",
-     "url": "https://www.amazon.nl/dp/B0D3VCF5P2",
-     "price": null,
-     "shipping": "",
-     "shipping_label": "",
-     "net": null,
-     "verified": false,
-     "verified_text": "no",
-     "note": "Amazon.nl本日未直接開頁重查（已知全站錯誤）；Beslist刊載 Amazon Partners €410.10（未核實）",
-     "tags": [],
-     "purchasable": false,
-     "blocked_reason": "",
-     "status_text": "未核實",
-     "carried": false
+     "carried": true
     },
     {
      "shop": "Kaufland.nl",
@@ -8852,25 +9101,6 @@
      "purchasable": true,
      "blocked_reason": "",
      "status_text": "",
-     "carried": true
-    },
-    {
-     "shop": "Kaufland.nl",
-     "seller": "—",
-     "variant": "AC4221/11 金屬黑",
-     "date": "2026-12-04",
-     "url": "https://www.kaufland.nl/product/515643659/",
-     "price": null,
-     "shipping": "",
-     "shipping_label": "",
-     "net": null,
-     "verified": false,
-     "verified_text": "no",
-     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」全站封鎖，原分頁重載、新分頁、等候 60–85 秒後重載三次均被擋；昨日 velmontask €525.45＋運€9.00＝€534.45 不作今日價",
-     "tags": [],
-     "purchasable": false,
-     "blocked_reason": "",
-     "status_text": "未核實",
      "carried": true
     },
     {
@@ -9085,6 +9315,96 @@
     }
    ],
    "rows": [
+    {
+     "shop": "Galaxus.nl",
+     "seller": "Galaxus",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-11",
+     "url": "https://www.galaxus.nl/en/s2/product/philips-4000i-series-156-m-air-purifier-49872555",
+     "price": 397.86,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 397.86,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "下跌：€399.79→€397.86（-€1.93，略高於 12/08 的 €397.79，非新低）；供應商現貨 10 件以上（昨 7 件），到貨 2027-01-16–01-22（昨 01-14–01-21）；今日 AC4221 最低價；Woolsocks 6% 返現後實付約 €378.13；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Kaufland.nl",
+     "seller": "—",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-11",
+     "url": "https://www.kaufland.nl/product/515643659/",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」硬封鎖，重載仍被擋、無驗證框可點；昨日 Shopyourproduct €541.95 免運不作今日價、不沿用",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
+     "carried": false
+    },
+    {
+     "shop": "Philips 官網 DE",
+     "seller": "Philips (Versuni DE)",
+     "variant": "AC4221/11 金屬黑",
+     "date": "2026-12-11",
+     "url": "https://www.home-appliances.philips/de/de/p/AC4221_11",
+     "price": 411.25,
+     "shipping": "DE境內滿€40免運",
+     "shipping_label": "DE境內滿€40免運",
+     "net": 411.25,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€411.25，原價€499.99；可訂購，配送 2-3 工作天；只寄德國為先前 AGB 核實，不列可下單至荷蘭；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "DE境內滿€40免運"
+      },
+      {
+       "k": "deal",
+       "t": "頁面顯示優惠碼 XMAS20DE「20% Rabatt」，未套用、未驗證適用性"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "僅寄德國・不寄荷蘭",
+     "status_text": "僅寄德國・不寄荷蘭",
+     "carried": false
+    },
+    {
+     "shop": "Amazon",
+     "seller": "Amazon.nl",
+     "variant": "AC4221/11",
+     "date": "2026-12-11",
+     "url": "https://www.amazon.nl/dp/B0D3VCF5P2",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "Amazon.nl本日未直接開頁重查（已知全站錯誤）；Beslist刊載 Amazon Partners €410.10（未核實）",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
+     "carried": false
+    },
     {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
@@ -12083,9 +12403,9 @@
      "carried": false
     }
    ],
-   "record_count": 132,
-   "shop_count": 2,
-   "main_count": 2
+   "record_count": 136,
+   "shop_count": 1,
+   "main_count": 1
   },
   {
    "id": "iqair-healthpro-250",
@@ -12093,12 +12413,12 @@
    "name": "HealthPro 250（歐洲名 HealthPro Plus）",
    "desc": "EAN 7640145092114・HyperHEPA・勿混 100／150／250 XE",
    "image": "images/iqair-healthpro-250.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
     "shop": "IQAir 歐洲官網",
     "seller": "IQAir",
     "variant": "HealthPro 250 (EU Plug Type C)",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "url": "https://www.iqair.com/eu/products/air-purifiers/healthpro-plus?Style=EU+Plug+Type+C",
     "price": 1399.0,
     "shipping": "未明示",
@@ -12106,7 +12426,7 @@
     "net": 1399.0,
     "verified": true,
     "verified_text": "yes",
-    "note": "不變：仍€1,399含稅；可加購物車（InStock）；寄鹿特丹運費／交期頁面未明示；歐洲版名HealthPro Plus；文字爬取開頁核實",
+    "note": "不變：仍€1,399含稅；可訂購；寄荷蘭運費／交期頁面未明示；歐洲版名HealthPro Plus；即時瀏覽器開頁核實",
     "tags": [
      {
       "k": "ship",
@@ -12125,7 +12445,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 29,
+    "n": 30,
     "level": "high",
     "cur": 1399.0,
     "min": 1073.55,
@@ -12250,6 +12570,10 @@
     {
      "date": "2026-12-10",
      "net": 1399.0
+    },
+    {
+     "date": "2026-12-11",
+     "net": 1399.0
     }
    ],
    "offers": [
@@ -12257,7 +12581,7 @@
      "shop": "IQAir 歐洲官網",
      "seller": "IQAir",
      "variant": "HealthPro 250 (EU Plug Type C)",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.iqair.com/eu/products/air-purifiers/healthpro-plus?Style=EU+Plug+Type+C",
      "price": 1399.0,
      "shipping": "未明示",
@@ -12265,7 +12589,7 @@
      "net": 1399.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€1,399含稅；可加購物車（InStock）；寄鹿特丹運費／交期頁面未明示；歐洲版名HealthPro Plus；文字爬取開頁核實",
+     "note": "不變：仍€1,399含稅；可訂購；寄荷蘭運費／交期頁面未明示；歐洲版名HealthPro Plus；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -12281,7 +12605,7 @@
      "shop": "Aeropure (BE)",
      "seller": "Aeropure",
      "variant": "HealthPro 250",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://aeropure.be/product/iqair-healthpro-250/",
      "price": 1399.0,
      "shipping": "未明示(寄荷蘭)",
@@ -12289,7 +12613,7 @@
      "net": 1399.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€1,399含BTW；可訂購（InStock）；交期2-3工作天；寄荷蘭運費未明示；文字爬取開頁核實",
+     "note": "不變：仍€1,399含BTW；可訂購；交期2-3工作天；寄荷蘭運費未明示；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -12305,7 +12629,7 @@
      "shop": "AllergieShop.nl",
      "seller": "AllergieShop",
      "variant": "HealthPro 250",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.allergieshop.nl/iqair-healthpro-250-ne/",
      "price": 1399.0,
      "shipping": "滿€70免運",
@@ -12313,7 +12637,7 @@
      "net": 1399.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€1,399，14 天後有貨、交期 3–4 週（預訂）；滿€70免運有貨時才適用；文字爬取開頁核實",
+     "note": "不變：仍€1,399，14 天後有貨、交期 3–4 週（預訂）；滿€70免運；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -12329,7 +12653,7 @@
      "shop": "bol",
      "seller": "—",
      "variant": "HealthPro 250",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.bol.com/nl/nl/p/iqair-healthpro-250/9200000080424390/",
      "price": null,
      "shipping": "",
@@ -12337,7 +12661,7 @@
      "net": null,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍 Niet leverbaar缺貨無賣家；僅到貨通知按鈕；即時瀏覽器開頁核實",
+     "note": "不變：仍 Niet leverbaar缺貨無賣家；即時瀏覽器開頁核實",
      "tags": [],
      "purchasable": false,
      "blocked_reason": "",
@@ -12348,7 +12672,7 @@
      "shop": "Amazon",
      "seller": "Amazon.nl",
      "variant": "HealthPro 250",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.amazon.nl/dp/B002VXDCHW",
      "price": null,
      "shipping": "",
@@ -12494,6 +12818,116 @@
     }
    ],
    "rows": [
+    {
+     "shop": "IQAir 歐洲官網",
+     "seller": "IQAir",
+     "variant": "HealthPro 250 (EU Plug Type C)",
+     "date": "2026-12-11",
+     "url": "https://www.iqair.com/eu/products/air-purifiers/healthpro-plus?Style=EU+Plug+Type+C",
+     "price": 1399.0,
+     "shipping": "未明示",
+     "shipping_label": "未明示",
+     "net": 1399.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€1,399含稅；可訂購；寄荷蘭運費／交期頁面未明示；歐洲版名HealthPro Plus；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "未明示"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Aeropure (BE)",
+     "seller": "Aeropure",
+     "variant": "HealthPro 250",
+     "date": "2026-12-11",
+     "url": "https://aeropure.be/product/iqair-healthpro-250/",
+     "price": 1399.0,
+     "shipping": "未明示(寄荷蘭)",
+     "shipping_label": "未明示(寄荷蘭)",
+     "net": 1399.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€1,399含BTW；可訂購；交期2-3工作天；寄荷蘭運費未明示；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "未明示(寄荷蘭)"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "AllergieShop.nl",
+     "seller": "AllergieShop",
+     "variant": "HealthPro 250",
+     "date": "2026-12-11",
+     "url": "https://www.allergieshop.nl/iqair-healthpro-250-ne/",
+     "price": 1399.0,
+     "shipping": "滿€70免運",
+     "shipping_label": "滿€70免運",
+     "net": 1399.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€1,399，14 天後有貨、交期 3–4 週（預訂）；滿€70免運；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "滿€70免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "bol",
+     "seller": "—",
+     "variant": "HealthPro 250",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/iqair-healthpro-250/9200000080424390/",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍 Niet leverbaar缺貨無賣家；即時瀏覽器開頁核實",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "無報價",
+     "carried": false
+    },
+    {
+     "shop": "Amazon",
+     "seller": "Amazon.nl",
+     "variant": "HealthPro 250",
+     "date": "2026-12-11",
+     "url": "https://www.amazon.nl/dp/B002VXDCHW",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "Amazon.nl本日未直接開頁重查（已知全站錯誤）；Beslist刊載€1,399（未核實）",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
+     "carried": false
+    },
     {
      "shop": "IQAir 歐洲官網",
      "seller": "IQAir",
@@ -15795,7 +16229,7 @@
      "carried": false
     }
    ],
-   "record_count": 150,
+   "record_count": 155,
    "shop_count": 3,
    "main_count": 3
   },
@@ -15805,12 +16239,12 @@
    "name": "Core 600S 空氣清淨機",
    "desc": "雙 EAN 並存：0810123679584／0810043375214（後者疑 120V 美規，下單前確認電壓）・147 m²",
    "image": "images/levoit-core-600s.jpg",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "best": {
     "shop": "Galaxus.nl",
     "seller": "Galaxus",
     "variant": "Core 600S 歐規 220-240V",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "url": "https://www.galaxus.nl/en/s2/product/levoit-core-600s-147-m-air-purifier-31309214",
     "price": 329.43,
     "shipping": "0",
@@ -15818,7 +16252,7 @@
     "net": 329.43,
     "verified": true,
     "verified_text": "yes",
-    "note": "下跌：€339→€329.43（-€9.57），重回 11/18 價位；可訂購非現貨（available in a few days），到貨 12/15–12/24 不變；9 items ordered；今日荷蘭可買歐規款唯一已核實 offer、為今日 600S 最低價（Levoit DE €299.99 只寄德國不計）；Woolsocks 6% 返現後實付約 €313.09；即時瀏覽器開頁核實（文字爬取一致）",
+    "note": "不變：仍€329.43免運；可訂購非現貨（available in a few days），到貨 12/16–12/24（昨 12/15–12/24）；6 items ordered（昨 9）；今日荷蘭可買歐規款唯一已核實 offer、為今日 600S 最低價（Levoit DE €299.99 只寄德國不計）；Woolsocks 6% 返現後實付約 €313.09；即時瀏覽器開頁核實",
     "tags": [
      {
       "k": "ship",
@@ -15836,7 +16270,7 @@
    },
    "level": {
     "status": "ok",
-    "n": 29,
+    "n": 30,
     "level": "low",
     "cur": 329.43,
     "min": 329.43,
@@ -15961,6 +16395,10 @@
     {
      "date": "2026-12-10",
      "net": 329.43
+    },
+    {
+     "date": "2026-12-11",
+     "net": 329.43
     }
    ],
    "offers": [
@@ -15968,7 +16406,7 @@
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
      "variant": "Core 600S 歐規 220-240V",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.galaxus.nl/en/s2/product/levoit-core-600s-147-m-air-purifier-31309214",
      "price": 329.43,
      "shipping": "0",
@@ -15976,7 +16414,7 @@
      "net": 329.43,
      "verified": true,
      "verified_text": "yes",
-     "note": "下跌：€339→€329.43（-€9.57），重回 11/18 價位；可訂購非現貨（available in a few days），到貨 12/15–12/24 不變；9 items ordered；今日荷蘭可買歐規款唯一已核實 offer、為今日 600S 最低價（Levoit DE €299.99 只寄德國不計）；Woolsocks 6% 返現後實付約 €313.09；即時瀏覽器開頁核實（文字爬取一致）",
+     "note": "不變：仍€329.43免運；可訂購非現貨（available in a few days），到貨 12/16–12/24（昨 12/15–12/24）；6 items ordered（昨 9）；今日荷蘭可買歐規款唯一已核實 offer、為今日 600S 最低價（Levoit DE €299.99 只寄德國不計）；Woolsocks 6% 返現後實付約 €313.09；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -15990,9 +16428,9 @@
     },
     {
      "shop": "bol",
-     "seller": "—（由 bol 出貨）",
+     "seller": "RoboHome",
      "variant": "Core 600S LAP-C601S",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.bol.com/nl/nl/p/levoit-smart-luchtreiniger-core-600s-lap-c601s/9300000098586396/",
      "price": 399.0,
      "shipping": "0",
@@ -16000,7 +16438,7 @@
      "net": 399.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€399；有貨，15:00前下單週二 12/15 到貨（昨週六 12/12，日曆順延）；頁面顯示由 bol 出貨，賣家名未在爬取文字中顯示（昨日 RoboHome 未經今日再確認，即時瀏覽器被 bol Access blocked）；EAN 0810043375214，規格標 AC 120V 60Hz／59 m²，疑美規款，與 Galaxus 147 m² 歐規款分開列、不比價；文字爬取開頁核實",
+     "note": "不變：仍€399；有貨，15:00前下單週三到貨；賣家 RoboHome、由 bol 出貨；規格標 AC 120V，疑美規款，與 Galaxus 147 m² 歐規款分開列、不比價；即時瀏覽器開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -16020,7 +16458,7 @@
      "shop": "Levoit 官網 DE",
      "seller": "Levoit (levoit.de)",
      "variant": "Core 600S 歐規 220-240V",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://levoit.de/products/levoit-core-600s-luftreiniger",
      "price": 299.99,
      "shipping": "DE境內免運",
@@ -16028,7 +16466,7 @@
      "net": 299.99,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€299.99；有貨（歐規 CADR 697 m³/h、147 m²）；不寄德國以外為 11-12 查核，今日目錄未含運送範圍、未重核，不計入荷蘭最佳價；文字爬取開頁核實",
+     "note": "不變：仍€299.99；有貨可訂購，免運 3–7 工作天；不寄德國以外為 11-12 查核、今日未重核，不計入荷蘭最佳價；即時瀏覽器／官網目錄核實",
      "tags": [
       {
        "k": "ship",
@@ -16044,7 +16482,7 @@
      "shop": "Kaufland.nl",
      "seller": "—",
      "variant": "Core 600S 米白 LAP-C601S-WEU（EAN 0810123679584）",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "url": "https://www.kaufland.nl/product/577466135/",
      "price": null,
      "shipping": "",
@@ -16052,7 +16490,7 @@
      "net": null,
      "verified": false,
      "verified_text": "no",
-     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」硬封鎖，即時瀏覽器換環境後仍被擋、無驗證框可點；文字爬取 JSON-LD 顯示 €376.25 但無賣家與運費資訊，不採為現價；前日 ToPaSells €442.96 不作今日價、不沿用",
+     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」硬封鎖，多次重載仍被擋、無驗證框可點；不沿用舊價",
      "tags": [],
      "purchasable": false,
      "blocked_reason": "",
@@ -16061,9 +16499,9 @@
     },
     {
      "shop": "bol",
-     "seller": "RoboHome",
+     "seller": "—（由 bol 出貨）",
      "variant": "Core 600S LAP-C601S",
-     "date": "2026-12-09",
+     "date": "2026-12-10",
      "url": "https://www.bol.com/nl/nl/p/levoit-smart-luchtreiniger-core-600s-lap-c601s/9300000098586396/",
      "price": 399.0,
      "shipping": "0",
@@ -16071,7 +16509,7 @@
      "net": 399.0,
      "verified": true,
      "verified_text": "yes",
-     "note": "不變：仍€399；有貨，15:00前下單週六 12/12 到貨（昨週五 12/11，日曆順延）；由 bol 出貨（賣家 RoboHome，評分 9.1）；EAN 0810043375214，規格標 AC 120V 60Hz／59 m²，疑美規款，與 Galaxus 147 m² 歐規款分開列、不比價；即時瀏覽器開頁核實（初遇 Access blocked，換環境後清除）",
+     "note": "不變：仍€399；有貨，15:00前下單週二 12/15 到貨（昨週六 12/12，日曆順延）；頁面顯示由 bol 出貨，賣家名未在爬取文字中顯示（昨日 RoboHome 未經今日再確認，即時瀏覽器被 bol Access blocked）；EAN 0810043375214，規格標 AC 120V 60Hz／59 m²，疑美規款，與 Galaxus 147 m² 歐規款分開列、不比價；文字爬取開頁核實",
      "tags": [
       {
        "k": "ship",
@@ -16328,6 +16766,101 @@
     }
    ],
    "rows": [
+    {
+     "shop": "Galaxus.nl",
+     "seller": "Galaxus",
+     "variant": "Core 600S 歐規 220-240V",
+     "date": "2026-12-11",
+     "url": "https://www.galaxus.nl/en/s2/product/levoit-core-600s-147-m-air-purifier-31309214",
+     "price": 329.43,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 329.43,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€329.43免運；可訂購非現貨（available in a few days），到貨 12/16–12/24（昨 12/15–12/24）；6 items ordered（昨 9）；今日荷蘭可買歐規款唯一已核實 offer、為今日 600S 最低價（Levoit DE €299.99 只寄德國不計）；Woolsocks 6% 返現後實付約 €313.09；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Kaufland.nl",
+     "seller": "—",
+     "variant": "Core 600S 米白 LAP-C601S-WEU（EAN 0810123679584）",
+     "date": "2026-12-11",
+     "url": "https://www.kaufland.nl/product/577466135/",
+     "price": null,
+     "shipping": "",
+     "shipping_label": "",
+     "net": null,
+     "verified": false,
+     "verified_text": "no",
+     "note": "今日無法核實：Cloudflare「Toegang geblokkeerd」硬封鎖，多次重載仍被擋、無驗證框可點；不沿用舊價",
+     "tags": [],
+     "purchasable": false,
+     "blocked_reason": "",
+     "status_text": "未核實",
+     "carried": false
+    },
+    {
+     "shop": "bol",
+     "seller": "RoboHome",
+     "variant": "Core 600S LAP-C601S",
+     "date": "2026-12-11",
+     "url": "https://www.bol.com/nl/nl/p/levoit-smart-luchtreiniger-core-600s-lap-c601s/9300000098586396/",
+     "price": 399.0,
+     "shipping": "0",
+     "shipping_label": "免運",
+     "net": 399.0,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€399；有貨，15:00前下單週三到貨；賣家 RoboHome、由 bol 出貨；規格標 AC 120V，疑美規款，與 Galaxus 147 m² 歐規款分開列、不比價；即時瀏覽器開頁核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "免運"
+      },
+      {
+       "k": "cond",
+       "t": "含運"
+      }
+     ],
+     "purchasable": true,
+     "blocked_reason": "",
+     "status_text": "",
+     "carried": false
+    },
+    {
+     "shop": "Levoit 官網 DE",
+     "seller": "Levoit (levoit.de)",
+     "variant": "Core 600S 歐規 220-240V",
+     "date": "2026-12-11",
+     "url": "https://levoit.de/products/levoit-core-600s-luftreiniger",
+     "price": 299.99,
+     "shipping": "DE境內免運",
+     "shipping_label": "DE境內免運",
+     "net": 299.99,
+     "verified": true,
+     "verified_text": "yes",
+     "note": "不變：仍€299.99；有貨可訂購，免運 3–7 工作天；不寄德國以外為 11-12 查核、今日未重核，不計入荷蘭最佳價；即時瀏覽器／官網目錄核實",
+     "tags": [
+      {
+       "k": "ship",
+       "t": "DE境內免運"
+      }
+     ],
+     "purchasable": false,
+     "blocked_reason": "不寄德國以外 EU",
+     "status_text": "不寄德國以外 EU",
+     "carried": false
+    },
     {
      "shop": "Galaxus.nl",
      "seller": "Galaxus",
@@ -19443,7 +19976,7 @@
      "carried": false
     }
    ],
-   "record_count": 134,
+   "record_count": 138,
    "shop_count": 2,
    "main_count": 2
   }
