@@ -86,7 +86,7 @@ export function rangeIsFlat(min, max) {
 }
 
 /**
- * 收合層區間。最低／最高排除單日異常點。
+ * 收合層區間。最低／最高用視窗內每一筆實際紀錄，不剔除單日起伏。
  * `todayPb` 用卡片最佳價，不從區間裡另外再挑。
  */
 export function priceBand(rows, todayPb, days = RANGE_WINDOW_DAYS) {
@@ -95,10 +95,7 @@ export function priceBand(rows, todayPb, days = RANGE_WINDOW_DAYS) {
   if (!Number.isFinite(today)) return null;
   const window = rowsInWindow(rows, days);
   if (!window.length) return null;
-  const flags = outlierFlags(window);
-  const kept = window.filter((_, index) => !flags[index]);
-  const source = kept.length ? kept : window;
-  const values = source.map((row) => row.pb);
+  const values = window.map((row) => row.pb);
   const min = Math.min(...values);
   const max = Math.max(...values);
   const flat = rangeIsFlat(min, max);
@@ -109,45 +106,36 @@ export function priceBand(rows, todayPb, days = RANGE_WINDOW_DAYS) {
     flat,
     position: flat ? null : rangePosition(today, min, max),
     count: window.length,
-    outlierDates: window.filter((_, index) => flags[index]).map((row) => row.date),
+    outlierDates: [],
   };
 }
 
 /**
- * 半年走勢。異常點用整段歷史的前後筆判斷，再裁進視窗。
+ * 半年走勢。每一天都連進折線，不再跳過單日起伏。
  * 滿半年：最早一筆落在「最後一筆往回 180 天」或更早。
- * 直線只連沒被標成異常的點；跳過之後相鄰兩筆相差超過 3 天就用虛線。
+ * 相鄰兩筆相差超過 3 天就用虛線。
  */
 export function chartSeries(rows, days = RANGE_WINDOW_DAYS) {
   const sorted = datedRows(rows);
-  const flags = outlierFlags(sorted);
-  const marked = sorted.map((row, index) => ({ ...row, outlier: flags[index] }));
-  if (!marked.length) return { rows: [], segments: [], full: false, days: 0, min: null, max: null, count: 0 };
-  const end = dayNumber(marked.at(-1).date);
+  if (!sorted.length) return { rows: [], segments: [], full: false, days: 0, min: null, max: null, count: 0 };
+  const end = dayNumber(sorted.at(-1).date);
   const cutoff = end == null ? null : end - days * DAY_MS;
   const window = cutoff == null
     ? []
-    : marked.filter((row) => {
+    : sorted.filter((row) => {
       const ms = dayNumber(row.date);
       return ms != null && ms >= cutoff;
     });
-  const kept = [];
-  window.forEach((row, index) => {
-    if (!row.outlier) kept.push(index);
-  });
   const segments = [];
-  for (let index = 1; index < kept.length; index += 1) {
-    const from = kept[index - 1];
-    const to = kept[index];
-    const gap = Math.round((dayNumber(window[to].date) - dayNumber(window[from].date)) / DAY_MS);
-    segments.push({ from, to, dashed: gap > GAP_DASH_DAYS });
+  for (let index = 1; index < window.length; index += 1) {
+    const gap = Math.round((dayNumber(window[index].date) - dayNumber(window[index - 1].date)) / DAY_MS);
+    segments.push({ from: index - 1, to: index, dashed: gap > GAP_DASH_DAYS });
   }
-  const source = kept.length ? kept.map((index) => window[index]) : window;
-  const values = source.map((row) => row.pb);
+  const values = window.map((row) => row.pb);
   return {
     rows: window,
     segments,
-    full: cutoff != null && marked.some((row) => dayNumber(row.date) <= cutoff),
+    full: cutoff != null && sorted.some((row) => dayNumber(row.date) <= cutoff),
     days: window.length ? calendarDays(window[0].date, window.at(-1).date) : 0,
     min: values.length ? Math.min(...values) : null,
     max: values.length ? Math.max(...values) : null,
@@ -156,8 +144,8 @@ export function chartSeries(rows, days = RANGE_WINDOW_DAYS) {
 }
 
 /**
- * 今天最佳價比「過去 30 天、不含今天、排除單日異常點」裡的最高價低多少。
- * 不高於那個高點就回 null。排序選單仍用 product.drop，不走這個函式。
+ * 今天最佳價比「過去 30 天、不含今天」裡的最高價低多少。
+ * 視窗內每一筆都算，不高於那個高點就回 null。排序選單仍用 product.drop，不走這個函式。
  */
 export function priceDrop(rows, todayPb, todayDate, days = DROP_WINDOW_DAYS) {
   if (todayPb == null || todayPb === "" || !todayDate) return null;
@@ -165,12 +153,11 @@ export function priceDrop(rows, todayPb, todayDate, days = DROP_WINDOW_DAYS) {
   if (!Number.isFinite(today) || !(today > 0)) return null;
   const sorted = datedRows(rows);
   if (!sorted.length) return null;
-  const flags = outlierFlags(sorted);
   const end = dayNumber(todayDate);
   if (end == null) return null;
   const cutoff = end - days * DAY_MS;
-  const pool = sorted.filter((row, index) => {
-    if (flags[index] || String(row.date) >= String(todayDate)) return false;
+  const pool = sorted.filter((row) => {
+    if (String(row.date) >= String(todayDate)) return false;
     const ms = dayNumber(row.date);
     return ms != null && ms >= cutoff;
   });

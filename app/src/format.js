@@ -22,6 +22,7 @@ const HTML_LANG = { zh: "zh-Hant-TW", en: "en", nl: "nl" };
 const LANG_KEY = "catfood.lang.v1";
 const TAB_KEY = "catfood.tab.v1";
 const VIEW_KEY = "catfood.view.v1";
+const THEME_KEY = "catfood.theme.v1";
 
 const MON = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -251,6 +252,8 @@ const EXTRA = {
   sister: ["空氣清淨機比價", "Air purifier prices", "Luchtreiniger prijzen"],
   country_label: ["收件國家", "Delivery country", "Land van bezorging"],
   std_units: ["這一類的單位", "Unit for this category", "Eenheid voor deze categorie"],
+  theme_to_light: ["切換為白天模式", "Switch to day mode", "Schakel naar dagmodus"],
+  theme_to_dark: ["切換為黑夜模式", "Switch to night mode", "Schakel naar nachtmodus"],
 };
 
 export const COUNTRIES = [
@@ -323,6 +326,29 @@ export function readSort() {
     /* ignore */
   }
   return "cheap";
+}
+
+export function readTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    /* private mode */
+  }
+  return "dark";
+}
+
+export function writeTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    /* ignore */
+  }
+  document.documentElement.dataset.theme = next;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", next === "light" ? "#f6f1e8" : "#282828");
+  return next;
 }
 
 export function writeSort(sort) {
@@ -557,8 +583,68 @@ export function shipConfirmed(offer) {
   return nlShipConfirmed(offer);
 }
 
+const SHOP_TLD = /(?:nl|be|es|de|bg|com|fr|it|eu|hr|sk|lt|ee|lu|si|pt|at|pl)/i;
+
+/** 顯示用店名：去掉網域後綴，括號裡的賣家註記留著。 */
+export function cleanShopName(name) {
+  return String(name || "")
+    .replace(new RegExp(`\\.${SHOP_TLD.source}\\b`, "gi"), "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+const SPEC_NOISE = /regional package|one-time|achat unique|gtin|ean|json-ld|頁面編號|製造商|標籤/i;
+const SIZE_LEAD = /^(\d+(?:[.,]\d+)?(?:×\d+(?:[.,]\d+)?)?\s*(?:kg|g|mg|ml|l|capsules|capsule|caps))\b/i;
+const SIZE_ANY = /(\d+(?:[.,]\d+)?(?:×\d+(?:[.,]\d+)?)?(?:kg|g|mg|ml|l))\b/i;
+const CAPS_ANY = /(\d+)\s*(?:capsules|capsule|caps)\b/i;
+
+function shortSize(token) {
+  return String(token || "")
+    .replace(/\s+/g, "")
+    .replace(/capsules|capsule|caps/i, " caps")
+    .replace(/([a-z]+)/i, (unit) => (unit.toLowerCase() === " caps" || unit.toLowerCase() === "caps" ? " caps" : unit.toLowerCase() === "l" ? "L" : unit.toLowerCase()))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * 規格只留可讀的短包裝。去掉方括號內部編號、GTIN／EAN、regional package、
+ * one-time Achat unique，以及跟在尺寸後面的爬蟲長句。
+ */
+export function cleanSpec(value) {
+  const original = String(value || "");
+  let text = original
+    .replace(/[（(][^）)]{0,160}[）)]/g, (chunk) => (SPEC_NOISE.test(chunk) || /編號|EAN|GTIN|JSON/i.test(chunk) ? "" : chunk))
+    .replace(/\s*\[[\d.]+\]/g, "")
+    .replace(/\b(?:GTIN|EAN|JSON-LD)\s*[-:]?\s*\d+/gi, "")
+    .replace(/regional package/gi, "")
+    .replace(/one-time/gi, "")
+    .replace(/Achat unique/gi, "")
+    .replace(/(\d)\s*[xX×]\s*(\d)/g, "$1×$2")
+    .replace(/[;；]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s·,，\-–/]+|[\s·,，\-–/]+$/g, "")
+    .trim();
+  if (!text) return "";
+  const noisy = SPEC_NOISE.test(original) || /\[[\d.]+\]/.test(original) || /\b(?:GTIN|EAN)\d/i.test(original);
+  const lead = text.match(SIZE_LEAD);
+  if (lead) {
+    const rest = text.slice(lead[0].length).trim();
+    const restRepeatsSize = /\d/.test(rest) && SIZE_ANY.test(rest);
+    if (noisy || restRepeatsSize || rest.length > 28) return shortSize(lead[1]);
+    return text;
+  }
+  if (noisy) {
+    const caps = text.match(CAPS_ANY) || original.match(CAPS_ANY);
+    if (caps) return `${caps[1]} caps`;
+    const embedded = text.match(SIZE_ANY);
+    if (embedded) return shortSize(embedded[1]);
+  }
+  return text;
+}
+
 export function variantText(value) {
-  return String(value || "").replace(/(\d)\s*x\s*(\d)/gi, "$1×$2");
+  return cleanSpec(value);
 }
 
 export function sectionsOf(products) {

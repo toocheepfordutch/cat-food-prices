@@ -1,0 +1,23 @@
+<svg width="1070" height="336" viewBox="0 0 1070 336" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tail-shade" x1="80" y1="120" x2="960" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffaf4"/>
+      <stop offset="50%" stop-color="#f3e7d8"/>
+      <stop offset="100%" stop-color="#e6d4c0"/>
+    </linearGradient>
+    <filter id="wool-grain" x="-4%" y="-20%" width="108%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="6" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0.26 0" result="grain"/>
+      <feBlend in="SourceGraphic" in2="grain" mode="multiply"/>
+    </filter>
+    <filter id="wool-fuzz" x="-4%" y="-24%" width="108%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="wool-shadow" x="-6%" y="-30%" width="118%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="12" dy="10" stdDeviation="12" flood-color="#6a4e38" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <path d="M97.5181 163.508L253.871 119.48C329.918 98.0656 411.198 105.54 482.064 140.463L563.917 180.802C613.964 205.466 669.59 216.616 725.276 213.146L932.356 200.241" stroke="#efe2d2" stroke-width="158" stroke-linecap="round" filter="url(#wool-shadow)"/>
+  <path d="M97.5181 163.508L253.871 119.48C329.918 98.0656 411.198 105.54 482.064 140.463L563.917 180.802C613.964 205.466 669.59 216.616 725.276 213.146L932.356 200.241" stroke="#d9c6b0" stroke-width="154" stroke-linecap="round" filter="url(#wool-fuzz)" opacity="0.7"/>
+  <path d="M97.5181 163.508L253.871 119.48C329.918 98.0656 411.198 105.54 482.064 140.463L563.917 180.802C613.964 205.466 669.59 216.616 725.276 213.146L932.356 200.241" stroke="url(#tail-shade)" stroke-width="141" stroke-linecap="round" filter="url(#wool-grain)"/>
+</svg>

@@ -69,7 +69,7 @@ test("outlier rule rejects a 10% neighbor gap, a sub-15% spike, and the ends", (
   assert.deepEqual(flags, [false, true, false]);
 });
 
-test("min and max skip the single-day spike", () => {
+test("min and max keep every point in the window, including a one-day spike", () => {
   const band = priceBand([
     row("2026-12-01", 1),
     row("2026-12-02", 2),
@@ -77,8 +77,8 @@ test("min and max skip the single-day spike", () => {
     row("2026-12-11", 1.2),
   ], 1.2);
   assert.equal(band.min, 1);
-  assert.equal(band.max, 1.2);
-  assert.deepEqual(band.outlierDates, ["2026-12-02"]);
+  assert.equal(band.max, 2);
+  assert.deepEqual(band.outlierDates, []);
   assert.equal(band.flat, false);
 });
 
@@ -125,7 +125,7 @@ test("a full 180-day reach is half a year, a shorter history is not", () => {
   assert.equal(short.count, 2);
 });
 
-test("the line skips a single-day spike and dashes a gap over 3 days", () => {
+test("the line keeps every point and dashes a gap over 3 days", () => {
   const chart = chartSeries([
     row("2026-12-01", 1),
     row("2026-12-02", 2),
@@ -133,18 +133,18 @@ test("the line skips a single-day spike and dashes a gap over 3 days", () => {
     row("2026-12-06", 1.1),
     row("2026-12-11", 1.2),
   ]);
-  assert.deepEqual(chart.rows.map((item) => item.outlier), [false, true, false, false, false]);
+  assert.equal(chart.rows.some((item) => item.outlier), false);
   assert.deepEqual(chart.segments, [
-    { from: 0, to: 2, dashed: false },
+    { from: 0, to: 1, dashed: false },
+    { from: 1, to: 2, dashed: false },
     { from: 2, to: 3, dashed: false },
     { from: 3, to: 4, dashed: true },
   ]);
-  assert.equal(chart.segments.some((segment) => segment.from === 1 || segment.to === 1), false);
-  assert.equal(chart.max, 1.2);
+  assert.equal(chart.max, 2);
   assert.equal(chart.min, 1);
 });
 
-test("the price drop ignores a single-day spike in the past 30 days", () => {
+test("the price drop uses the actual high in the past 30 days", () => {
   const rows = [
     row("2026-11-10", 30),
     row("2026-11-20", 19.2694),
@@ -153,7 +153,7 @@ test("the price drop ignores a single-day spike in the past 30 days", () => {
     row("2026-12-11", 16.661),
   ];
   const pct = priceDrop(rows, 16.661, "2026-12-11");
-  assert.equal(pct.toFixed(1), "13.5");
-  assert.equal(priceDrop(rows, 19.2694, "2026-12-11"), null);
+  assert.equal(pct.toFixed(1), "25.9");
+  assert.equal(priceDrop(rows, 19.2694, "2026-12-11").toFixed(1), "14.3");
   assert.equal(priceDrop(rows, 16.661, null), null);
 });
