@@ -1,12 +1,8 @@
 <svg width="1070" height="336" viewBox="0 0 1070 336" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_30_1507)">
+<path d="M97.5181 163.508L253.871 119.48C329.918 98.0656 411.198 105.54 482.064 140.463L563.917 180.802C613.964 205.466 669.59 216.616 725.276 213.146L932.356 200.241" stroke-width="141" stroke-linecap="round" stroke="#343434"/>
+</g>
 <defs>
-<filter id="wool-grain" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="6" stitchTiles="stitch" result="noise"/>
-<feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.32 0" result="grain"/>
-<feComposite in="grain" in2="SourceAlpha" operator="in" result="clipped"/>
-<feBlend in="SourceGraphic" in2="clipped" mode="multiply" result="felt"/>
-<feComposite in="felt" in2="SourceAlpha" operator="in"/>
-</filter>
 <filter id="filter0_d_30_1507" x="0" y="0" width="1063.86" height="335.265" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -18,7 +14,4 @@
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_30_1507" result="shape"/>
 </filter>
 </defs>
-<g filter="url(#filter0_d_30_1507)">
-<path d="M97.5181 163.508L253.871 119.48C329.918 98.0656 411.198 105.54 482.064 140.463L563.917 180.802C613.964 205.466 669.59 216.616 725.276 213.146L932.356 200.241" stroke-width="141" stroke-linecap="round" stroke="#343434" filter="url(#wool-grain)"/>
-</g>
 </svg>
