@@ -880,7 +880,7 @@ a.low:focus-visible {
   padding: var(--s2) var(--s3);
   background: var(--sunk);
   border-radius: var(--r-md);
-  align-items: center;
+  align-items: flex-start;
 }
 .rank li.un { background: transparent; border: 1px solid var(--hair); }
 
@@ -1760,6 +1760,12 @@ html[data-theme="light"] .theme-btn {
   background: rgba(255, 255, 255, 0.82);
   color: var(--ink);
   border-color: rgba(36, 28, 22, 0.12);
+}
+
+html[data-theme="light"] .tb-sel,
+html[data-theme="light"] .toolbar .btn.soft {
+  border: 1px solid rgba(70, 48, 24, 0.16);
+  background: #fff;
 }
 
 html[data-theme="light"] .card,
