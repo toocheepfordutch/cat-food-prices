@@ -13,12 +13,6 @@
         "tag": "toocheepfordu-21"
       }
     },
-    "amazon.com": {
-      "type": "query",
-      "params": {
-        "tag": "tcfd0b-20"
-      }
-    },
     "medpets.nl": {
       "type": "awin",
       "mid": "81519",
