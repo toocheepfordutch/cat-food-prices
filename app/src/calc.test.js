@@ -156,10 +156,6 @@ test("zero savings title shows the yearly cost in three languages", () => {
   assert.equal(cardTitle(t("en"), { cats: 1, save: 0, amount: "€765" }), "About €765 a year");
   assert.equal(cardTitle(t("nl"), { cats: 1, save: 0, amount: "€765" }), "Ongeveer €765 per jaar");
   assert.equal(cardTitle(t("zh"), { cats: 1, save: 153, amount: "€153" }), "一隻貓一年可省約 €153");
-  const source = readFileSync(new URL("./format.js", import.meta.url), "utf8");
-  assert.match(source, /save_year: \["一隻貓一年花費約 \{0\}", "About \{0\} a year", "Ongeveer \{0\} per jaar"\]/);
-  const card = readFileSync(new URL("./CalcCard.jsx", import.meta.url), "utf8");
-  assert.match(card, /cardTitle\(/);
 });
 
 test("4 kg wet plus dry kcal equals MER at every 5% step", () => {

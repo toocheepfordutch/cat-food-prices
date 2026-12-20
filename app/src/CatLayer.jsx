@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const EYE = "#E8B954";
-const FUR = { dark: "#1a1a1a", light: "#f3ebdf" };
+const FUR = "#1a1a1a";
 
 // 388×378 畫面原點在 698 SVG 裡的位置。縮放約為 1，眼睛對齊現況。
 const ORIGIN_X = 309.9578;
@@ -86,7 +86,7 @@ function paintLid(eye, amount) {
   if (eye.pupil.current) eye.pupil.current.setAttribute("visibility", shut ? "hidden" : "visible");
 }
 
-export default function CatLayer({ theme = "dark" }) {
+export default function CatLayer() {
   const upperSocket = useRef(null);
   const lowerSocket = useRef(null);
   const upperPupil = useRef(null);
@@ -258,10 +258,9 @@ export default function CatLayer({ theme = "dark" }) {
 
   const base = import.meta.env.BASE_URL;
   const pupil = `${base}cat-pupil.svg`;
-  const light = theme === "light";
-  const fur = light ? FUR.light : FUR.dark;
-  const head = `${base}${light ? "cat-head-light.svg" : "cat-head.svg"}`;
-  const tail = `${base}${light ? "cat-tail-light.svg" : "cat-tail.svg"}`;
+  const fur = FUR;
+  const head = `${base}cat-head.svg`;
+  const tail = `${base}cat-tail.svg`;
   return (
     <div className="pointer-events-none absolute inset-0 z-30 overflow-visible" aria-hidden="true">
       <div

@@ -1,5 +1,4 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import CalcCard from "./CalcCard.jsx";
 import CatLayer from "./CatLayer.jsx";
 import {
   COUNTRIES,
@@ -29,7 +28,6 @@ import {
   readLang,
   readSort,
   readTab,
-  readTheme,
   sectionsOf,
   shipConfirmed,
   shopRel,
@@ -40,7 +38,6 @@ import {
   writeLang,
   writeSort,
   writeTab,
-  writeTheme,
 } from "./format.js";
 import { calendarDays, chartSeries, priceBand, priceDrop } from "./trend.js";
 
@@ -199,23 +196,6 @@ function CatIcon({ id }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 19.2 6.1 13.1a3.5 3.5 0 0 1 5-5L12 9.2l.9-1.1a3.5 3.5 0 0 1 5 5L12 19.2Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
       <path d="M12 11.3v3.5M10.2 13h3.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.75" />
-      <path d="M12 4.2v2.1M12 17.7v2.1M4.2 12h2.1M17.7 12h2.1M6.4 6.4l1.5 1.5M16.1 16.1l1.5 1.5M17.6 6.4l-1.5 1.5M7.9 16.1l-1.5 1.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M15.2 4.6a7.2 7.2 0 1 0 4.4 12.6A7.4 7.4 0 0 1 15.2 4.6Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -825,7 +805,6 @@ function FilterButton({ count, onClick, t }) {
 export default function Home() {
   const wide = useWide();
   const [lang, setLang] = useState(readLang);
-  const [theme, setTheme] = useState(readTheme);
   useContentTop(lang, wide);
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
@@ -838,23 +817,12 @@ export default function Home() {
   const [openIds, setOpenIds] = useState(() => new Set());
   const [rankOpen, setRankOpen] = useState(() => new Set());
   const [sheet, setSheet] = useState(false);
-  const [toast, setToast] = useState(false);
   const base = import.meta.env.BASE_URL;
 
   useEffect(() => {
     document.title = "Cat Prices";
     writeLang(lang);
   }, [lang]);
-
-  useEffect(() => {
-    writeTheme(theme);
-  }, [theme]);
-
-  useEffect(() => {
-    if (!toast) return undefined;
-    const timer = setTimeout(() => setToast(false), 1600);
-    return () => clearTimeout(timer);
-  }, [toast]);
 
   useEffect(() => {
     let cancelled = false;
@@ -949,7 +917,7 @@ export default function Home() {
     <div className="frame" data-frame="">
       <header className="top">
         <a className="brand" href={base}>
-          <img className="logo" src={`${base}logo/logo-cat-h-${theme === "light" ? "light" : "dark"}.svg`} alt="Cat Prices" height="28" />
+          <img className="logo" src={`${base}logo/logo-cat-h-dark.svg`} alt="Cat Prices" height="28" />
         </a>
         <p className="sub">{t("hero_line")}</p>
         <div className="pickers">
@@ -970,15 +938,6 @@ export default function Home() {
               {LANGS.map((id) => <option key={id} value={id}>{LANG_NAME[id]}</option>)}
             </select>
           </label>
-          <button
-            type="button"
-            className="theme-btn"
-            aria-pressed={theme === "dark"}
-            aria-label={theme === "dark" ? t("theme_to_light") : t("theme_to_dark")}
-            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
-          >
-            {theme === "dark" ? <MoonIcon /> : <SunIcon />}
-          </button>
         </div>
       </header>
 
@@ -995,13 +954,6 @@ export default function Home() {
       <div className="scroll-fade" aria-hidden="true" />
       <main className="scroll" id="scroll">
         <div className="scroll-in">
-          <CalcCard
-            products={data?.products || []}
-            lang={lang}
-            t={t}
-            onCopied={() => setToast(true)}
-          />
-
           {lows.length ? (
             <section className="sec" aria-labelledby="low-h">
               <h2 id="low-h">{t("low_h")}<small>{t("low_note")}</small></h2>
@@ -1135,7 +1087,7 @@ export default function Home() {
         </div>
       </main>
 
-      <CatLayer theme={theme} />
+      <CatLayer />
 
       <div className={sheet ? "sheet show" : "sheet"} id="sheet">
         {sheet && active ? (
@@ -1209,7 +1161,6 @@ export default function Home() {
           </>
         ) : null}
       </div>
-      <div className={toast ? "toast show" : "toast"} id="toast" role="status">{t("copied")}</div>
     </div>
   );
 }
